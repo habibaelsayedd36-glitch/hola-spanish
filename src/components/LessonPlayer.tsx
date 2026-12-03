@@ -117,6 +117,7 @@ export default function LessonPlayer({
   const [elapsed, setElapsed] = useState(0);
   const [phase, setPhase] = useState<"learn" | "guided" | "practice">(practice || exam ? "practice" : "learn");
   const [guidedIndex, setGuidedIndex] = useState(0);
+  const [learnIndex, setLearnIndex] = useState(0);
   const [guidedChoice, setGuidedChoice] = useState<number | null>(null);
   const [guidedChecked, setGuidedChecked] = useState(false);
 
@@ -289,53 +290,76 @@ export default function LessonPlayer({
   const title = exam ? unit.title : lesson.title;
 
   if (!exam && !practice && !done && phase === "learn" && lesson) {
-    return (
-      <div className="fixed inset-0 z-40 overflow-y-auto bg-paper">
-        <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
-          <div className="flex items-center justify-between">
-            <button onClick={() => go("path")} className="rounded-full p-2 text-muted"><X size={24}/></button>
-            <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand-ink">مرحلة التعلّم · قبل التدريب</span>
-          </div>
-          <div className="mt-5 rounded-3xl bg-[#183a32] p-6 text-white">
-            <div className="text-sm font-bold text-emerald-200">{unit.title} · {unit.level}</div>
-            <h1 className="mt-2 text-3xl font-black">{lesson.icon} {lesson.title}</h1>
-            <p className="mt-3 text-sm leading-7 text-white/80">هنشرح الكلمات والقاعدة الأول، ونفهم الجمل في سياقها. مش مطلوب منك تحفظي أو تدخلي اختبار قبل ما تستوعبي الدرس.</p>
-          </div>
-          <section className="mt-6">
-            <div className="mb-3"><div className="text-xs font-black tracking-widest text-brand">01 · VOCABULARY</div><h2 className="mt-1 text-xl font-black">الكلمات ومعانيها</h2></div>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {lesson.words.map(([es, ar, gender, note], i) => (
-                <button type="button" key={es + i} onClick={() => speak(es, { rate: 0.82, force: true })} className="rounded-2xl border border-sand bg-surface p-3 text-start transition hover:border-brand">
-                  <div className="flex items-center justify-between gap-1"><b className="text-brand-ink" dir="ltr">{es}</b><span className="text-xs text-brand">▶ اسمعي</span></div>
-                  <div className="mt-1 text-sm">{ar}</div>{gender && <div className="mt-1 text-[10px] text-muted">{gender === "m" ? "اسم مذكر" : "اسم مؤنث"}</div>}{note && <div className="mt-1 text-xs text-muted">{note}</div>}
-                </button>
-              ))}
+    const learnSteps = [
+      ...lesson.words.map(([es, ar, gender, note]) => ({
+        kind: "كلمة جديدة",
+        title: es,
+        spanish: es,
+        arabic: ar,
+        detail: [gender === "m" ? "اسم مذكر" : gender === "f" ? "اسم مؤنث" : "", note ?? ""].filter(Boolean).join(" · "),
+      })),
+      ...lesson.phrases.map(([es, ar]) => ({
+        kind: "جملة في موقف",
+        title: "خلينا نستخدمها",
+        spanish: es,
+        arabic: ar,
+        detail: "اسمعي الجملة، وبعدها حاولي تقوليها بنفسك",
+      })),
+      {
+        kind: "قاعدة واحدة",
+        title: lesson.tip.title,
+        spanish: "",
+        arabic: lesson.tip.body,
+        detail: "خدي وقتك في فهم القاعدة قبل ما نكمل",
+      },
+      ...(lesson.tip.ex ?? []).map(([es, ar]) => ({
+        kind: "مثال على القاعدة",
+        title: "شوفي القاعدة وهي شغالة",
+        spanish: es,
+        arabic: ar,
+        detail: "اضغطي لسماع المثال",
+      })),
+    ];
+    const step = learnSteps[learnIndex];
+    if (!step) {
+      setLearnIndex(0);
+    } else {
+      return (
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-paper">
+          <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-5 sm:px-6">
+            <div className="flex items-center justify-between">
+              <button onClick={() => go("path")} className="rounded-full p-2 text-muted"><X size={24}/></button>
+              <span className="text-xs font-bold text-brand">خطوة {learnIndex + 1} من {learnSteps.length}</span>
             </div>
-          </section>
-          <section className="mt-7">
-            <div className="mb-3"><div className="text-xs font-black tracking-widest text-brand">02 · IN CONTEXT</div><h2 className="mt-1 text-xl font-black">إزاي نستخدم الكلمات؟</h2></div>
-            <div className="space-y-2">{lesson.phrases.map(([es, ar], i) => <button type="button" key={es + i} onClick={() => speak(es, { rate: 0.78, force: true })} className="w-full rounded-2xl border border-sand bg-surface p-4 text-start transition hover:border-brand"><div className="flex items-center justify-between gap-3"><div className="text-lg font-extrabold text-brand-ink" dir="ltr">{es}</div><span className="shrink-0 text-xs font-bold text-brand">▶ اسمعي النطق</span></div><div className="mt-1 text-sm text-muted">{ar}</div></button>)}</div>
-          </section>
-          <section className="mt-7 rounded-3xl border border-brand/20 bg-brand-soft/40 p-5">
-            <div className="text-xs font-black tracking-widest text-brand">03 · THE RULE</div>
-            <h2 className="mt-1 text-xl font-black">{lesson.tip.title}</h2>
-            <p className="mt-3 whitespace-pre-line text-sm leading-8">{lesson.tip.body}</p>
-            {lesson.tip.ex?.map(([es, ar], i) => <button type="button" key={es + i} onClick={() => speak(es, { rate: 0.78, force: true })} className="mt-3 block w-full rounded-xl bg-surface p-3 text-start"><b className="text-brand-ink" dir="ltr">{es}</b><p className="mt-1 text-xs text-muted">{ar}</p><span className="mt-2 block text-[11px] font-bold text-brand">اضغطي لسماع المثال</span></button>)}
-          </section>
-          <div className="mt-5 rounded-2xl border border-sand bg-surface p-4 text-sm leading-7">
-            <b className="text-brand-ink">طريقة المذاكرة قبل ما تكملي</b>
-            <ol className="mt-2 list-decimal space-y-1 ps-5 text-muted">
-              <li>اسمعي كل كلمة مرتين وكرريها بصوتك.</li>
-              <li>اقري الجملة الإسبانية وحاولي تفهميها قبل ما تبصي على الترجمة.</li>
-              <li>اربطي المثال بالقاعدة، مش بالحفظ لوحده.</li>
-            </ol>
-          </div>
-          <div className="sticky bottom-3 mt-7">
-            <Btn size="lg" className="w-full shadow-xl" onClick={() => setPhase("guided")}>فهمت الشرح — طبّقي معايا</Btn>
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-sand">
+              <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${((learnIndex + 1) / learnSteps.length) * 100}%` }} />
+            </div>
+            <div className="mt-6 rounded-3xl bg-[#183a32] p-5 text-white">
+              <div className="text-xs font-bold text-emerald-200">{unit.title} · {step.kind}</div>
+              <h1 className="mt-2 text-2xl font-black">{lesson.icon} {step.title}</h1>
+              <p className="mt-2 text-sm leading-7 text-white/80">هنركز على حاجة واحدة بس. افهميها واسمعيها، وبعدها ننتقل للخطوة اللي بعدها.</p>
+            </div>
+            <div className="mt-5 flex flex-1 flex-col justify-center rounded-3xl border border-sand bg-surface p-6 text-center shadow-sm">
+              {step.spanish ? (
+                <>
+                  <div className="text-3xl font-black text-brand-ink" dir="ltr">{step.spanish}</div>
+                  <button type="button" onClick={() => speak(step.spanish, { rate: 0.78, force: true })} className="mx-auto mt-4 rounded-full bg-brand-soft px-5 py-3 text-sm font-bold text-brand-ink">▶ اسمعي النطق</button>
+                </>
+              ) : null}
+              <p className="mt-5 whitespace-pre-line text-lg leading-9">{step.arabic}</p>
+              {step.detail ? <p className="mt-3 text-sm text-muted">{step.detail}</p> : null}
+            </div>
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              <Btn variant="white" disabled={learnIndex === 0} onClick={() => setLearnIndex((i) => Math.max(0, i - 1))}>السابق</Btn>
+              <Btn onClick={() => {
+                if (learnIndex + 1 < learnSteps.length) setLearnIndex((i) => i + 1);
+                else setPhase("guided");
+              }}>{learnIndex + 1 < learnSteps.length ? "فهمت، التالي" : "يلا نطبّق مع بعض"}</Btn>
+            </div>
           </div>
         </div>
-      </div>
-    );
+      );
+    }
   }
 
   if (!exam && !practice && !done && phase === "guided" && lesson) {
