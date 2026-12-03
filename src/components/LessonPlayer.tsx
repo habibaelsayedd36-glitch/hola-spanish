@@ -58,6 +58,72 @@ function explain(ex: Exercise): { es?: string; ar?: string } {
   }
 }
 
+function explainMistake(ex: Exercise, answer: Answer): { wrong: string; correct: string; reason: string } {
+  if (ex.kind === "choice" || ex.kind === "dialogue") {
+    const selected = ex.options[answer.choice ?? -1]?.text ?? "الاختيار اللي حددتيه";
+    const correct = ex.kind === "choice"
+      ? ex.options.find((option) => option.correct)?.text ?? expectedText(ex)
+      : ex.answer;
+    return {
+      wrong: selected,
+      correct,
+      reason: ex.kind === "choice" && ex.dir === "es2ar"
+        ? "السؤال كان عن معنى الجملة الإسبانية. ركزي في معنى الكلمات وترتيبها قبل اختيار الترجمة."
+        : "قارني الاختيار بالمعنى المطلوب؛ الإجابة الصحيحة هي الجملة التي تنقل نفس المعنى بشكل طبيعي بالإسبانية.",
+    };
+  }
+  if (ex.kind === "fill") {
+    return {
+      wrong: ex.options[answer.choice ?? -1] ?? "الكلمة المختارة",
+      correct: ex.answer,
+      reason: `الكلمة الصحيحة تكمل الجملة من ناحية المعنى والقواعد: ${ex.before}___${ex.after}`,
+    };
+  }
+  if (ex.kind === "filltype") {
+    return {
+      wrong: answer.text?.trim() || "إجابة غير مكتملة",
+      correct: ex.answer,
+      reason: "المطلوب كتابة الكلمة التي تكمل الجملة، مع مراعاة تصريف الفعل ومكان الكلمة.",
+    };
+  }
+  if (ex.kind === "type") {
+    return {
+      wrong: answer.text?.trim() || "إجابة غير مكتملة",
+      correct: ex.answer,
+      reason: `ترجمي المعنى التالي مع الحفاظ على ترتيب الكلمات: ${ex.promptAr}`,
+    };
+  }
+  if (ex.kind === "bank") {
+    return {
+      wrong: (answer.bank ?? []).map((index) => ex.tokens[index]).filter(Boolean).join(" ") || "ترتيب غير مكتمل",
+      correct: ex.answer,
+      reason: "الكلمات نفسها مهمة، لكن ترتيبها هو اللي بيكوّن جملة إسبانية صحيحة.",
+    };
+  }
+  if (ex.kind === "listen") {
+    const wrong = ex.mode === "choose"
+      ? ex.options[answer.choice ?? -1] ?? "الاختيار اللي حددتيه"
+      : answer.text?.trim() || "إجابة غير مكتملة";
+    return {
+      wrong,
+      correct: ex.answer,
+      reason: `اسمعي الجملة مرة تانية واربطي الصوت بالمعنى: ${ex.ar}`,
+    };
+  }
+  if (ex.kind === "speak") {
+    return {
+      wrong: answer.speak?.heard || "النطق اللي اتسجل",
+      correct: ex.target,
+      reason: "قارني نطقك بالجملة الأصلية، وجرّبي تقسيمها لمقاطع قصيرة ثم قوليها كاملة.",
+    };
+  }
+  return {
+    wrong: "فيه زوج كلمات مش متطابق",
+    correct: expectedText(ex),
+    reason: "راجعي معنى كل كلمة ووَصّليها بالترجمة المطابقة لها.",
+  };
+}
+
 function fmtTime(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
@@ -304,14 +370,14 @@ export default function LessonPlayer({
 
   if (!exam && !practice && !done && phase === "learn" && lesson) {
     const learnSteps = [
-      ...lesson.words.slice(0, 3).map(([es, ar, gender, note]) => ({
+      ...lesson.words.map(([es, ar, gender, note]) => ({
         kind: "كلمة جديدة",
         title: es,
         spanish: es,
         arabic: ar,
         detail: [gender === "m" ? "اسم مذكر" : gender === "f" ? "اسم مؤنث" : "", note ?? ""].filter(Boolean).join(" · "),
       })),
-      ...lesson.phrases.slice(0, 1).map(([es, ar]) => ({
+      ...lesson.phrases.slice(0, 4).map(([es, ar]) => ({
         kind: "جملة في موقف",
         title: "خلينا نستخدمها",
         spanish: es,
@@ -325,7 +391,7 @@ export default function LessonPlayer({
         arabic: lesson.tip.body,
         detail: "خدي وقتك في فهم القاعدة قبل ما نكمل",
       },
-      ...(lesson.tip.ex ?? []).slice(0, 1).map(([es, ar]) => ({
+      ...(lesson.tip.ex ?? []).map(([es, ar]) => ({
         kind: "مثال على القاعدة",
         title: "شوفي القاعدة وهي شغالة",
         spanish: es,
@@ -362,7 +428,7 @@ export default function LessonPlayer({
             <div className="mt-6 rounded-3xl bg-[#183a32] p-5 text-white">
               <div className="text-xs font-bold text-emerald-200">{unit.title} · {step.kind}</div>
               <h1 className="mt-2 text-2xl font-black">{lesson.icon} {step.title}</h1>
-              <p className="mt-2 text-sm leading-7 text-white/80">معلومة صغيرة في كل مرة، من غير شرح طويل. تقدري تسمعي أو تقرئي وتكملي براحتك.</p>
+              <p className="mt-2 text-sm leading-7 text-white/80">هنغطي كلمات الدرس وجمله وقاعدته، وبعدها لولو هيراجع معاكي كل نقطة.</p>
             </div>
             <div className="mt-5 flex flex-1 flex-col justify-center rounded-3xl border border-sand bg-surface p-6 text-center shadow-sm">
               {step.spanish ? (
@@ -379,7 +445,7 @@ export default function LessonPlayer({
               <Btn onClick={() => {
                 if (learnIndex + 1 < learnSteps.length) setLearnIndex((i) => i + 1);
                 else setPhase("guided");
-              }}>{learnIndex + 1 < learnSteps.length ? "فهمت، التالي" : "يلا نحل سؤالين سريعين"}</Btn>
+              }}>{learnIndex + 1 < learnSteps.length ? "فهمت، التالي" : "يلا نطبّق اللي اتعلمناه"}</Btn>
             </div>
           </div>
         </div>
@@ -543,6 +609,7 @@ export default function LessonPlayer({
   }
 
   const info = checked && !checked.ok ? explain(ex) : null;
+  const correction = checked && !checked.ok ? explainMistake(ex, answer) : null;
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col bg-paper">
@@ -608,6 +675,13 @@ export default function LessonPlayer({
                   <div className="text-sm font-bold">
                     {info.es ? <Es className="font-extrabold">{info.es}</Es> : null}
                     {info.ar ? <span className="ms-2 text-muted">{info.ar}</span> : null}
+                  </div>
+                ) : null}
+                {correction ? (
+                  <div className="mt-2 space-y-1 rounded-xl bg-white/75 p-3 text-sm leading-6 text-ink">
+                    <p><strong className="text-coral-ink">موضع الغلط:</strong> <span dir="auto">{correction.wrong}</span></p>
+                    <p><strong className="text-mint-ink">الصحيح:</strong> <span dir="auto">{correction.correct}</span></p>
+                    <p className="text-muted">{correction.reason}</p>
                   </div>
                 ) : null}
               </div>
