@@ -115,6 +115,7 @@ export default function LessonPlayer({
   const inputRef = useRef<HTMLInputElement>(null);
   const startedAt = useRef(0);
   const [elapsed, setElapsed] = useState(0);
+  const [phase, setPhase] = useState<"learn" | "practice">(practice || exam ? "practice" : "learn");
 
   const ex = queue[idx];
 
@@ -284,7 +285,7 @@ export default function LessonPlayer({
   const lesson = LESSON_BY_ID[lessonId];
   const title = exam ? unit.title : lesson.title;
 
-  if (!exam && !practice && !done && lesson) {
+  if (!exam && !practice && !done && phase === "learn" && lesson) {
     return (
       <div className="fixed inset-0 z-40 overflow-y-auto bg-paper">
         <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
