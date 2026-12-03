@@ -12,6 +12,7 @@ import {
 import {
   BookOpen,
   BookText,
+  Target,
   Flame,
   Gem,
   Globe,
@@ -66,6 +67,7 @@ import PlacementView from "./PlacementView";
 import GrammarView from "./GrammarView";
 import WritingView from "./WritingView";
 import VariantsView from "./VariantsView";
+import LearningPlanView from "./LearningPlanView";
 
 export type View =
   | "path"
@@ -85,7 +87,8 @@ export type View =
   | "variants"
   | "characters"
   | "character-chat"
-  | "assistant";
+  | "assistant"
+  | "plan";
 
 type Toast = { id: number; text: string; tone: "ok" | "err" | "info"; icon?: string };
 
@@ -131,6 +134,7 @@ const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?:
   { id: "variants", label: "اللهجات", icon: Globe, more: true },
   { id: "leaderboard", label: "المتصدرون", icon: Trophy, more: true },
   { id: "profile", label: "حسابي", icon: User, more: true },
+  { id: "plan", label: "خطتي", icon: Target, more: true },
 ];
 
 const STATE_CACHE = "hola_state_cache";
@@ -469,6 +473,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
           {view === "variants" ? <VariantsView /> : null}
           {view === "leaderboard" ? <LeaderboardView /> : null}
           {view === "profile" ? <ProfileView /> : null}
+          {view === "plan" ? <LearningPlanView /> : null}
         </main>
 
         {/* شريط التنقل السفلي — الجوال */}
