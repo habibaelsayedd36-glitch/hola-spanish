@@ -435,7 +435,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
           {NAV.filter((n) => n.mobile).map((item) => {
             const Icon = item.icon;
             const active = activeNav === item.id || (item.id === "characters" && ["chat","assistant","character-chat"].includes(view)) || (item.id === "studio" && ["grammar","verbs","stories","writing","dictionary","variants","plan","leaderboard"].includes(view));
-            return <button key={item.id} type="button" onClick={() => go(item.id)} className={cn("hola-mobile-tab", active && "active")}>
+            return <button key={item.id} type="button" onClick={() => item.id === "studio" ? setMoreOpen(true) : go(item.id)} className={cn("hola-mobile-tab", (active || (item.id === "studio" && moreActive)) && "active")}>
               <span className="hola-mobile-tab-icon"><Icon size={20} strokeWidth={active ? 2.7 : 2}/></span>
               <span>{item.label}</span>
               {item.id === "review" && dueCount > 0 ? <i>{dueCount}</i> : null}
