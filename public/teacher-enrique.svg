@@ -1,18 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Lolo the friendly Spanish-learning gecko mascot">
-<defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ef75"/><stop offset="1" stop-color="#55bd75"/></linearGradient><linearGradient id="belly" x2="0" y2="1"><stop stop-color="#fff4c8"/><stop offset="1" stop-color="#f5d99b"/></linearGradient></defs>
-<circle cx="160" cy="160" r="158" fill="#e8f8d9"/>
-<path d="M70 238c-25 15-42 5-43-10-2-17 18-27 39-20 17 6 22 20 4 30z" fill="url(#skin)"/>
-<path d="M246 232c31 12 42 1 40-14-3-18-25-23-43-11-15 10-15 22 3 25z" fill="url(#skin)"/>
-<path d="M75 320c7-62 40-91 85-91s78 29 85 91" fill="url(#skin)"/>
-<ellipse cx="160" cy="157" rx="104" ry="110" fill="url(#skin)"/>
-<path d="M88 96Q58 55 87 47q32-8 46 35M232 96q30-41 1-49-32-8-46 35" fill="#72d38a" stroke="#4aa96b" stroke-width="7"/>
-<ellipse cx="124" cy="143" rx="28" ry="36" fill="#fff"/><ellipse cx="196" cy="143" rx="28" ry="36" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Lolo, a friendly green gecko mascot">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4f17d"/><stop offset="1" stop-color="#57bd78"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#fff4ce"/><stop offset="1" stop-color="#f3d99c"/></linearGradient></defs>
+<circle cx="160" cy="160" r="158" fill="#eaf8dc"/>
+<path d="M70 238c-25 15-42 5-43-10-2-17 18-27 39-20 17 6 22 20 4 30zM246 232c31 12 42 1 40-14-3-18-25-23-43-11-15 10-15 22 3 25z" fill="url(#g)"/>
+<path d="M75 320c7-62 40-91 85-91s78 29 85 91" fill="url(#g)"/>
+<ellipse cx="160" cy="157" rx="104" ry="110" fill="url(#g)"/>
+<path d="M88 96Q58 55 87 47q32-8 46 35M232 96q30-41 1-49-32-8-46 35" fill="#79d58b" stroke="#4aa96b" stroke-width="7"/>
+<ellipse cx="124" cy="143" rx="28" ry="36" fill="white"/><ellipse cx="196" cy="143" rx="28" ry="36" fill="white"/>
 <ellipse cx="130" cy="150" rx="12" ry="18" fill="#273c38"/><ellipse cx="190" cy="150" rx="12" ry="18" fill="#273c38"/>
-<circle cx="134" cy="143" r="5" fill="#fff"/><circle cx="194" cy="143" r="5" fill="#fff"/>
+<circle cx="134" cy="143" r="5" fill="white"/><circle cx="194" cy="143" r="5" fill="white"/>
 <ellipse cx="92" cy="185" rx="16" ry="9" fill="#f58d82" opacity=".7"/><ellipse cx="228" cy="185" rx="16" ry="9" fill="#f58d82" opacity=".7"/>
 <path d="M128 190q32 34 64 0" fill="none" stroke="#27634e" stroke-width="9" stroke-linecap="round"/>
-<ellipse cx="160" cy="236" rx="55" ry="30" fill="url(#belly)"/>
+<ellipse cx="160" cy="236" rx="55" ry="30" fill="url(#b)"/>
 <path d="M112 278q-23 8-29 31M208 278q23 8 29 31" fill="none" stroke="#55bd75" stroke-width="14" stroke-linecap="round"/>
-<path d="M115 91q45-28 90 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>
 <circle cx="160" cy="52" r="14" fill="#ffd45e"/><path d="M160 29v-12m0 70V75m-23-23h-12m70 0h-12" stroke="#f0b83d" stroke-width="6" stroke-linecap="round"/>
 </svg>
