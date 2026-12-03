@@ -115,6 +115,31 @@ export function speak(
   }
 }
 
+/** نطق شرح المدرّس باللغة المطلوبة باستخدام أصوات الجهاز المتاحة. */
+export function speakInLanguage(
+  text: string,
+  lang: "ar-EG" | "es-ES",
+  onEnd?: () => void,
+): boolean {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+  try {
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voices = window.speechSynthesis.getVoices();
+    const prefix = lang.split("-")[0].toLowerCase();
+    const voice = voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+    if (voice) utterance.voice = voice;
+    utterance.lang = voice?.lang ?? lang;
+    utterance.rate = lang === "ar-EG" ? 0.92 : 0.78;
+    utterance.onend = () => onEnd?.();
+    utterance.onerror = () => onEnd?.();
+    window.speechSynthesis.speak(utterance);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export function speakSlow(text: string, onEnd?: () => void): boolean {
   return speak(text, { rate: 0.6, onEnd, force: true });
 }
