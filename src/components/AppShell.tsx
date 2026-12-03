@@ -350,7 +350,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
     <AppCtx.Provider value={ctxValue as Ctx}>
       <div className="min-h-dvh lg:flex">
         {/* الشريط الجانبي — سطح المكتب */}
-        <aside className="no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4 lg:flex">
+        <aside className={cn("no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4 lg:flex", view === "world" && "lg:hidden")}>
           <button
             type="button"
             onClick={() => go("path")}
@@ -426,7 +426,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         </aside>
 
         {/* الشريط العلوي — الجوال */}
-        <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b-2 border-sand bg-surface/95 px-3 py-2 backdrop-blur lg:hidden">
+        {view !== "world" ? <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b-2 border-sand bg-surface/95 px-3 py-2 backdrop-blur lg:hidden">
           <button type="button" onClick={() => go("path")} className="flex items-center gap-2">
             <Mascot size={38} />
             <span className="text-xl font-extrabold text-brand">هولا</span>
@@ -450,13 +450,13 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
               {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
             </button>
           </div>
-        </header>
+        </header> : null}
 
         {/* المحتوى */}
         <main
           className={cn(
-            "mx-auto w-full max-w-3xl flex-1 px-3 py-4 sm:px-5 lg:py-8",
-            immersive ? "hidden" : "pb-28 lg:pb-10",
+            view === "world" ? "relative h-[100dvh] w-full max-w-none flex-none overflow-hidden p-0" : "mx-auto w-full max-w-3xl flex-1 px-3 py-4 sm:px-5 lg:py-8",
+            immersive ? "hidden" : view === "world" ? "" : "pb-28 lg:pb-10",
           )}
         >
           {offline ? (
@@ -482,7 +482,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         </main>
 
         {/* شريط التنقل السفلي — الجوال */}
-        <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sand bg-surface lg:hidden">
+        {view !== "world" ? <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sand bg-surface lg:hidden">
           {NAV.filter((n) => n.mobile).map((item) => {
             const Icon = item.icon;
             const active = activeNav === item.id;
@@ -515,7 +515,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
             <MoreHorizontal size={22} />
             المزيد
           </button>
-        </nav>
+        </nav> : null}
 
         {/* قائمة المزيد — الجوال */}
         <Modal open={moreOpen} onClose={() => setMoreOpen(false)}>
