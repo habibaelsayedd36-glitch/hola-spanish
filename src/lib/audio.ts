@@ -120,6 +120,7 @@ export function speakInLanguage(
   text: string,
   lang: "ar-EG" | "es-ES",
   onEnd?: () => void,
+  onStart?: () => void,
 ): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   try {
@@ -131,6 +132,7 @@ export function speakInLanguage(
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang ?? lang;
     utterance.rate = lang === "ar-EG" ? 0.92 : 0.78;
+    utterance.onstart = () => onStart?.();
     utterance.onend = () => onEnd?.();
     utterance.onerror = () => onEnd?.();
     window.speechSynthesis.speak(utterance);
