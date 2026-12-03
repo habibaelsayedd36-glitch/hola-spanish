@@ -13,7 +13,7 @@ export default function HomeDashboard() {
   const total = LESSONS.length;
   const pct = total ? Math.round((done / total) * 100) : 0;
   let activeUnitIndex = 0;
-  let nextLesson = UNITS[0]?.lessons[0] ?? null;
+  let nextLesson: (typeof UNITS)[number]["lessons"][number] | null = null;
 
   for (let i = 0; i < UNITS.length; i++) {
     if (!isUnitUnlocked(i, state.lessons, p.placementLevel)) break;
