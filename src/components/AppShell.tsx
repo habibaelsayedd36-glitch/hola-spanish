@@ -12,7 +12,6 @@ import {
 import {
   BookOpen,
   KeyRound,
-  GraduationCap,
   BookText,
   Target,
   Flame,
