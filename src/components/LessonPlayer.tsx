@@ -240,7 +240,7 @@ export default function LessonPlayer({
     if (!ok) {
       const feedback = explainMistake(ex, answer);
       playLolo(
-        `ولا يهمك، الغلط كان في: ${feedback.wrong}. الصح هو: ${feedback.correct}. ${feedback.reason}`,
+        `ولا يهمك، دي محاولة ونتعلم منها سوا. الإجابة الصح هي: ${feedback.correct}. ${feedback.reason}`,
         feedback.correct,
       );
     }
@@ -408,8 +408,8 @@ export default function LessonPlayer({
     ];
     const step = learnSteps[learnIndex];
     const teacherNarration = step?.spanish
-      ? `خلينا نتعلم بهدوء. ${step.arabic} بالإسباني بنقول: ${step.spanish}. اسمعي النطق وركزي في المعنى.`
-      : `خليني أشرحلك ببساطة. ${step?.arabic ?? ""}`;
+      ? `بصي، معنى التعبير ده: ${step.arabic}. بالإسباني بنقوله كده: ${step.spanish}. اسمعيه مرة وركزي في طريقة النطق.`
+      : `تعالي نفهم القاعدة دي واحدة واحدة. ${step?.arabic ?? ""} خدي وقتك، ومش لازم تحفظيها من أول مرة.`;
 
     if (!step) {
       setLearnIndex(0);
@@ -511,7 +511,7 @@ export default function LessonPlayer({
               {!guidedChecked ? <Btn size="lg" className="w-full" disabled={guidedChoice === null} onClick={() => {
                 setGuidedChecked(true);
                 if (guidedChoice === item.o.indexOf(item.a)) playLolo("ممتاز! اختيارك صحيح. نسمع الكلمة مرة كمان.", item.a);
-                else playLolo(`اختيارك مش صحيح. الكلمة المناسبة هي ${item.a}. ${item.ar}`, item.a);
+                else playLolo(`ولا يهمك، نجرب تاني سوا. الكلمة اللي بتكمل الجملة صح هي ${item.a}. ومعناها ${item.ar}`, item.a);
               }}>ورّيني النتيجة</Btn> : correct ? <Btn size="lg" className="w-full" onClick={() => { if (guidedIndex + 1 < lesson.fills.length) { setGuidedIndex((i) => i + 1); setGuidedChoice(null); setGuidedChecked(false); setGuidedIntroduced(false); } else setPhase("practice"); }}>{guidedIndex + 1 < lesson.fills.length ? "المثال التالي" : "تمام، أنا جاهزة أتدرّب لوحدي"}</Btn> : <Btn size="lg" className="w-full" onClick={() => { setGuidedChoice(null); setGuidedChecked(false); }}>أعيد المحاولة</Btn>}
             </div>
           </div>
