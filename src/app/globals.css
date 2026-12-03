@@ -5,18 +5,18 @@
     "Noto Color Emoji", system-ui, sans-serif;
   --font-es: var(--font-lt), system-ui, sans-serif;
 
-  --color-paper: #fff9ef;
+  --color-paper: #f5f6f1;
   --color-surface: #ffffff;
-  --color-sand: #f1e7d3;
-  --color-ink: #2b2540;
-  --color-muted: #7a7490;
-  --color-locked: #cfc4ad;
-  --color-locked-dark: #d9cdb4;
+  --color-sand: #e3e9e2;
+  --color-ink: #1c3028;
+  --color-muted: #6b7b72;
+  --color-locked: #c8d1c9;
+  --color-locked-dark: #aebcaf;
 
-  --color-brand: #7a5cfa;
-  --color-brand-dark: #5b3fd6;
-  --color-brand-soft: #efebff;
-  --color-brand-ink: #5b3fd6;
+  --color-brand: #176b52;
+  --color-brand-dark: #10513e;
+  --color-brand-soft: #e5f1eb;
+  --color-brand-ink: #14553f;
 
   --color-mint: #2fcb71;
   --color-mint-dark: #1fa557;
@@ -66,16 +66,16 @@
 
 /* الوضع الليلي: نفس الرموز بألوان داكنة */
 .dark {
-  --color-paper: #14121d;
-  --color-surface: #1e1b2b;
-  --color-sand: #343049;
-  --color-ink: #f3f0ff;
-  --color-muted: #a7a0c4;
+  --color-paper: #101b16;
+  --color-surface: #182820;
+  --color-sand: #2b3c32;
+  --color-ink: #edf5ef;
+  --color-muted: #a2b4a8;
   --color-locked: #3a3550;
   --color-locked-dark: #2c2840;
 
-  --color-brand-soft: #2a2452;
-  --color-brand-ink: #c2b3ff;
+  --color-brand-soft: #203d30;
+  --color-brand-ink: #a9dec1;
   --color-mint-soft: #14382a;
   --color-mint-ink: #7fe3a8;
   --color-coral-soft: #44202a;
