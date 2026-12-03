@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
-import { ArrowLeft, BookOpen, Clock3, Flame, GraduationCap, MessageCircle, Repeat, Sparkles, Target } from "lucide-react";
+import { ArrowLeft, BookOpen, Brain, Clock3, Flame, GraduationCap, MessageCircle, Repeat, Sparkles, Target } from "lucide-react";
 import { UNITS, isUnitUnlocked } from "@/lib/content";
 import { useApp, type View } from "./AppShell";
 import { Btn, Card, Progress, SectionTitle } from "./ui";
