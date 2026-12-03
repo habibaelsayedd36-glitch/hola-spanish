@@ -89,6 +89,8 @@ export type AppState = {
   profile: Profile;
   lessons: Record<string, { bestAccuracy: number; attempts: number }>;
   todayXp: number;
+  dailyLessonDone: boolean;
+  dailyChallengeDone: boolean;
   weekXp: { day: string; xp: number }[];
   dueKeys: string[];
   learnedCount: number;
