@@ -124,17 +124,37 @@ export function speakInLanguage(
 ): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   try {
+    // Cancel only the previous lesson utterance. Ignore the browser's
+    // "interrupted" error from that cancellation so it cannot start a
+    // second narration or cut the current one short.
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(text);
     const voices = window.speechSynthesis.getVoices();
     const prefix = lang.split("-")[0].toLowerCase();
-    const voice = voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+    const candidates = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
+    const preferred = lang === "ar-EG"
+      ? candidates.find((v) => /ar-eg/i.test(v.lang)) ??
+        candidates.find((v) => /google|microsoft|natural|enhanced/i.test(v.name))
+      : candidates.find((v) => /^es-es/i.test(v.lang)) ??
+        candidates.find((v) => /google|microsoft|natural|enhanced/i.test(v.name));
+    const voice = preferred ?? candidates[0];
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang ?? lang;
-    utterance.rate = lang === "ar-EG" ? 0.92 : 0.78;
+    utterance.rate = lang === "ar-EG" ? 0.98 : 0.88;
+    utterance.pitch = 1.02;
+    utterance.volume = 1;
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      onEnd?.();
+    };
     utterance.onstart = () => onStart?.();
-    utterance.onend = () => onEnd?.();
-    utterance.onerror = () => onEnd?.();
+    utterance.onend = finish;
+    utterance.onerror = (event) => {
+      const error = (event as SpeechSynthesisErrorEvent).error;
+      if (error !== "interrupted" && error !== "canceled") finish();
+    };
     window.speechSynthesis.speak(utterance);
     return true;
   } catch {
