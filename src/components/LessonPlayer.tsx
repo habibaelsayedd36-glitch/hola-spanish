@@ -22,7 +22,7 @@ import {
   type Answer,
   type Exercise,
 } from "@/lib/exercises";
-import { isSpeechSupported, sfx, speak, stopSpeaking } from "@/lib/audio";
+import { isSpeechSupported, sfx, speak, speakInLanguage, stopSpeaking } from "@/lib/audio";
 import { ACHIEVEMENT_BY_ID } from "@/lib/content/achievements";
 import { Btn, Es, Modal, ModalHeader, Progress, cn } from "./ui";
 import { ExerciseView } from "./exercises";
@@ -120,6 +120,7 @@ export default function LessonPlayer({
   const [learnIndex, setLearnIndex] = useState(0);
   const [guidedChoice, setGuidedChoice] = useState<number | null>(null);
   const [guidedChecked, setGuidedChecked] = useState(false);
+  const [guidedIntroduced, setGuidedIntroduced] = useState(false);
 
   const ex = queue[idx];
 
@@ -321,6 +322,10 @@ export default function LessonPlayer({
       })),
     ];
     const step = learnSteps[learnIndex];
+    const teacherNarration = step?.spanish
+      ? `خلينا نتعلم بهدوء. ${step.arabic} بالإسباني بنقول: ${step.spanish}. اسمعي النطق وركزي في المعنى.`
+      : `خليني أشرحلك ببساطة. ${step?.arabic ?? ""}`;
+
     if (!step) {
       setLearnIndex(0);
     } else {
@@ -333,6 +338,19 @@ export default function LessonPlayer({
             </div>
             <div className="mt-4 h-2 overflow-hidden rounded-full bg-sand">
               <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${((learnIndex + 1) / learnSteps.length) * 100}%` }} />
+            </div>
+            <div className="mt-5 flex items-center gap-4 rounded-3xl border border-brand/15 bg-[#fffaf0] p-4 shadow-sm">
+              <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-full bg-[#f2d7bd] text-5xl" aria-label="المدرّس">
+                <span>👨🏻‍🏫</span>
+                <span className="absolute bottom-3 left-1/2 h-1.5 w-3 -translate-x-1/2 rounded-full bg-[#8b5148] animate-pulse" />
+              </div>
+              <div className="min-w-0 flex-1">
+                <div className="font-black text-brand-ink">إنريكي · مدرسك الإسباني</div>
+                <p className="mt-1 text-sm leading-6 text-muted">هشرحلك بالعربي، وأنطق الإسباني معاكي خطوة بخطوة.</p>
+                <button type="button" onClick={() => speakInLanguage(teacherNarration, "ar-EG", () => {
+                  if (step?.spanish) speakInLanguage(step.spanish, "es-ES");
+                })} className="mt-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white">▶ اسمعي شرح المدرّس</button>
+              </div>
             </div>
             <div className="mt-6 rounded-3xl bg-[#183a32] p-5 text-white">
               <div className="text-xs font-bold text-emerald-200">{unit.title} · {step.kind}</div>
@@ -366,6 +384,29 @@ export default function LessonPlayer({
     const item = lesson.fills[guidedIndex];
     if (item) {
       const correct = guidedChoice === item.o.indexOf(item.a);
+      if (!guidedIntroduced) {
+        return (
+          <div className="fixed inset-0 z-40 overflow-y-auto bg-paper">
+            <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6 sm:px-6">
+              <div className="flex items-center justify-between">
+                <button onClick={() => setPhase("learn")} className="rounded-full p-2 text-muted"><X size={22}/></button>
+                <span className="text-xs font-black text-brand">المدرّس هيعلّمك الأول</span>
+              </div>
+              <div className="mt-8 rounded-3xl bg-[#183a32] p-6 text-white">
+                <div className="flex items-center gap-3">
+                  <div className="grid h-16 w-16 place-items-center rounded-full bg-[#f2d7bd] text-4xl">👨🏻‍🏫</div>
+                  <div><div className="font-black text-emerald-200">إنريكي</div><div className="text-sm text-white/75">مش هنختبرك في حاجة لسه متعلمتيهاش</div></div>
+                </div>
+                <p className="mt-5 text-lg leading-8">قبل السؤال، اتعلمي الجملة دي:</p>
+                <p className="mt-3 text-3xl font-black" dir="ltr">{item.q.replace("____", item.a)}</p>
+                <p className="mt-2 text-white/85">{item.ar}</p>
+                <button type="button" onClick={() => speakInLanguage(`الجملة هي: ${item.a}. ${item.ar}`, "ar-EG", () => speakInLanguage(item.a, "es-ES"))} className="mt-4 rounded-full bg-white/15 px-5 py-3 text-sm font-bold">▶ اسمعي المدرّس وهو بيشرح</button>
+              </div>
+              <div className="mt-auto pt-5"><Btn size="lg" className="w-full" onClick={() => setGuidedIntroduced(true)}>فهمت، اختبرني في اللي اتعلمته</Btn></div>
+            </div>
+          </div>
+        );
+      }
       return (
         <div className="fixed inset-0 z-40 overflow-y-auto bg-paper">
           <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
@@ -387,7 +428,7 @@ export default function LessonPlayer({
             </div>
             {guidedChecked && <div className={cn("mt-4 rounded-2xl p-4 text-sm leading-7", correct ? "bg-emerald-50 text-emerald-950" : "bg-amber-50 text-amber-950")}><b>{correct ? "ممتاز، كده فهمتي 👏" : "قربنا! خلينا نفهم السبب"}</b><p className="mt-1">الإجابة الصحيحة: <strong dir="ltr">{item.a}</strong></p><p>{item.ar}</p><p className="mt-1">راجعي قاعدة «{lesson.tip.title}»: {lesson.tip.body}</p></div>}
             <div className="mt-5">
-              {!guidedChecked ? <Btn size="lg" className="w-full" disabled={guidedChoice === null} onClick={() => setGuidedChecked(true)}>ورّيني النتيجة</Btn> : correct ? <Btn size="lg" className="w-full" onClick={() => { if (guidedIndex + 1 < lesson.fills.length) { setGuidedIndex((i) => i + 1); setGuidedChoice(null); setGuidedChecked(false); } else setPhase("practice"); }}>{guidedIndex + 1 < lesson.fills.length ? "المثال التالي" : "تمام، أنا جاهزة أتدرّب لوحدي"}</Btn> : <Btn size="lg" className="w-full" onClick={() => { setGuidedChoice(null); setGuidedChecked(false); }}>أعيد المحاولة</Btn>}
+              {!guidedChecked ? <Btn size="lg" className="w-full" disabled={guidedChoice === null} onClick={() => setGuidedChecked(true)}>ورّيني النتيجة</Btn> : correct ? <Btn size="lg" className="w-full" onClick={() => { if (guidedIndex + 1 < lesson.fills.length) { setGuidedIndex((i) => i + 1); setGuidedChoice(null); setGuidedChecked(false); setGuidedIntroduced(false); } else setPhase("practice"); }}>{guidedIndex + 1 < lesson.fills.length ? "المثال التالي" : "تمام، أنا جاهزة أتدرّب لوحدي"}</Btn> : <Btn size="lg" className="w-full" onClick={() => { setGuidedChoice(null); setGuidedChecked(false); }}>أعيد المحاولة</Btn>}
             </div>
           </div>
         </div>
