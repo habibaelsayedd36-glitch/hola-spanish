@@ -1,4 +1,5 @@
 import { NextRequest } from "next/server";
+import { auth } from "@/lib/auth/server";
 import { safeDay } from "@/lib/dates";
 import { fail, finalize, getOrCreateProfile, patchProfile, respond } from "@/lib/server/profile";
 
@@ -8,6 +9,8 @@ const GOALS = [10, 20, 30, 50];
 
 export async function GET(req: NextRequest) {
   try {
+    const { data: session } = await auth.getSession();
+    if (!session?.user) return Response.json({ error: "Unauthorized" }, { status: 401 });
     const day = safeDay(req.nextUrl.searchParams.get("day"));
     const { profile, created } = await getOrCreateProfile();
     const { state } = await finalize(profile, day);
@@ -20,6 +23,8 @@ export async function GET(req: NextRequest) {
 
 export async function PATCH(req: NextRequest) {
   try {
+    const { data: session } = await auth.getSession();
+    if (!session?.user) return Response.json({ error: "Unauthorized" }, { status: 401 });
     const { profile, created } = await getOrCreateProfile();
     const body = (await req.json()) as {
       name?: unknown;
