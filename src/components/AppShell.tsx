@@ -362,9 +362,9 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
 
   return (
     <AppCtx.Provider value={ctxValue as Ctx}>
-      <div className="hola-shell min-h-dvh lg:flex">
+      <div className="hola-shell duo-app min-h-dvh lg:flex">
         {/* الشريط الجانبي — سطح المكتب */}
-        <aside className={cn("hola-sidebar no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "escape" && "lg:flex")}>
+        <aside className={cn("hola-sidebar duo-sidebar no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "escape" && "lg:flex")}>
           <button
             type="button"
             onClick={() => go("path")}
