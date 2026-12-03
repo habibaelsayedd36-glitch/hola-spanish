@@ -463,7 +463,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         {/* المحتوى */}
         <main
           className={cn(
-            view === "escape" ? "relative h-[100dvh] w-full max-w-none flex-none overflow-hidden p-0" : "mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-8",
+            view === "escape" ? "relative min-h-[100dvh] w-full max-w-none flex-none overflow-y-auto overflow-x-hidden p-0" : "mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-8",
             immersive ? "hidden" : "pb-28 lg:pb-10",
           )}
         >
