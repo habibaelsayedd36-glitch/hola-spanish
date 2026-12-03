@@ -115,7 +115,10 @@ export default function LessonPlayer({
   const inputRef = useRef<HTMLInputElement>(null);
   const startedAt = useRef(0);
   const [elapsed, setElapsed] = useState(0);
-  const [phase, setPhase] = useState<"learn" | "practice">(practice || exam ? "practice" : "learn");
+  const [phase, setPhase] = useState<"learn" | "guided" | "practice">(practice || exam ? "practice" : "learn");
+  const [guidedIndex, setGuidedIndex] = useState(0);
+  const [guidedChoice, setGuidedChoice] = useState<number | null>(null);
+  const [guidedChecked, setGuidedChecked] = useState(false);
 
   const ex = queue[idx];
 
@@ -320,11 +323,45 @@ export default function LessonPlayer({
             {lesson.tip.ex?.map(([es, ar], i) => <div key={es + i} className="mt-3 rounded-xl bg-surface p-3"><b className="text-brand-ink" dir="ltr">{es}</b><p className="mt-1 text-xs text-muted">{ar}</p></div>)}
           </section>
           <div className="sticky bottom-3 mt-7">
-            <Btn size="lg" className="w-full shadow-xl" onClick={() => setPhase("practice")}>فهمت الشرح — ابدأ التدريب</Btn>
+            <Btn size="lg" className="w-full shadow-xl" onClick={() => setPhase("guided")}>فهمت الشرح — طبّقي معايا</Btn>
           </div>
         </div>
       </div>
     );
+  }
+
+  if (!exam && !practice && !done && phase === "guided" && lesson) {
+    const item = lesson.fills[guidedIndex];
+    if (item) {
+      const correct = guidedChoice === item.o.indexOf(item.a);
+      return (
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-paper">
+          <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
+            <div className="flex items-center justify-between">
+              <button onClick={() => setPhase("learn")} className="rounded-full p-2 text-muted"><X size={22}/></button>
+              <span className="text-xs font-black text-brand">تطبيق مع المدرّس · {guidedIndex + 1}/{lesson.fills.length}</span>
+            </div>
+            <div className="mt-5 rounded-3xl bg-[#183a32] p-6 text-white">
+              <div className="text-sm font-bold text-emerald-200">نفكر فيها سوا</div>
+              <h1 className="mt-2 text-2xl font-black">اختاري الكلمة اللي تكمل الجملة</h1>
+              <p className="mt-2 text-sm leading-7 text-white/80">افتكري الشرح اللي فوق. اختاري، وبعدها هشرحلك ليه الإجابة صح أو نرجع نحاول مع بعض.</p>
+            </div>
+            <div className="mt-5 rounded-2xl border border-sand bg-surface p-5">
+              <p className="text-sm text-muted">{item.ar}</p>
+              <p className="mt-3 text-2xl font-black text-brand-ink" dir="ltr">{item.q}</p>
+            </div>
+            <div className="mt-4 grid gap-2">
+              {item.o.map((option, index) => <button key={option} disabled={guidedChecked} onClick={() => setGuidedChoice(index)} className={cn("rounded-2xl border-2 p-4 text-start font-bold", guidedChoice === index ? "border-brand bg-brand-soft" : "border-sand bg-surface", guidedChecked && index === item.o.indexOf(item.a) ? "border-emerald-500 bg-emerald-50" : "")}><span className="me-3 text-muted">{String.fromCharCode(65 + index)}</span><span dir="ltr">{option}</span></button>)}
+            </div>
+            {guidedChecked && <div className={cn("mt-4 rounded-2xl p-4 text-sm leading-7", correct ? "bg-emerald-50 text-emerald-950" : "bg-amber-50 text-amber-950")}><b>{correct ? "ممتاز، كده فهمتي 👏" : "قربنا! خلينا نفهم السبب"}</b><p className="mt-1">الإجابة الصحيحة: <strong dir="ltr">{item.a}</strong></p><p>{item.ar}</p><p className="mt-1">راجعي قاعدة «{lesson.tip.title}»: {lesson.tip.body}</p></div>}
+            <div className="mt-5">
+              {!guidedChecked ? <Btn size="lg" className="w-full" disabled={guidedChoice === null} onClick={() => setGuidedChecked(true)}>ورّيني النتيجة</Btn> : correct ? <Btn size="lg" className="w-full" onClick={() => { if (guidedIndex + 1 < lesson.fills.length) { setGuidedIndex((i) => i + 1); setGuidedChoice(null); setGuidedChecked(false); } else setPhase("practice"); }}>{guidedIndex + 1 < lesson.fills.length ? "المثال التالي" : "تمام، أنا جاهزة أتدرّب لوحدي"}</Btn> : <Btn size="lg" className="w-full" onClick={() => { setGuidedChoice(null); setGuidedChecked(false); }}>أعيد المحاولة</Btn>}
+            </div>
+          </div>
+        </div>
+      );
+    }
+    setPhase("practice");
   }
 
   if (done) {
