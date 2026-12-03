@@ -140,8 +140,8 @@ export function speakInLanguage(
     const voice = preferred ?? candidates[0];
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang ?? lang;
-    utterance.rate = lang === "ar-EG" ? 0.98 : 0.88;
-    utterance.pitch = 1.02;
+    utterance.rate = lang === "ar-EG" ? 0.9 : 0.84;
+    utterance.pitch = 1.04;
     utterance.volume = 1;
     let finished = false;
     const finish = () => {
