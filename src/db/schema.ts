@@ -26,6 +26,11 @@ export const profiles = pgTable("profiles", {
   variant: text("variant").notNull().default("es"),
   studySeconds: integer("study_seconds").notNull().default(0),
   isDemo: boolean("is_demo").notNull().default(false),
+  whatsappPhone: text("whatsapp_phone"),
+  whatsappLinkCode: text("whatsapp_link_code"),
+  whatsappLinkExpiresAt: timestamp("whatsapp_link_expires_at"),
+  whatsappConnectedAt: timestamp("whatsapp_connected_at"),
+  whatsappLastInboundAt: timestamp("whatsapp_last_inbound_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -212,5 +217,11 @@ export const userAchievements = pgTable(
   },
   (t) => [uniqueIndex("user_achievements_profile_ach_idx").on(t.profileId, t.achievementId)],
 );
+
+export const whatsappWebhookEvents = pgTable("whatsapp_webhook_events", {
+  messageId: text("message_id").primaryKey(),
+  profileId: text("profile_id").references(() => profiles.id, { onDelete: "set null" }),
+  receivedAt: timestamp("received_at").defaultNow().notNull(),
+});
 
 export type ProfileRow = typeof profiles.$inferSelect;
