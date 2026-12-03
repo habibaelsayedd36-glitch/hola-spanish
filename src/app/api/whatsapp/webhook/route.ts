@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { and, eq, gt, isNull } from "drizzle-orm";
 import { db } from "@/db";
-import { profiles, whatsappWebhookEvents } from "@/db/schema";
+import { profiles, whatsappWebhookEvents, whatsappVoiceSubmissions } from "@/db/schema";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -110,6 +110,12 @@ export async function POST(req: NextRequest) {
         if (!transcript) { await sendText(sender, "مش قادرة أسمع كلام واضح في التسجيل. جربي تبعتيه تاني."); continue; }
         const result = await coach(transcript);
         const score = Math.max(0, Math.min(100, Math.round(result.score || 0)));
+        await db.insert(whatsappVoiceSubmissions).values({
+          profileId: linked.id, messageId: id, transcript,
+          corrected: result.corrected || transcript,
+          feedback: result.feedback || "", grammar: result.grammar || "",
+          vocabulary: result.vocabulary || "", score,
+        }).onConflictDoNothing();
         const reply = `سمعتك بتقولي: “${transcript}”\n\nالتصحيح: ${result.corrected || transcript}\n\nالشرح: ${result.feedback || "شغل كويس!"}\n\nالقواعد: ${result.grammar || "مفيش ملاحظة إضافية."}\n\nمفردات أفضل: ${result.vocabulary || "استمري في التدريب."}\n\nتقييم اللغة من النص: ${score}/100. ملاحظة: التقييم ده للنص والقواعد والمفردات، مش قياس دقيق للنطق.`;
         await sendText(sender, reply);
       } else if (message.type === "text") {
