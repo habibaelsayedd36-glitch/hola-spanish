@@ -121,6 +121,18 @@ export default function LessonPlayer({
   const [guidedChoice, setGuidedChoice] = useState<number | null>(null);
   const [guidedChecked, setGuidedChecked] = useState(false);
   const [guidedIntroduced, setGuidedIntroduced] = useState(false);
+  const [loloSpeaking, setLoloSpeaking] = useState(false);
+
+  const playLolo = (arabicText: string, spanishText?: string) => {
+    stopSpeaking();
+    setLoloSpeaking(true);
+    const started = speakInLanguage(arabicText, "ar-EG", () => {
+      if (spanishText) {
+        speakInLanguage(spanishText, "es-ES", () => setLoloSpeaking(false), () => setLoloSpeaking(true));
+      } else setLoloSpeaking(false);
+    }, () => setLoloSpeaking(true));
+    if (!started) setLoloSpeaking(false);
+  };
 
   const ex = queue[idx];
 
@@ -340,7 +352,7 @@ export default function LessonPlayer({
               <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${((learnIndex + 1) / learnSteps.length) * 100}%` }} />
             </div>
             <div className="mt-5 flex items-center gap-4 rounded-3xl border border-brand/15 bg-[#fffaf0] p-4 shadow-sm">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20 animate-bounce"><img src="/teacher-enrique.svg" alt="لولو، شخصية الإسباني" className="h-full w-full object-cover" /><span className="absolute bottom-5 left-1/2 h-1.5 w-3 -translate-x-1/2 rounded-full bg-[#8b5148] animate-pulse" /></div>
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20 animate-bounce"><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-cover" /><span className={cn("absolute bottom-[24%] left-1/2 -translate-x-1/2 rounded-full bg-[#27634e] transition-all duration-100", loloSpeaking ? "h-3 w-5 rounded-[50%]" : "h-1.5 w-3")} /></div>
               <div className="min-w-0 flex-1">
                 <div className="font-black text-brand-ink">لولو · صاحبك في رحلة الإسباني</div>
                 <p className="mt-1 text-sm leading-6 text-muted">هشرحلك بالعربي، وأنطق الإسباني معاكي خطوة بخطوة.</p>
@@ -391,13 +403,13 @@ export default function LessonPlayer({
               </div>
               <div className="mt-8 rounded-3xl bg-[#183a32] p-6 text-white">
                 <div className="flex items-center gap-3">
-                  <img src="/teacher-enrique.svg" alt="لولو" className="h-16 w-16 rounded-full object-cover" />
+                  <img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-16 w-16 rounded-full object-cover" />
                   <div><div className="font-black text-emerald-200">لولو</div><div className="text-sm text-white/75">مش هنختبرك في حاجة لسه متعلمتيهاش</div></div>
                 </div>
                 <p className="mt-5 text-lg leading-8">قبل السؤال، اتعلمي الجملة دي:</p>
                 <p className="mt-3 text-3xl font-black" dir="ltr">{item.q.replace("____", item.a)}</p>
                 <p className="mt-2 text-white/85">{item.ar}</p>
-                <button type="button" onClick={() => speakInLanguage(`الجملة هي: ${item.a}. ${item.ar}`, "ar-EG", () => speakInLanguage(item.a, "es-ES"))} className="mt-4 rounded-full bg-white/15 px-5 py-3 text-sm font-bold">▶ اسمعي لولو وهو بيشرح</button>
+                <button type="button" onClick={() => playLolo(`الجملة هي: ${item.a}. ${item.ar}`, item.a)} className="mt-4 rounded-full bg-white/15 px-5 py-3 text-sm font-bold">▶ اسمعي لولو وهو بيشرح</button>
               </div>
               <div className="mt-auto pt-5"><Btn size="lg" className="w-full" onClick={() => setGuidedIntroduced(true)}>فهمت، اختبرني في اللي اتعلمته</Btn></div>
             </div>
