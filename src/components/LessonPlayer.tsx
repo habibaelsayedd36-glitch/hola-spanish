@@ -22,7 +22,7 @@ import {
   type Answer,
   type Exercise,
 } from "@/lib/exercises";
-import { isSpeechSupported, sfx, stopSpeaking } from "@/lib/audio";
+import { isSpeechSupported, sfx, speak, stopSpeaking } from "@/lib/audio";
 import { ACHIEVEMENT_BY_ID } from "@/lib/content/achievements";
 import { Btn, Es, Modal, ModalHeader, Progress, cn } from "./ui";
 import { ExerciseView } from "./exercises";
@@ -305,23 +305,31 @@ export default function LessonPlayer({
             <div className="mb-3"><div className="text-xs font-black tracking-widest text-brand">01 · VOCABULARY</div><h2 className="mt-1 text-xl font-black">الكلمات ومعانيها</h2></div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {lesson.words.map(([es, ar, gender, note], i) => (
-                <div key={es + i} className="rounded-2xl border border-sand bg-surface p-3">
-                  <div className="flex items-center justify-between gap-1"><b className="text-brand-ink" dir="ltr">{es}</b>{gender && <span className="text-[10px] text-muted">{gender === "m" ? "مذكر" : "مؤنث"}</span>}</div>
-                  <div className="mt-1 text-sm">{ar}</div>{note && <div className="mt-1 text-xs text-muted">{note}</div>}
-                </div>
+                <button type="button" key={es + i} onClick={() => speak(es, { rate: 0.82, force: true })} className="rounded-2xl border border-sand bg-surface p-3 text-start transition hover:border-brand">
+                  <div className="flex items-center justify-between gap-1"><b className="text-brand-ink" dir="ltr">{es}</b><span className="text-xs text-brand">▶ اسمعي</span></div>
+                  <div className="mt-1 text-sm">{ar}</div>{gender && <div className="mt-1 text-[10px] text-muted">{gender === "m" ? "اسم مذكر" : "اسم مؤنث"}</div>}{note && <div className="mt-1 text-xs text-muted">{note}</div>}
+                </button>
               ))}
             </div>
           </section>
           <section className="mt-7">
             <div className="mb-3"><div className="text-xs font-black tracking-widest text-brand">02 · IN CONTEXT</div><h2 className="mt-1 text-xl font-black">إزاي نستخدم الكلمات؟</h2></div>
-            <div className="space-y-2">{lesson.phrases.map(([es, ar], i) => <div key={es + i} className="rounded-2xl border border-sand bg-surface p-4"><div className="text-lg font-extrabold text-brand-ink" dir="ltr">{es}</div><div className="mt-1 text-sm text-muted">{ar}</div></div>)}</div>
+            <div className="space-y-2">{lesson.phrases.map(([es, ar], i) => <button type="button" key={es + i} onClick={() => speak(es, { rate: 0.78, force: true })} className="w-full rounded-2xl border border-sand bg-surface p-4 text-start transition hover:border-brand"><div className="flex items-center justify-between gap-3"><div className="text-lg font-extrabold text-brand-ink" dir="ltr">{es}</div><span className="shrink-0 text-xs font-bold text-brand">▶ اسمعي النطق</span></div><div className="mt-1 text-sm text-muted">{ar}</div></button>)}</div>
           </section>
           <section className="mt-7 rounded-3xl border border-brand/20 bg-brand-soft/40 p-5">
             <div className="text-xs font-black tracking-widest text-brand">03 · THE RULE</div>
             <h2 className="mt-1 text-xl font-black">{lesson.tip.title}</h2>
             <p className="mt-3 whitespace-pre-line text-sm leading-8">{lesson.tip.body}</p>
-            {lesson.tip.ex?.map(([es, ar], i) => <div key={es + i} className="mt-3 rounded-xl bg-surface p-3"><b className="text-brand-ink" dir="ltr">{es}</b><p className="mt-1 text-xs text-muted">{ar}</p></div>)}
+            {lesson.tip.ex?.map(([es, ar], i) => <button type="button" key={es + i} onClick={() => speak(es, { rate: 0.78, force: true })} className="mt-3 block w-full rounded-xl bg-surface p-3 text-start"><b className="text-brand-ink" dir="ltr">{es}</b><p className="mt-1 text-xs text-muted">{ar}</p><span className="mt-2 block text-[11px] font-bold text-brand">اضغطي لسماع المثال</span></button>)}
           </section>
+          <div className="mt-5 rounded-2xl border border-sand bg-surface p-4 text-sm leading-7">
+            <b className="text-brand-ink">طريقة المذاكرة قبل ما تكملي</b>
+            <ol className="mt-2 list-decimal space-y-1 ps-5 text-muted">
+              <li>اسمعي كل كلمة مرتين وكرريها بصوتك.</li>
+              <li>اقري الجملة الإسبانية وحاولي تفهميها قبل ما تبصي على الترجمة.</li>
+              <li>اربطي المثال بالقاعدة، مش بالحفظ لوحده.</li>
+            </ol>
+          </div>
           <div className="sticky bottom-3 mt-7">
             <Btn size="lg" className="w-full shadow-xl" onClick={() => setPhase("guided")}>فهمت الشرح — طبّقي معايا</Btn>
           </div>
