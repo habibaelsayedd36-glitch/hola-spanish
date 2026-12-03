@@ -11,7 +11,8 @@ import {
 } from "react";
 import {
   BookOpen,
-  Compass,
+  KeyRound,
+  GraduationCap,
   BookText,
   Target,
   Flame,
@@ -69,10 +70,13 @@ import GrammarView from "./GrammarView";
 import WritingView from "./WritingView";
 import VariantsView from "./VariantsView";
 import LearningPlanView from "./LearningPlanView";
-import WorldHub from "./WorldHub";
+import EscapeRoom from "./EscapeRoom";
+import HomeDashboard from "./HomeDashboard";
 
 export type View =
   | "path"
+  | "curriculum"
+  | "escape"
   | "lesson"
   | "review"
   | "verbs"
@@ -127,7 +131,8 @@ export function useApp(): Ctx {
 
 const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?: boolean }[] = [
   { id: "path", label: "الرئيسية", icon: Home, mobile: true },
-  { id: "world", label: "العالم", icon: Compass, mobile: true },
+  { id: "escape", label: "غرف الهروب", icon: KeyRound, mobile: true },
+  { id: "curriculum", label: "المنهج", icon: GraduationCap, more: true },
   { id: "review", label: "المراجعة", icon: Layers, mobile: true },
   { id: "characters", label: "المحادثة", icon: MessageCircle, mobile: true },
   { id: "grammar", label: "القواعد", icon: GraduationCap, more: true },
@@ -142,8 +147,8 @@ const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?:
 ];
 
 const NAV_GROUPS = [
-  { title: "التعلّم", ids: ["path", "grammar", "verbs", "dictionary"] },
-  { title: "التدريب والاستكشاف", ids: ["review", "world", "stories", "characters", "writing", "variants"] },
+  { title: "ابدئي هنا", ids: ["path", "escape", "curriculum"] },
+  { title: "التعلّم والتدريب", ids: ["grammar", "verbs", "dictionary", "review", "stories", "characters", "writing", "variants"] },
   { title: "تقدّمك", ids: ["plan", "leaderboard", "profile"] },
 ] as const;
 
@@ -426,7 +431,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         </aside>
 
         {/* الشريط العلوي — الجوال */}
-        {view !== "world" ? <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b-2 border-sand bg-surface/95 px-3 py-2 backdrop-blur lg:hidden">
+        {view !== "escape" ? <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b-2 border-sand bg-surface/95 px-3 py-2 backdrop-blur lg:hidden">
           <button type="button" onClick={() => go("path")} className="flex items-center gap-2">
             <Mascot size={38} />
             <span className="text-xl font-extrabold text-brand">هولا</span>
@@ -455,8 +460,8 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         {/* المحتوى */}
         <main
           className={cn(
-            view === "world" ? "relative h-[100dvh] w-full max-w-none flex-none overflow-hidden p-0" : "mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-8",
-            immersive ? "hidden" : view === "world" ? "" : "pb-28 lg:pb-10",
+            view === "escape" ? "relative h-[100dvh] w-full max-w-none flex-none overflow-hidden p-0" : "mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-8",
+            immersive ? "hidden" : "pb-28 lg:pb-10",
           )}
         >
           {offline ? (
@@ -464,8 +469,9 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
               📡 وضع عدم الاتصال: تعرض آخر بيانات محفوظة. الدروس تحتاج اتصالاً بالإنترنت.
             </div>
           ) : null}
-          {view === "path" ? <PathView /> : null}
-          {view === "world" ? <WorldHub /> : null}
+          {view === "path" ? <HomeDashboard /> : null}
+          {view === "curriculum" ? <PathView /> : null}
+          {view === "escape" ? <EscapeRoom /> : null}
           {view === "grammar" ? <GrammarView /> : null}
           {view === "review" ? <ReviewView /> : null}
           {view === "verbs" ? <VerbView /> : null}
@@ -482,7 +488,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         </main>
 
         {/* شريط التنقل السفلي — الجوال */}
-        {view !== "world" ? <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sand bg-surface lg:hidden">
+        {view !== "escape" ? <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sand bg-surface lg:hidden">
           {NAV.filter((n) => n.mobile).map((item) => {
             const Icon = item.icon;
             const active = activeNav === item.id;
