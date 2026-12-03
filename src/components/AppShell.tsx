@@ -71,11 +71,13 @@ import VariantsView from "./VariantsView";
 import LearningPlanView from "./LearningPlanView";
 import EscapeRoom from "./EscapeRoom";
 import HomeDashboard from "./HomeDashboard";
+import PersonalLearningStudio from "./PersonalLearningStudio";
 
 export type View =
   | "path"
   | "curriculum"
   | "escape"
+  | "studio"
   | "lesson"
   | "review"
   | "verbs"
@@ -131,6 +133,7 @@ export function useApp(): Ctx {
 const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?: boolean }[] = [
   { id: "path", label: "الرئيسية", icon: Home, mobile: true },
   { id: "escape", label: "غرف الهروب", icon: KeyRound, mobile: true },
+  { id: "studio", label: "تعلم على ذوقك", icon: Sparkles, more: true },
   { id: "curriculum", label: "المنهج", icon: GraduationCap, more: true },
   { id: "review", label: "المراجعة", icon: Layers, mobile: true },
   { id: "characters", label: "المحادثة", icon: MessageCircle, mobile: true },
@@ -146,7 +149,7 @@ const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?:
 ];
 
 const NAV_GROUPS = [
-  { title: "ابدئي هنا", ids: ["path", "escape", "curriculum"] },
+  { title: "ابدئي هنا", ids: ["path", "escape", "studio", "curriculum"] },
   { title: "التعلّم والتدريب", ids: ["grammar", "verbs", "dictionary", "review", "stories", "characters", "writing", "variants"] },
   { title: "تقدّمك", ids: ["plan", "leaderboard", "profile"] },
 ] as const;
@@ -471,6 +474,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
           {view === "path" ? <HomeDashboard /> : null}
           {view === "curriculum" ? <PathView /> : null}
           {view === "escape" ? <EscapeRoom /> : null}
+          {view === "studio" ? <PersonalLearningStudio /> : null}
           {view === "grammar" ? <GrammarView /> : null}
           {view === "review" ? <ReviewView /> : null}
           {view === "verbs" ? <VerbView /> : null}
