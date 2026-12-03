@@ -1,15 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Enrique, Spanish teacher">
-<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7dfc6"/><stop offset="1" stop-color="#e9bfa0"/></linearGradient><linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#47799a"/><stop offset="1" stop-color="#23445d"/></linearGradient></defs>
-<circle cx="160" cy="160" r="158" fill="url(#bg)"/>
-<path d="M36 320c8-67 48-100 124-100s116 33 124 100" fill="url(#shirt)"/>
-<path d="M116 225l44 43 44-43-13-27h-62z" fill="#f3c6a6"/>
-<path d="M102 132c0-66 25-98 59-98 45 0 67 36 62 102l-9 57c-7 37-28 56-55 56s-50-22-56-58z" fill="#f1bd98"/>
-<path d="M101 132c-10-60 13-108 66-108 50 0 73 37 62 104-9-14-16-34-18-53-27 20-62 27-107 23z" fill="#3d2b25"/>
-<path d="M118 140q17-12 33 0M170 140q17-12 33 0" fill="none" stroke="#57382e" stroke-width="5" stroke-linecap="round"/>
-<ellipse cx="135" cy="151" rx="5" ry="7" fill="#302522"/><ellipse cx="185" cy="151" rx="5" ry="7" fill="#302522"/>
-<path d="M153 160l-5 21 14 2" fill="none" stroke="#c9896c" stroke-width="4" stroke-linecap="round"/>
-<path d="M137 194q23 22 47 0" fill="none" stroke="#8e3f3a" stroke-width="7" stroke-linecap="round"/>
-<path d="M95 320q6-60 35-85l30 31 30-31q30 25 35 85" fill="#315c78"/>
-<path d="M160 266l-12 54h24z" fill="#f8f4eb"/>
-<circle cx="160" cy="160" r="157" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Lolo the friendly Spanish-learning gecko mascot">
+<defs><linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ef75"/><stop offset="1" stop-color="#55bd75"/></linearGradient><linearGradient id="belly" x2="0" y2="1"><stop stop-color="#fff4c8"/><stop offset="1" stop-color="#f5d99b"/></linearGradient></defs>
+<circle cx="160" cy="160" r="158" fill="#e8f8d9"/>
+<path d="M70 238c-25 15-42 5-43-10-2-17 18-27 39-20 17 6 22 20 4 30z" fill="url(#skin)"/>
+<path d="M246 232c31 12 42 1 40-14-3-18-25-23-43-11-15 10-15 22 3 25z" fill="url(#skin)"/>
+<path d="M75 320c7-62 40-91 85-91s78 29 85 91" fill="url(#skin)"/>
+<ellipse cx="160" cy="157" rx="104" ry="110" fill="url(#skin)"/>
+<path d="M88 96Q58 55 87 47q32-8 46 35M232 96q30-41 1-49-32-8-46 35" fill="#72d38a" stroke="#4aa96b" stroke-width="7"/>
+<ellipse cx="124" cy="143" rx="28" ry="36" fill="#fff"/><ellipse cx="196" cy="143" rx="28" ry="36" fill="#fff"/>
+<ellipse cx="130" cy="150" rx="12" ry="18" fill="#273c38"/><ellipse cx="190" cy="150" rx="12" ry="18" fill="#273c38"/>
+<circle cx="134" cy="143" r="5" fill="#fff"/><circle cx="194" cy="143" r="5" fill="#fff"/>
+<ellipse cx="92" cy="185" rx="16" ry="9" fill="#f58d82" opacity=".7"/><ellipse cx="228" cy="185" rx="16" ry="9" fill="#f58d82" opacity=".7"/>
+<path d="M128 190q32 34 64 0" fill="none" stroke="#27634e" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="160" cy="236" rx="55" ry="30" fill="url(#belly)"/>
+<path d="M112 278q-23 8-29 31M208 278q23 8 29 31" fill="none" stroke="#55bd75" stroke-width="14" stroke-linecap="round"/>
+<path d="M115 91q45-28 90 0" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+<circle cx="160" cy="52" r="14" fill="#ffd45e"/><path d="M160 29v-12m0 70V75m-23-23h-12m70 0h-12" stroke="#f0b83d" stroke-width="6" stroke-linecap="round"/>
 </svg>
