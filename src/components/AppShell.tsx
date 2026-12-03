@@ -126,13 +126,13 @@ export function useApp(): Ctx {
 }
 
 const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?: boolean }[] = [
-  { id: "path", label: "المسار", icon: Home, mobile: true },
+  { id: "path", label: "الرئيسية", icon: Home, mobile: true },
   { id: "world", label: "العالم", icon: Compass, mobile: true },
-  { id: "grammar", label: "القواعد", icon: GraduationCap, mobile: true },
   { id: "review", label: "المراجعة", icon: Layers, mobile: true },
-  { id: "verbs", label: "الأفعال", icon: Repeat, mobile: true },
+  { id: "characters", label: "المحادثة", icon: MessageCircle, mobile: true },
+  { id: "grammar", label: "القواعد", icon: GraduationCap, more: true },
+  { id: "verbs", label: "الأفعال", icon: Repeat, more: true },
   { id: "stories", label: "القصص", icon: BookOpen, more: true },
-  { id: "characters", label: "المحادثة", icon: MessageCircle, more: true },
   { id: "writing", label: "الكتابة", icon: PenLine, more: true },
   { id: "dictionary", label: "القاموس", icon: BookText, more: true },
   { id: "variants", label: "اللهجات", icon: Globe, more: true },
@@ -141,7 +141,7 @@ const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?:
   { id: "plan", label: "خطتي", icon: Target, more: true },
 ];
 
-const STATE_CACHE = "hola_state_cache";
+const NAV_GROUPS = [\n  { title: "التعلّم", ids: ["path", "grammar", "verbs", "dictionary"] },\n  { title: "التدريب والاستكشاف", ids: ["review", "world", "stories", "characters", "writing", "variants"] },\n  { title: "تقدّمك", ids: ["plan", "leaderboard", "profile"] },\n] as const;\n\nconst STATE_CACHE = "hola_state_cache";
 
 function cacheState(state: AppState): void {
   try {
@@ -366,7 +366,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
           </button>
 
           <nav className="mt-4 flex-1 space-y-1 overflow-y-auto pe-1">
-            {NAV.map((item) => {
+            {NAV_GROUPS.map((group) => (\n              <section key={group.title} className="mb-5">\n                <div className="mb-2 px-3 text-[10px] font-black tracking-[.16em] text-muted">{group.title}</div>\n                {group.ids.map((id) => {\n                  const item = NAV.find((entry) => entry.id === id)!;
               const Icon = item.icon;
               const active = activeNav === item.id;
               return (
@@ -455,7 +455,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         {/* المحتوى */}
         <main
           className={cn(
-            view === "world" ? "relative h-[100dvh] w-full max-w-none flex-none overflow-hidden p-0" : "mx-auto w-full max-w-3xl flex-1 px-3 py-4 sm:px-5 lg:py-8",
+            view === "world" ? "relative h-[100dvh] w-full max-w-none flex-none overflow-hidden p-0" : "mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-8",
             immersive ? "hidden" : view === "world" ? "" : "pb-28 lg:pb-10",
           )}
         >
