@@ -141,7 +141,11 @@ const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?:
   { id: "plan", label: "خطتي", icon: Target, more: true },
 ];
 
-const NAV_GROUPS = [\n  { title: "التعلّم", ids: ["path", "grammar", "verbs", "dictionary"] },\n  { title: "التدريب والاستكشاف", ids: ["review", "world", "stories", "characters", "writing", "variants"] },\n  { title: "تقدّمك", ids: ["plan", "leaderboard", "profile"] },\n] as const;\n\nconst STATE_CACHE = "hola_state_cache";
+const NAV_GROUPS = [
+  { title: "التعلّم", ids: ["path", "grammar", "verbs", "dictionary"] },
+  { title: "التدريب والاستكشاف", ids: ["review", "world", "stories", "characters", "writing", "variants"] },
+  { title: "تقدّمك", ids: ["plan", "leaderboard", "profile"] },
+] as const;\n\nconst STATE_CACHE = "hola_state_cache";
 
 function cacheState(state: AppState): void {
   try {
