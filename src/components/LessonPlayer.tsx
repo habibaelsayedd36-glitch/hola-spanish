@@ -340,10 +340,7 @@ export default function LessonPlayer({
               <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${((learnIndex + 1) / learnSteps.length) * 100}%` }} />
             </div>
             <div className="mt-5 flex items-center gap-4 rounded-3xl border border-brand/15 bg-[#fffaf0] p-4 shadow-sm">
-              <div className="relative grid h-20 w-20 shrink-0 place-items-center rounded-full bg-[#f2d7bd] text-5xl" aria-label="المدرّس">
-                <span>👨🏻‍🏫</span>
-                <span className="absolute bottom-3 left-1/2 h-1.5 w-3 -translate-x-1/2 rounded-full bg-[#8b5148] animate-pulse" />
-              </div>
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20"><img src="/teacher-enrique.svg" alt="إنريكي، مدرس الإسباني" className="h-full w-full object-cover" /><span className="absolute bottom-5 left-1/2 h-1.5 w-3 -translate-x-1/2 rounded-full bg-[#8b5148] animate-pulse" /></div>
               <div className="min-w-0 flex-1">
                 <div className="font-black text-brand-ink">إنريكي · مدرسك الإسباني</div>
                 <p className="mt-1 text-sm leading-6 text-muted">هشرحلك بالعربي، وأنطق الإسباني معاكي خطوة بخطوة.</p>
@@ -394,7 +391,7 @@ export default function LessonPlayer({
               </div>
               <div className="mt-8 rounded-3xl bg-[#183a32] p-6 text-white">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-16 w-16 place-items-center rounded-full bg-[#f2d7bd] text-4xl">👨🏻‍🏫</div>
+                  <img src="/teacher-enrique.svg" alt="إنريكي" className="h-16 w-16 rounded-full object-cover" />
                   <div><div className="font-black text-emerald-200">إنريكي</div><div className="text-sm text-white/75">مش هنختبرك في حاجة لسه متعلمتيهاش</div></div>
                 </div>
                 <p className="mt-5 text-lg leading-8">قبل السؤال، اتعلمي الجملة دي:</p>
