@@ -1,11 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
-import { BookOpen, BriefcaseBusiness, Globe2, Headphones, Link2, MessageCircle, Plane, Send, Sparkles, Target, Upload } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Link2, MessageCircle, Plane, Send, Sparkles, Target, Upload } from "lucide-react";
 import { useApp } from "./AppShell";
 
 const GOALS=[{id:"travel",title:"السفر والتعامل اليومي",desc:"المطار، الفندق، المطاعم والاتجاهات",icon:Plane},{id:"work",title:"الشغل مع عملاء أجانب",desc:"اجتماعات، إيميلات، تفاوض وخدمة عملاء",icon:BriefcaseBusiness},{id:"interview",title:"مقابلات العمل",desc:"التعريف بنفسك والإجابة بثقة",icon:MessageCircle},{id:"study",title:"الدراسة والاختبارات",desc:"قراءة وكتابة ومفردات أكاديمية",icon:BookOpen}];
 export default function PersonalLearningStudio(){
- const {state}=useApp();
+ useApp();
  const [goal,setGoal]=useState("travel"); const [source,setSource]=useState(""); const [notes,setNotes]=useState(""); const [channel,setChannel]=useState("telegram"); const [saved,setSaved]=useState(false);
  useEffect(()=>{try{const v=localStorage.getItem("hola_personal_goal");if(v)setGoal(v)}catch{}},[]);
  const choose=(id:string)=>{setGoal(id);try{localStorage.setItem("hola_personal_goal",id)}catch{}setSaved(true)};
