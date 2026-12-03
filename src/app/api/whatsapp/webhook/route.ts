@@ -38,7 +38,8 @@ async function sendText(to: string, body: string) {
     body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to, type: "text", text: { preview_url: false, body } }),
     signal: AbortSignal.timeout(20000),
   });
-  if (!res.ok) console.error("WhatsApp send failed", res.status, (await res.text()).slice(0, 500));
+  if (!res.ok) { console.error("WhatsApp send failed", res.status, (await res.text()).slice(0, 500)); return false; }
+  return true;
 }
 
 async function transcribeAudio(mediaId: string) {
@@ -97,9 +98,10 @@ export async function POST(req: NextRequest) {
         const code = message.type === "text" ? (message.text?.body || "").trim() : "";
         const [pending] = code ? await db.select().from(profiles).where(and(eq(profiles.whatsappLinkCode, code), gt(profiles.whatsappLinkExpiresAt, new Date()))).limit(1) : [];
         if (pending) {
+          const confirmed = await sendText(sender, "تم ربط حسابك في Hola Spanish بنجاح! هنبعتلك تدريباتك هنا. ¡Vamos!");
+          if (!confirmed) continue;
           await db.update(profiles).set({ whatsappPhone: sender, whatsappLinkCode: null, whatsappLinkExpiresAt: null, whatsappConnectedAt: new Date(), whatsappLastInboundAt: new Date() }).where(eq(profiles.id, pending.id));
           await db.update(whatsappWebhookEvents).set({ profileId: pending.id }).where(eq(whatsappWebhookEvents.messageId, id));
-          await sendText(sender, "تم ربط حسابك في Hola Spanish بنجاح! هنبعتلك تدريباتك هنا. ¡Vamos!");
         } else await sendText(sender, "لربط رقمك، افتحي Hola Spanish > مدرب WhatsApp واضغطي إنشاء كود الربط، ثم ابعتي الكود هنا.");
         continue;
       }
