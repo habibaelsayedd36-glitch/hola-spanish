@@ -350,7 +350,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
     <AppCtx.Provider value={ctxValue as Ctx}>
       <div className="min-h-dvh lg:flex">
         {/* الشريط الجانبي — سطح المكتب */}
-        <aside className={cn("no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4 lg:flex", view === "world" && "lg:hidden")}>
+        <aside className={cn("no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "world" && "lg:flex")}>
           <button
             type="button"
             onClick={() => go("path")}
