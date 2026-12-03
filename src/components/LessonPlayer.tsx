@@ -352,13 +352,11 @@ export default function LessonPlayer({
               <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${((learnIndex + 1) / learnSteps.length) * 100}%` }} />
             </div>
             <div className="mt-5 flex items-center gap-4 rounded-3xl border border-brand/15 bg-[#fffaf0] p-4 shadow-sm">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20 animate-bounce"><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-cover" /><span className={cn("absolute bottom-[24%] left-1/2 -translate-x-1/2 rounded-full bg-[#27634e] transition-all duration-100", loloSpeaking ? "h-3 w-5 rounded-[50%]" : "h-1.5 w-3")} /></div>
+              <div className={cn("relative h-28 w-28 shrink-0 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1.5 shadow-[0_12px_28px_rgba(31,92,59,.16)] ring-1 ring-[#8fc99b]/50", loloSpeaking ? "animate-lolo-talk" : "animate-floaty")}><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-contain" /></div>
               <div className="min-w-0 flex-1">
-                <div className="font-black text-brand-ink">لولو · صاحبك في رحلة الإسباني</div>
-                <p className="mt-1 text-sm leading-6 text-muted">هشرحلك بالعربي، وأنطق الإسباني معاكي خطوة بخطوة.</p>
-                <button type="button" onClick={() => speakInLanguage(teacherNarration, "ar-EG", () => {
-                  if (step?.spanish) speakInLanguage(step.spanish, "es-ES");
-                })} className="mt-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white">▶ اسمعي لولو</button>
+                <div className="flex items-center gap-2"><div className="font-black text-brand-ink">لولو</div><span className="rounded-full bg-[#e4f4e6] px-2.5 py-1 text-[11px] font-extrabold text-[#267348]">رفيقك الذكي</span></div>
+                <p className="mt-1 text-sm leading-6 text-muted">اسمعي الشرح كامل براحتك، وبعدها نجرب مع بعض.</p>
+                <button type="button" onClick={() => playLolo(teacherNarration, step?.spanish || undefined)} className="mt-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white">▶ اسمعي لولو</button>
               </div>
             </div>
             <div className="mt-6 rounded-3xl bg-[#183a32] p-5 text-white">
@@ -403,13 +401,13 @@ export default function LessonPlayer({
               </div>
               <div className="mt-8 rounded-3xl bg-[#183a32] p-6 text-white">
                 <div className="flex items-center gap-3">
-                  <img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-16 w-16 rounded-full object-cover" />
+                  <div className="h-20 w-20 shrink-0 rounded-[1.5rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1 shadow-lg"><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-contain" /></div>
                   <div><div className="font-black text-emerald-200">لولو</div><div className="text-sm text-white/75">مش هنختبرك في حاجة لسه متعلمتيهاش</div></div>
                 </div>
                 <p className="mt-5 text-lg leading-8">قبل السؤال، اتعلمي الجملة دي:</p>
                 <p className="mt-3 text-3xl font-black" dir="ltr">{item.q.replace("____", item.a)}</p>
                 <p className="mt-2 text-white/85">{item.ar}</p>
-                <button type="button" onClick={() => playLolo(`الجملة هي: ${item.a}. ${item.ar}`, item.a)} className="mt-4 rounded-full bg-white/15 px-5 py-3 text-sm font-bold">▶ اسمعي لولو وهو بيشرح</button>
+                <button type="button" onClick={() => playLolo(`الجملة هي: ${item.a}. ${item.ar}`, item.a)} className="mt-4 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#183a32] shadow-sm">▶ اسمعي الشرح والنطق</button>
               </div>
               <div className="mt-auto pt-5"><Btn size="lg" className="w-full" onClick={() => setGuidedIntroduced(true)}>فهمت، اختبرني في اللي اتعلمته</Btn></div>
             </div>
