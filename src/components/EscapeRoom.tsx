@@ -284,7 +284,7 @@ export default function EscapeRoom() {
                   <p className="mt-6 text-[10px] font-black tracking-[.18em] text-[#ad7e25]">READY WHEN YOU ARE</p>
                   <h3 className="mt-2 text-2xl font-black text-ink">{teachingDone ? "وقت حل الألغاز!" : "كل حاجة بتبدأ بخطوة"}</h3>
                   <p className="mt-2 max-w-sm text-sm leading-7 text-muted">{teachingDone ? "العبارات اتشرحت. ابدئي التحدي وافتحي الباب بالمفتاح." : "اتعلمي العبارات من الكارت اللي جنبك. أول ما تخلصي، التحدي هيفتح."}</p>
-                  <div className="mt-5 flex items-center gap-2 rounded-full border border-sand px-4 py-2 text-xs font-bold text-muted"><KeyRound size={14} className="text-[#b18a35}"/> {room.puzzles.length} ألغاز بينك وبين المفتاح</div>
+                  <div className="mt-5 flex items-center gap-2 rounded-full border border-sand px-4 py-2 text-xs font-bold text-muted"><KeyRound size={14} className="text-[#b18a35]"/> {room.puzzles.length} ألغاز بينك وبين المفتاح</div>
                 </div>
               ) : (
                 <div className="p-5 sm:p-7">
@@ -308,7 +308,7 @@ export default function EscapeRoom() {
                     })}
                   </div>
                   <div className="mt-4">
-                    <button onClick={() => setShowHint((value) => !value)} className="inline-flex items-center gap-2 rounded-full border border-sand px-4 py-2 text-xs font-bold text-muted"><Lightbulb size={15} className="text-[#b18a35}"/> تلميح صغير</button>
+                    <button onClick={() => setShowHint((value) => !value)} className="inline-flex items-center gap-2 rounded-full border border-sand px-4 py-2 text-xs font-bold text-muted"><Lightbulb size={15} className="text-[#b18a35]"/> تلميح صغير</button>
                     {showHint ? <p className="mt-3 rounded-xl bg-[#fff6e5] p-3 text-sm leading-6 text-[#77551b]">{puzzle.hint}</p> : null}
                   </div>
                   {choice !== null ? (
