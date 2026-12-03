@@ -145,7 +145,9 @@ const NAV_GROUPS = [
   { title: "التعلّم", ids: ["path", "grammar", "verbs", "dictionary"] },
   { title: "التدريب والاستكشاف", ids: ["review", "world", "stories", "characters", "writing", "variants"] },
   { title: "تقدّمك", ids: ["plan", "leaderboard", "profile"] },
-] as const;\n\nconst STATE_CACHE = "hola_state_cache";
+] as const;
+
+const STATE_CACHE = "hola_state_cache";
 
 function cacheState(state: AppState): void {
   try {
