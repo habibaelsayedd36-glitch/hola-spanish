@@ -132,27 +132,28 @@ export function useApp(): Ctx {
 }
 
 const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?: boolean }[] = [
-  { id: "path", label: "الرئيسية", icon: Home, mobile: true },
-  { id: "escape", label: "غرف الهروب", icon: KeyRound, mobile: true },
-  { id: "studio", label: "تعلم على ذوقك", icon: Sparkles, more: true },
-  { id: "curriculum", label: "المنهج", icon: GraduationCap, mobile: true },
-  { id: "review", label: "المراجعة", icon: Layers, mobile: true },
-  { id: "characters", label: "المحادثة", icon: MessageCircle, mobile: true },
-  { id: "grammar", label: "القواعد", icon: GraduationCap, more: true },
-  { id: "verbs", label: "الأفعال", icon: Repeat, more: true },
-  { id: "stories", label: "القصص", icon: BookOpen, more: true },
-  { id: "writing", label: "الكتابة", icon: PenLine, more: true },
-  { id: "dictionary", label: "القاموس", icon: BookText, more: true },
-  { id: "variants", label: "اللهجات", icon: Globe, more: true },
-  { id: "leaderboard", label: "المتصدرون", icon: Trophy, more: true },
-  { id: "profile", label: "حسابي", icon: User, more: true },
-  { id: "plan", label: "خطتي", icon: Target, more: true },
+  { id: "path", label: "رحلتي", icon: Sparkles, mobile: true },
+  { id: "characters", label: "اتكلمي", icon: MessageCircle, mobile: true },
+  { id: "review", label: "تدرّبي", icon: Layers, mobile: true },
+  { id: "studio", label: "اكتشفي", icon: Globe, mobile: true },
+  { id: "profile", label: "أنا", icon: User, mobile: true },
+  { id: "curriculum", label: "خريطة التعلّم", icon: GraduationCap },
+  { id: "escape", label: "المغامرات", icon: KeyRound },
+  { id: "stories", label: "قصص تفاعلية", icon: BookOpen },
+  { id: "grammar", label: "مختبر القواعد", icon: BookText },
+  { id: "verbs", label: "مدرّب الأفعال", icon: Repeat },
+  { id: "writing", label: "ورشة الكتابة", icon: PenLine },
+  { id: "dictionary", label: "بنك الكلمات", icon: BookText },
+  { id: "plan", label: "خطتي", icon: Target },
+  { id: "variants", label: "اللهجات", icon: Globe },
+  { id: "leaderboard", label: "لوحة الأبطال", icon: Trophy },
 ];
 
 const NAV_GROUPS = [
-  { title: "ابدئي هنا", ids: ["path", "escape", "studio", "curriculum"] },
-  { title: "التعلّم والتدريب", ids: ["grammar", "verbs", "dictionary", "review", "stories", "characters", "writing", "variants"] },
-  { title: "تقدّمك", ids: ["plan", "leaderboard", "profile"] },
+  { title: "مساحة التعلّم", ids: ["path", "curriculum", "studio"] },
+  { title: "تحدّي مهاراتك", ids: ["characters", "review", "escape", "stories"] },
+  { title: "أدوات اللغة", ids: ["grammar", "verbs", "writing", "dictionary", "variants"] },
+  { title: "رحلتك", ids: ["plan", "leaderboard", "profile"] },
 ] as const;
 
 const STATE_CACHE = "hola_state_cache";
@@ -363,100 +364,38 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
   return (
     <AppCtx.Provider value={ctxValue as Ctx}>
       <div className="hola-shell duo-app min-h-dvh lg:flex">
-        {/* الشريط الجانبي — سطح المكتب */}
-        <aside className={cn("hola-sidebar duo-sidebar no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "escape" && "lg:flex")}>
-          <button
-            type="button"
-            onClick={() => go("path")}
-            className="flex items-center gap-2.5 rounded-2xl p-1 text-start"
-          >
-            <Mascot size={52} />
-            <div>
-              <div className="text-2xl font-extrabold leading-none text-brand">هولا</div>
-              <div className="font-es text-xs font-bold text-muted" dir="ltr">
-                ¡Hola! · Español
-              </div>
-            </div>
+        {/* مساحة التنقل الجديدة */}
+        <aside className={cn("hola-sidebar no-print sticky top-0 hidden h-dvh w-[88px] shrink-0 flex-col items-center px-3 py-5", view !== "escape" && "lg:flex")}>
+          <button type="button" onClick={() => go("path")} className="hola-brand-mark" aria-label="هولا - الرئيسية">
+            <Mascot size={46} />
           </button>
-
-          <nav className="mt-4 flex-1 space-y-1 overflow-y-auto pe-1">
-            {NAV_GROUPS.map((group) => (
-              <section key={group.title} className="mb-5">
-                <div className="mb-2 px-3 text-[10px] font-black tracking-[.16em] text-muted">{group.title}</div>
-                {group.ids.map((id) => {
-                  const item = NAV.find((entry) => entry.id === id)!;
-                  const Icon = item.icon;
-                  const active = activeNav === item.id;
-                  return (
-                    <button key={item.id} type="button" onClick={() => go(item.id)}
-                      className={cn("mb-1 flex w-full items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm font-bold transition",
-                        active ? "border-brand/30 bg-brand-soft text-brand-ink" : "border-transparent text-ink hover:bg-sand/50")}>
-                      <Icon size={20} />
-                      <span className="flex-1 text-start">{item.label}</span>
-                      {item.id === "review" && dueCount > 0 ? <span className="rounded-full bg-coral px-2 py-0.5 text-xs font-extrabold text-white">{dueCount}</span> : null}
-                    </button>
-                  );
-                })}
-              </section>
-            ))}
+          <nav className="hola-rail-nav mt-8 flex w-full flex-1 flex-col items-center gap-2 overflow-y-auto">
+            {NAV.filter((item) => ["path","characters","review","studio","curriculum","escape","stories","grammar","verbs","writing","dictionary","plan","leaderboard","profile"].includes(item.id)).map((item) => {
+              const Icon = item.icon;
+              const active = activeNav === item.id;
+              return <button key={item.id} type="button" title={item.label} aria-label={item.label} onClick={() => go(item.id)}
+                className={cn("hola-rail-item", active && "active")}>
+                <Icon size={21} strokeWidth={active ? 2.6 : 2} />
+                <span>{item.label}</span>
+                {item.id === "review" && dueCount > 0 ? <i>{dueCount}</i> : null}
+              </button>;
+            })}
           </nav>
-
-          <div className="mt-3 space-y-2.5 rounded-2xl border-2 border-sand bg-paper p-3">
-            <div className="flex items-center gap-3">
-              <Ring value={state.todayXp} max={p.dailyGoal} size={54} />
-              <div className="min-w-0 flex-1">
-                <div className="text-xs font-bold text-muted">هدف اليوم</div>
-                <div className="text-base font-extrabold" dir="ltr">
-                  {state.todayXp} / {p.dailyGoal} XP
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={toggleTheme}
-                aria-label="تبديل المظهر"
-                className="rounded-full border-2 border-sand bg-surface p-2 text-ink hover:bg-sand/50"
-              >
-                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-              </button>
-            </div>
-            <div className="flex items-center justify-between text-sm font-bold">
-              <span className="flex items-center gap-1 text-tango-ink">
-                <Flame size={18} /> {p.streak} يوم
-              </span>
-              <span className="flex items-center gap-1 text-ocean-ink">
-                <Gem size={18} /> {p.gems}
-              </span>
-              <span className="flex items-center gap-1 text-brand-ink">
-                <Zap size={18} /> {p.xp}
-              </span>
-            </div>
+          <div className="hola-rail-footer">
+            <button type="button" onClick={toggleTheme} aria-label="تبديل المظهر">{theme === "dark" ? <Sun size={19}/> : <Moon size={19}/>}</button>
+            <button type="button" onClick={() => go("profile")} aria-label="حسابي"><User size={19}/></button>
           </div>
         </aside>
 
-        {/* الشريط العلوي — الجوال */}
-        {view !== "escape" ? <header className="hola-mobile-header no-print sticky top-0 z-30 flex items-center justify-between border-b-2 border-sand bg-surface/95 px-3 py-3 pt-4 backdrop-blur lg:hidden">
+        {view !== "escape" ? <header className="hola-mobile-header no-print sticky top-0 z-30 flex items-center justify-between lg:hidden">
           <button type="button" onClick={() => go("path")} className="flex items-center gap-2">
-            <Mascot size={38} />
-            <span className="text-xl font-extrabold text-brand">هولا</span>
+            <span className="hola-mobile-brand"><Mascot size={35}/></span>
+            <span className="text-lg font-black">HOLA<span className="text-[#e9a93d]">.</span></span>
           </button>
-          <div className="flex items-center gap-1.5">
-            <span className="flex items-center gap-1 rounded-full bg-tango-soft px-2.5 py-1 text-sm font-extrabold text-tango-ink">
-              <Flame size={16} /> {p.streak}
-            </span>
-            <span className="flex items-center gap-1 rounded-full bg-ocean-soft px-2.5 py-1 text-sm font-extrabold text-ocean-ink">
-              <Gem size={16} /> {p.gems}
-            </span>
-            <span className="flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 text-sm font-extrabold text-brand-ink">
-              <Zap size={16} /> {p.xp}
-            </span>
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label="تبديل المظهر"
-              className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-sand bg-paper text-ink"
-            >
-              {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
-            </button>
+          <div className="flex items-center gap-2">
+            <span className="hola-mobile-stat"><Flame size={16}/>{p.streak}</span>
+            <span className="hola-mobile-stat"><Gem size={16}/>{p.gems}</span>
+            <button type="button" onClick={toggleTheme} className="hola-theme-toggle" aria-label="تبديل المظهر">{theme === "dark" ? <Sun size={17}/> : <Moon size={17}/>}</button>
           </div>
         </header> : null}
 
@@ -491,61 +430,32 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
           {view === "plan" ? <LearningPlanView /> : null}
         </main>
 
-        {/* شريط التنقل السفلي — الجوال */}
-        {view !== "escape" ? <nav className="hola-mobile-nav no-print fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sand bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
+        {/* تنقّل سفلي جديد ومختصر */}
+        {view !== "escape" ? <nav className="hola-mobile-nav no-print fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 lg:hidden">
           {NAV.filter((n) => n.mobile).map((item) => {
             const Icon = item.icon;
-            const active = activeNav === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => go(item.id)}
-                className={cn(
-                  "relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-bold",
-                  active ? "text-brand" : "text-muted",
-                )}
-              >
-                <Icon size={22} />
-                {item.label}
-                {item.id === "review" && dueCount > 0 ? (
-                  <span className="absolute top-1 end-1/4 h-2 w-2 rounded-full bg-coral" />
-                ) : null}
-              </button>
-            );
+            const active = activeNav === item.id || (item.id === "characters" && ["chat","assistant","character-chat"].includes(view)) || (item.id === "studio" && ["grammar","verbs","stories","writing","dictionary","variants","plan","leaderboard"].includes(view));
+            return <button key={item.id} type="button" onClick={() => go(item.id)} className={cn("hola-mobile-tab", active && "active")}>
+              <span className="hola-mobile-tab-icon"><Icon size={20} strokeWidth={active ? 2.7 : 2}/></span>
+              <span>{item.label}</span>
+              {item.id === "review" && dueCount > 0 ? <i>{dueCount}</i> : null}
+            </button>;
           })}
-          <button
-            type="button"
-            onClick={() => setMoreOpen(true)}
-            className={cn(
-              "flex flex-1 flex-col items-center gap-0.5 py-2 text-[11px] font-bold",
-              moreActive ? "text-brand" : "text-muted",
-            )}
-          >
-            <MoreHorizontal size={22} />
-            المزيد
-          </button>
         </nav> : null}
 
-        {/* قائمة المزيد — الجوال */}
         <Modal open={moreOpen} onClose={() => setMoreOpen(false)}>
-          <ModalHeader title="كل الأقسام" onClose={() => setMoreOpen(false)} />
+          <ModalHeader title="كل مساحات هولا" onClose={() => setMoreOpen(false)} />
           <div className="space-y-5">
             {NAV_GROUPS.map((group) => (
               <section key={group.title}>
-                <h3 className="mb-2 text-xs font-black text-muted">{group.title}</h3>
+                <h3 className="mb-3 text-xs font-black tracking-wide text-muted">{group.title}</h3>
                 <div className="grid grid-cols-2 gap-2.5">
-                  {group.ids.filter((id) => !["path", "escape", "review", "characters"].includes(id)).map((id) => {
+                  {group.ids.filter((id) => !["path","characters","review","studio","profile"].includes(id)).map((id) => {
                     const item = NAV.find((entry) => entry.id === id)!;
                     const Icon = item.icon;
-                    const active = activeNav === item.id;
-                    return (
-                      <button key={item.id} type="button" onClick={() => go(item.id)}
-                        className={cn("flex items-center gap-2.5 rounded-2xl border p-3 text-start font-bold",
-                          active ? "border-brand bg-brand-soft text-brand-ink" : "border-sand bg-paper")}>
-                        <Icon size={20} />{item.label}
-                      </button>
-                    );
+                    return <button key={item.id} type="button" onClick={() => go(item.id)} className="hola-discover-link">
+                      <span><Icon size={20}/></span><b>{item.label}</b>
+                    </button>;
                   })}
                 </div>
               </section>
