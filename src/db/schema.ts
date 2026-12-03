@@ -224,4 +224,17 @@ export const whatsappWebhookEvents = pgTable("whatsapp_webhook_events", {
   receivedAt: timestamp("received_at").defaultNow().notNull(),
 });
 
+export const whatsappVoiceSubmissions = pgTable("whatsapp_voice_submissions", {
+  id: serial("id").primaryKey(),
+  profileId: text("profile_id").notNull().references(() => profiles.id, { onDelete: "cascade" }),
+  messageId: text("message_id").notNull().references(() => whatsappWebhookEvents.messageId, { onDelete: "cascade" }),
+  transcript: text("transcript").notNull(),
+  corrected: text("corrected").notNull(),
+  feedback: text("feedback").notNull(),
+  grammar: text("grammar").notNull(),
+  vocabulary: text("vocabulary").notNull(),
+  score: integer("score").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 export type ProfileRow = typeof profiles.$inferSelect;
