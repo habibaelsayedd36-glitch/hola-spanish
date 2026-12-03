@@ -237,6 +237,13 @@ export default function LessonPlayer({
     if (ok) setPraise(PRAISE[Math.floor(Math.random() * PRAISE.length)]);
     sfx(ok ? "correct" : "wrong");
     record(ex, ok);
+    if (!ok) {
+      const feedback = explainMistake(ex, answer);
+      playLolo(
+        `ولا يهمك، الغلط كان في: ${feedback.wrong}. الصح هو: ${feedback.correct}. ${feedback.reason}`,
+        feedback.correct,
+      );
+    }
     if (ok) {
       setCombo((c) => {
         const n = c + 1;
@@ -501,7 +508,11 @@ export default function LessonPlayer({
             </div>
             {guidedChecked && <div className={cn("mt-4 rounded-2xl p-4 text-sm leading-7", correct ? "bg-emerald-50 text-emerald-950" : "bg-amber-50 text-amber-950")}><b>{correct ? "ممتاز، كده فهمتي 👏" : "قربنا! خلينا نفهم السبب"}</b><p className="mt-1">الإجابة الصحيحة: <strong dir="ltr">{item.a}</strong></p><p>{item.ar}</p><p className="mt-1">راجعي قاعدة «{lesson.tip.title}»: {lesson.tip.body}</p></div>}
             <div className="mt-5">
-              {!guidedChecked ? <Btn size="lg" className="w-full" disabled={guidedChoice === null} onClick={() => setGuidedChecked(true)}>ورّيني النتيجة</Btn> : correct ? <Btn size="lg" className="w-full" onClick={() => { if (guidedIndex + 1 < lesson.fills.length) { setGuidedIndex((i) => i + 1); setGuidedChoice(null); setGuidedChecked(false); setGuidedIntroduced(false); } else setPhase("practice"); }}>{guidedIndex + 1 < lesson.fills.length ? "المثال التالي" : "تمام، أنا جاهزة أتدرّب لوحدي"}</Btn> : <Btn size="lg" className="w-full" onClick={() => { setGuidedChoice(null); setGuidedChecked(false); }}>أعيد المحاولة</Btn>}
+              {!guidedChecked ? <Btn size="lg" className="w-full" disabled={guidedChoice === null} onClick={() => {
+                setGuidedChecked(true);
+                if (guidedChoice === item.o.indexOf(item.a)) playLolo("ممتاز! اختيارك صحيح. نسمع الكلمة مرة كمان.", item.a);
+                else playLolo(`اختيارك مش صحيح. الكلمة المناسبة هي ${item.a}. ${item.ar}`, item.a);
+              }}>ورّيني النتيجة</Btn> : correct ? <Btn size="lg" className="w-full" onClick={() => { if (guidedIndex + 1 < lesson.fills.length) { setGuidedIndex((i) => i + 1); setGuidedChoice(null); setGuidedChecked(false); setGuidedIntroduced(false); } else setPhase("practice"); }}>{guidedIndex + 1 < lesson.fills.length ? "المثال التالي" : "تمام، أنا جاهزة أتدرّب لوحدي"}</Btn> : <Btn size="lg" className="w-full" onClick={() => { setGuidedChoice(null); setGuidedChecked(false); }}>أعيد المحاولة</Btn>}
             </div>
           </div>
         </div>
