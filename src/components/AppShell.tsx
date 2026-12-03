@@ -143,15 +143,6 @@ function cacheState(state: AppState): void {
   }
 }
 
-function readCachedState(): AppState | null {
-  try {
-    const raw = window.localStorage.getItem(STATE_CACHE);
-    return raw ? (JSON.parse(raw) as AppState) : null;
-  } catch {
-    return null;
-  }
-}
-
 export default function AppShell({ initialState }: { initialState: AppState | null }) {
   const [state, setState] = useState<AppState | null>(initialState);
   const [loading, setLoading] = useState(!initialState);
@@ -205,12 +196,8 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         applyState(json.state);
       } else setFailed(true);
     } catch {
-      const cached = readCachedState();
-      if (cached) {
-        setState(cached);
-        setOffline(true);
-        setFailed(false);
-      } else setFailed(true);
+      setFailed(true);
+      setOffline(false);
     } finally {
       setLoading(false);
     }
@@ -227,11 +214,8 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         } else setFailed(true);
       })
       .catch(() => {
-        const cached = readCachedState();
-        if (cached) {
-          setState(cached);
-          setOffline(true);
-        } else setFailed(true);
+        setFailed(true);
+        setOffline(false);
       })
       .finally(() => setLoading(false));
   }, [applyState]);
