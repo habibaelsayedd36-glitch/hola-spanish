@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BookOpen, BriefcaseBusiness, CheckCircle2, Link2, Loader2, MessageCircle, Plane, Send, Sparkles, Target } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, CheckCircle2, Link2, Loader2, MessageCircle, Plane, Sparkles, Copy, ShieldCheck } from "lucide-react";
 import { useApp } from "./AppShell";
 
 const GOALS = [
@@ -24,13 +24,32 @@ export default function PersonalLearningStudio() {
   const [goal, setGoal] = useState("travel");
   const [source, setSource] = useState("");
   const [notes, setNotes] = useState("");
-  const [channel, setChannel] = useState("telegram");
+  const [waStatus, setWaStatus] = useState<{configured:boolean;linked:boolean;phone:string|null;connectedAt:string|null;lastInboundAt:string|null;status:string}|null>(null);
+  const [waCode, setWaCode] = useState("");
+  const [waBusy, setWaBusy] = useState(false);
+  const [waError, setWaError] = useState("");
   const [lesson, setLesson] = useState<GeneratedLesson | null>(null);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => { try { const v = localStorage.getItem("hola_personal_goal"); if (v) setGoal(v); const saved = localStorage.getItem("hola_generated_lesson"); if (saved) setLesson(JSON.parse(saved) as GeneratedLesson); } catch {} }, []);
+  useEffect(() => { try { const v = localStorage.getItem("hola_personal_goal"); if (v) setGoal(v); const saved = localStorage.getItem("hola_generated_lesson"); if (saved) setLesson(JSON.parse(saved) as GeneratedLesson); } catch {} void refreshWhatsApp(); }, []);
+
+  async function refreshWhatsApp() {
+    try { const response = await fetch("/api/whatsapp/status", { cache: "no-store" }); if (response.ok) setWaStatus(await response.json()); } catch { /* keep the honest unknown state */ }
+  }
+
+  async function createWhatsAppCode() {
+    setWaBusy(true); setWaError(""); setWaCode("");
+    try {
+      const response = await fetch("/api/whatsapp/link", { method: "POST" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "تعذر إنشاء كود الربط.");
+      setWaCode(data.code);
+      toast("الكود جاهز. ابعتيه لرقم WhatsApp Business الخاص بالتطبيق.", "ok");
+    } catch (e) { setWaError(e instanceof Error ? e.message : "تعذر إنشاء كود الربط."); }
+    finally { setWaBusy(false); }
+  }
 
   const choose = (id: string) => {
     setGoal(id);
@@ -98,11 +117,25 @@ export default function PersonalLearningStudio() {
       <div><h3 className="mb-3 text-lg font-black">حوار من نفس الموضوع</h3><div className="space-y-2">{lesson.conversation.map((c,i)=><div key={i} className="rounded-xl border border-sand p-3"><b dir="ltr" className="text-emerald-800">{c.spanish}</b><p className="text-sm text-muted">{c.arabic}</p></div>)}</div></div>
     </section>}
 
-    <section className="rounded-3xl border border-sand bg-surface p-5 sm:p-7">
-      <div className="text-xs font-black tracking-widest text-emerald-700">03 · DAILY VOICE COACH</div><h2 className="mt-1 text-2xl font-black">مدربك اليومي على WhatsApp أو Telegram</h2>
-      <p className="mt-2 text-sm leading-6 text-muted">الخطة: توصلك مهمة صوتية قصيرة، تردّي برسالة صوتية، ويتراجع النطق والقواعد وتتسجل أخطاؤك للمراجعة.</p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">{[{id:"whatsapp",title:"WhatsApp",icon:MessageCircle},{id:"telegram",title:"Telegram",icon:Send}].map(c=>{const Icon=c.icon;return <button key={c.id} onClick={()=>setChannel(c.id)} className={`rounded-2xl border p-4 text-start ${channel===c.id?"border-emerald-500 bg-emerald-50 dark:bg-emerald-950/20":"border-sand"}`}><Icon className="text-emerald-700"/><b className="mt-2 block">{c.title}</b><span className="text-xs text-muted">رسائل صوتية يومية</span></button>})}</div>
-      <div className="mt-4 rounded-2xl bg-paper p-4 text-sm leading-6"><b>حالة الربط:</b> اختيار القناة محفوظ داخل الجلسة فقط. تشغيل بوت فعلي واستقبال voice notes محتاج بيانات مزوّد الخدمة وWebhook؛ مش هنعرضه كأنه متصل قبل الإعداد.</div>
+    <section className="overflow-hidden rounded-3xl border border-sand bg-surface">
+      <div className="bg-[#172d29] p-5 text-white sm:p-7">
+        <div className="flex items-center gap-2 text-xs font-black tracking-widest text-emerald-200"><MessageCircle size={16}/> WHATSAPP VOICE COACH</div>
+        <h2 className="mt-2 text-2xl font-black">مدرب الإسباني على WhatsApp</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-7 text-white/75">اربطي رقمك برسالة تحقق. بعد اكتمال إعداد Meta، تقدري تبعتي Voice Note بالإسباني ويجيلك تفريغ وتصحيح للقواعد والمفردات وتقييم لغوي.</p>
+      </div>
+      <div className="space-y-4 p-5 sm:p-7">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-paper p-4">
+          <div><div className="text-sm font-black">حالة التكامل</div><p className="mt-1 text-sm text-muted">{!waStatus ? "بنتحقق من حالة الإعداد..." : !waStatus.configured ? "محتاجين إعداد بيانات Meta وOpenAI على Vercel." : waStatus.linked ? `الرقم المرتبط: +${waStatus.phone}` : "الخدمة مهيأة؛ اربطي رقم WhatsApp بتاعك."}</p></div>
+          <span className={`rounded-full px-3 py-1.5 text-xs font-black ${!waStatus?.configured ? "bg-amber-100 text-amber-900" : waStatus.linked ? "bg-emerald-100 text-emerald-900" : "bg-sky-100 text-sky-900"}`}>{!waStatus ? "غير معروف" : !waStatus.configured ? "غير مُعد" : waStatus.linked ? "مرتبط" : "جاهز للربط"}</span>
+        </div>
+        {waStatus?.lastInboundAt && <p className="text-xs text-muted">آخر رسالة واردة: {new Date(waStatus.lastInboundAt).toLocaleString("ar-EG")}</p>}
+        {!waStatus?.linked && <button onClick={createWhatsAppCode} disabled={waBusy || !waStatus?.configured} className="inline-flex items-center gap-2 rounded-2xl bg-[#173b32] px-5 py-3 text-sm font-black text-white disabled:cursor-not-allowed disabled:opacity-50">{waBusy ? <Loader2 size={17} className="animate-spin"/> : <ShieldCheck size={17}/>} إنشاء كود ربط WhatsApp</button>}
+        {waCode && <div className="rounded-2xl border border-emerald-300 bg-emerald-50 p-4 text-center"><p className="text-sm font-bold text-emerald-950">ابعتي الكود ده في رسالة للرقم التجاري المرتبط بـ Hola Spanish</p><div className="my-3 text-3xl font-black tracking-[.3em] text-emerald-900" dir="ltr">{waCode}</div><button onClick={()=>{void navigator.clipboard?.writeText(waCode);toast("تم نسخ الكود","ok");}} className="inline-flex items-center gap-2 rounded-xl border border-emerald-300 px-3 py-2 text-sm font-bold text-emerald-900"><Copy size={15}/> نسخ الكود</button><p className="mt-2 text-xs text-emerald-800">صالح لمدة 15 دقيقة، والربط مش هيتم إلا لما رسالة الكود توصل للـWebhook.</p></div>}
+        {waError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-700">{waError}</p>}
+        {!waStatus?.configured && <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950"><b>المطلوب إضافته في Vercel → Settings → Environment Variables:</b><ul className="mt-2 list-disc ps-5" dir="ltr"><li>WHATSAPP_ACCESS_TOKEN</li><li>WHATSAPP_PHONE_NUMBER_ID</li><li>WHATSAPP_VERIFY_TOKEN</li><li>META_APP_SECRET</li><li>OPENAI_API_KEY</li></ul><p className="mt-3">وبعدها في Meta Developers سجلي Webhook URL: <b dir="ltr">https://hola-spanish-tau.vercel.app/api/whatsapp/webhook</b>، واستخدمي نفس قيمة WHATSAPP_VERIFY_TOKEN. ما تحطيش الأسرار في الشات أو داخل الكود.</p></div>}
+        <div className="rounded-2xl bg-paper p-4 text-xs leading-6 text-muted">مهم: النسخة الحالية بتراجع التفريغ النصي والقواعد والمفردات. مش هتدّعي قياس دقيق للنطق من transcript فقط. إرسال دروس مجدولة يوميًا محتاج إعداد WhatsApp message templates وCron منفصل.</div>
+        <button onClick={refreshWhatsApp} className="text-sm font-bold text-emerald-800 underline">تحديث حالة الربط</button>
+      </div>
     </section>
   </div>;
 }
