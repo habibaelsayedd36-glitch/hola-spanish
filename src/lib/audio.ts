@@ -234,6 +234,7 @@ export function sfx(kind: Sfx): void {
 
 type RecognitionLike = {
   lang: string;
+  continuous: boolean;
   interimResults: boolean;
   maxAlternatives: number;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
@@ -247,7 +248,8 @@ type RecognitionLike = {
 export function isSpeechSupported(): boolean {
   if (typeof window === "undefined") return false;
   const w = window as unknown as Record<string, unknown>;
-  return !!(w.SpeechRecognition || w.webkitSpeechRecognition);
+  return typeof w.SpeechRecognition === "function" ||
+    typeof w.webkitSpeechRecognition === "function";
 }
 
 export function listenOnce(
@@ -255,38 +257,62 @@ export function listenOnce(
   onError: (msg: string) => void,
   onEnd?: () => void,
 ): { stop: () => void } | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === "undefined") {
+    onError("الميكروفون متاح بعد فتح التطبيق في متصفح.");
+    onEnd?.();
+    return null;
+  }
   const w = window as unknown as Record<string, new () => RecognitionLike>;
   const Ctor = w.SpeechRecognition || w.webkitSpeechRecognition;
-  if (!Ctor) {
-    onError("متصفحك لا يدعم التعرف على الصوت. جرّب Chrome أو Edge.");
+  if (typeof Ctor !== "function") {
+    onError("المتصفح ده مش بيوفر تحويل الكلام لنص. على iPhone ممكن تستخدمي الإملاء من لوحة المفاتيح، أو تفتحي التطبيق في متصفح بيدعم التعرف على الصوت.");
+    onEnd?.();
     return null;
   }
   const r = new Ctor();
   r.lang = "es-ES";
+  r.continuous = false;
   r.interimResults = false;
-  r.maxAlternatives = 4;
+  r.maxAlternatives = 5;
   let got = false;
+  let ended = false;
+  const finish = () => {
+    if (ended) return;
+    ended = true;
+    onEnd?.();
+  };
   r.onresult = (e) => {
+    const last = e.results[e.results.length - 1];
+    if (!last) return;
     got = true;
-    const alts: string[] = [];
-    const first = e.results[0];
-    for (let i = 0; i < first.length; i++) alts.push(first[i].transcript);
-    onResult(alts);
+    const alternatives: string[] = [];
+    for (let i = 0; i < last.length; i++) {
+      const transcript = last[i]?.transcript?.trim();
+      if (transcript) alternatives.push(transcript);
+    }
+    if (alternatives.length) onResult(alternatives);
   };
   r.onerror = (e) => {
-    if (e.error === "not-allowed") onError("اسمح باستخدام الميكروفون من المتصفح أولاً.");
-    else if (e.error !== "aborted") onError("لم أتمكن من سماعك بوضوح. حاول مرة أخرى.");
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      onError("صلاحية الميكروفون مرفوضة. افتحي إعدادات الموقع واسمحي باستخدام الميكروفون.");
+    } else if (e.error === "audio-capture") {
+      onError("مش لاقي ميكروفون شغال. اتأكدي إن الميكروفون مش مستخدم في تطبيق تاني.");
+    } else if (e.error === "network") {
+      onError("خدمة التعرف على الكلام مش متاحة دلوقتي. اتأكدي من الإنترنت وجربي تاني.");
+    } else if (e.error !== "aborted" && e.error !== "no-speech") {
+      onError("حصلت مشكلة أثناء سماعك. جرّبي تاني واتكلمي قريب من الميكروفون.");
+    }
   };
   r.onend = () => {
-    if (!got) onError("لم ألتقط أي صوت. تأكد من الميكروفون وحاول مجدداً.");
-    onEnd?.();
+    if (!got) onError("ما وصلنيش كلام. اتكلمي بعد ما يظهر مؤشر الاستماع، وتأكدي من صلاحية الميكروفون.");
+    finish();
   };
   try {
     r.start();
   } catch {
-    onError("تعذّر تشغيل الميكروفون.");
+    onError("المتصفح رفض تشغيل الميكروفون. اسمحي بالصلاحية وجربي تاني.");
+    finish();
     return null;
   }
-  return { stop: () => r.abort() };
+  return { stop: () => { try { r.abort(); } finally { finish(); } } };
 }
