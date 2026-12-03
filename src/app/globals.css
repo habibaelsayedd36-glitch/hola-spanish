@@ -5,60 +5,60 @@
     "Noto Color Emoji", system-ui, sans-serif;
   --font-es: var(--font-lt), system-ui, sans-serif;
 
-  --color-paper: #f5f6f1;
+  --color-paper: #fff9f3;
   --color-surface: #ffffff;
-  --color-sand: #e3e9e2;
-  --color-ink: #1c3028;
-  --color-muted: #6b7b72;
-  --color-locked: #c8d1c9;
-  --color-locked-dark: #aebcaf;
+  --color-sand: #f0e3d8;
+  --color-ink: #2d2522;
+  --color-muted: #796b65;
+  --color-locked: #ded2c9;
+  --color-locked-dark: #c4b4a8;
 
-  --color-brand: #176b52;
-  --color-brand-dark: #10513e;
-  --color-brand-soft: #e5f1eb;
-  --color-brand-ink: #14553f;
+  --color-brand: #c52b38;
+  --color-brand-dark: #941d2b;
+  --color-brand-soft: #fff0eb;
+  --color-brand-ink: #97232d;
 
-  --color-mint: #2fcb71;
-  --color-mint-dark: #1fa557;
-  --color-mint-soft: #e6f9ee;
-  --color-mint-ink: #1fa557;
+  --color-mint: #2fb875;
+  --color-mint-dark: #208b58;
+  --color-mint-soft: #e7f7ed;
+  --color-mint-ink: #187849;
 
-  --color-coral: #ff4d5e;
-  --color-coral-dark: #d93648;
-  --color-coral-soft: #ffe9ec;
-  --color-coral-ink: #d93648;
+  --color-coral: #d83a46;
+  --color-coral-dark: #ad2533;
+  --color-coral-soft: #fff0ed;
+  --color-coral-ink: #a51f2d;
 
-  --color-sun: #ffc53d;
-  --color-sun-dark: #e0a100;
-  --color-sun-soft: #fff5d6;
-  --color-sun-ink: #a87400;
+  --color-sun: #f3c33e;
+  --color-sun-dark: #d6a323;
+  --color-sun-soft: #fff7df;
+  --color-sun-ink: #8c6512;
 
-  --color-ocean: #35b8ff;
-  --color-ocean-dark: #1596db;
-  --color-ocean-soft: #e3f5ff;
-  --color-ocean-ink: #1596db;
+  --color-ocean: #4c8eaa;
+  --color-ocean-dark: #326f88;
+  --color-ocean-soft: #e9f3f7;
+  --color-ocean-ink: #285d73;
 
-  --color-rose: #ff7ab6;
+  --color-rose: #e47a8c;
   --color-rose-dark: #e2558f;
   --color-rose-soft: #ffe9f3;
   --color-rose-ink: #e2558f;
 
-  --color-tango: #ff8a3d;
+  --color-tango: #dc8247;
   --color-tango-dark: #dd6a1c;
   --color-tango-soft: #ffefe2;
   --color-tango-ink: #dd6a1c;
 
-  --color-teal: #14b8a6;
+  --color-teal: #348f85;
   --color-teal-dark: #0f766e;
   --color-teal-soft: #e0f7f4;
   --color-teal-ink: #0f766e;
 
-  --color-indigo: #6366f1;
+  --color-indigo: #626b9b;
   --color-indigo-dark: #4338ca;
   --color-indigo-soft: #e8e9ff;
   --color-indigo-ink: #4338ca;
 
-  --color-plum: #a855f7;
+  --color-plum: #9561a6;
   --color-plum-dark: #7e22ce;
   --color-plum-soft: #f3e8ff;
   --color-plum-ink: #7e22ce;
@@ -66,24 +66,24 @@
 
 /* الوضع الليلي: نفس الرموز بألوان داكنة */
 .dark {
-  --color-paper: #101b16;
-  --color-surface: #182820;
-  --color-sand: #2b3c32;
-  --color-ink: #edf5ef;
-  --color-muted: #a2b4a8;
-  --color-locked: #3a3550;
-  --color-locked-dark: #2c2840;
+  --color-paper: #171312;
+  --color-surface: #241d1a;
+  --color-sand: #3a2e29;
+  --color-ink: #fff5ed;
+  --color-muted: #c5b3a9;
+  --color-locked: #493a34;
+  --color-locked-dark: #392b27;
 
-  --color-brand-soft: #203d30;
-  --color-brand-ink: #a9dec1;
-  --color-mint-soft: #14382a;
-  --color-mint-ink: #7fe3a8;
-  --color-coral-soft: #44202a;
-  --color-coral-ink: #ff9aa5;
-  --color-sun-soft: #3d3110;
-  --color-sun-ink: #ffd978;
-  --color-ocean-soft: #12344c;
-  --color-ocean-ink: #8fd4ff;
+  --color-brand-soft: #482027;
+  --color-brand-ink: #ffd9d5;
+  --color-mint-soft: #183b2b;
+  --color-mint-ink: #8ce5ad;
+  --color-coral-soft: #492027;
+  --color-coral-ink: #ffadb3;
+  --color-sun-soft: #423517;
+  --color-sun-ink: #ffdf83;
+  --color-ocean-soft: #1b3540;
+  --color-ocean-ink: #a5d9ec;
   --color-rose-soft: #432038;
   --color-rose-ink: #ffb0d4;
   --color-tango-soft: #432914;
@@ -115,7 +115,8 @@ body {
     justify-content: center;
     gap: 0.5rem;
     font-weight: 800;
-    border-bottom-width: 4px;
+    border-bottom-width: 1px;
+    border-radius: 0.9rem;
     transition:
       transform 0.08s ease,
       filter 0.15s ease,
@@ -133,9 +134,10 @@ body {
 
   .card {
     background-color: var(--color-surface);
-    border: 2px solid var(--color-sand);
-    border-bottom-width: 5px;
-    border-radius: 1.5rem;
+    border: 1px solid var(--color-sand);
+    border-bottom-width: 1px;
+    border-radius: 1.35rem;
+    box-shadow: 0 8px 26px rgba(76, 43, 29, 0.045);
   }
 }
 
@@ -266,3 +268,49 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-lolo-talk { animation: none; }
 }
+
+
+/* Hola Spanish visual system: Spain flag accents, cleaner surfaces and navigation */
+.hola-shell { background: var(--color-paper); }
+.hola-sidebar {
+  position: relative;
+  border-inline-end: 1px solid var(--color-sand);
+  background: linear-gradient(180deg, var(--color-surface), var(--color-paper));
+}
+.hola-sidebar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 7px;
+  background: linear-gradient(to bottom, #b91f32 0 25%, #f5c744 25% 75%, #b91f32 75% 100%);
+}
+.hola-sidebar > button:first-child { margin-top: 5px; }
+.hola-mobile-header {
+  position: sticky;
+  border-bottom: 1px solid var(--color-sand);
+  box-shadow: 0 4px 18px rgba(66, 36, 27, .045);
+}
+.hola-mobile-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 5px;
+  background: linear-gradient(to bottom, #b91f32 0 25%, #f5c744 25% 75%, #b91f32 75% 100%);
+}
+.hola-mobile-nav {
+  min-height: 68px;
+  border-top: 1px solid var(--color-sand);
+  box-shadow: 0 -8px 24px rgba(66, 36, 27, .07);
+  background: color-mix(in srgb, var(--color-surface) 96%, transparent);
+  backdrop-filter: blur(16px);
+}
+.hola-mobile-nav button { min-width: 0; padding-top: 10px; padding-bottom: 9px; }
+.hola-mobile-nav button:focus-visible,
+.hola-sidebar button:focus-visible { outline: 3px solid #f1c34b; outline-offset: 2px; }
+.hola-main { min-width: 0; }
+.card { box-shadow: 0 8px 26px rgba(76, 43, 29, .045); }
+.dark .hola-sidebar,
+.dark .hola-mobile-header,
+.dark .hola-mobile-nav { background: var(--color-surface); }
+.dark .card { box-shadow: 0 10px 28px rgba(0, 0, 0, .18); }
