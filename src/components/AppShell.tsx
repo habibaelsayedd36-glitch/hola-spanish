@@ -366,31 +366,25 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
           </button>
 
           <nav className="mt-4 flex-1 space-y-1 overflow-y-auto pe-1">
-            {NAV_GROUPS.map((group) => (\n              <section key={group.title} className="mb-5">\n                <div className="mb-2 px-3 text-[10px] font-black tracking-[.16em] text-muted">{group.title}</div>\n                {group.ids.map((id) => {\n                  const item = NAV.find((entry) => entry.id === id)!;
-              const Icon = item.icon;
-              const active = activeNav === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => go(item.id)}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-2xl border-2 px-3.5 py-2 text-base font-bold transition",
-                    active
-                      ? "border-brand/30 bg-brand-soft text-brand-ink"
-                      : "border-transparent text-ink hover:bg-sand/50",
-                  )}
-                >
-                  <Icon size={21} />
-                  <span className="flex-1 text-start">{item.label}</span>
-                  {item.id === "review" && dueCount > 0 ? (
-                    <span className="rounded-full bg-coral px-2 py-0.5 text-xs font-extrabold text-white">
-                      {dueCount}
-                    </span>
-                  ) : null}
-                </button>
-              );
-            })}
+            {NAV_GROUPS.map((group) => (
+              <section key={group.title} className="mb-5">
+                <div className="mb-2 px-3 text-[10px] font-black tracking-[.16em] text-muted">{group.title}</div>
+                {group.ids.map((id) => {
+                  const item = NAV.find((entry) => entry.id === id)!;
+                  const Icon = item.icon;
+                  const active = activeNav === item.id;
+                  return (
+                    <button key={item.id} type="button" onClick={() => go(item.id)}
+                      className={cn("mb-1 flex w-full items-center gap-3 rounded-2xl border px-3.5 py-2.5 text-sm font-bold transition",
+                        active ? "border-brand/30 bg-brand-soft text-brand-ink" : "border-transparent text-ink hover:bg-sand/50")}>
+                      <Icon size={20} />
+                      <span className="flex-1 text-start">{item.label}</span>
+                      {item.id === "review" && dueCount > 0 ? <span className="rounded-full bg-coral px-2 py-0.5 text-xs font-extrabold text-white">{dueCount}</span> : null}
+                    </button>
+                  );
+                })}
+              </section>
+            ))}
           </nav>
 
           <div className="mt-3 space-y-2.5 rounded-2xl border-2 border-sand bg-paper p-3">
@@ -519,26 +513,27 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
 
         {/* قائمة المزيد — الجوال */}
         <Modal open={moreOpen} onClose={() => setMoreOpen(false)}>
-          <ModalHeader title="المزيد" onClose={() => setMoreOpen(false)} />
-          <div className="grid grid-cols-2 gap-2.5">
-            {NAV.filter((n) => n.more).map((item) => {
-              const Icon = item.icon;
-              const active = activeNav === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => go(item.id)}
-                  className={cn(
-                    "flex items-center gap-2.5 rounded-2xl border-2 p-3 text-start font-bold",
-                    active ? "border-brand bg-brand-soft text-brand-ink" : "border-sand bg-paper",
-                  )}
-                >
-                  <Icon size={20} />
-                  {item.label}
-                </button>
-              );
-            })}
+          <ModalHeader title="كل الأقسام" onClose={() => setMoreOpen(false)} />
+          <div className="space-y-5">
+            {NAV_GROUPS.map((group) => (
+              <section key={group.title}>
+                <h3 className="mb-2 text-xs font-black text-muted">{group.title}</h3>
+                <div className="grid grid-cols-2 gap-2.5">
+                  {group.ids.filter((id) => !["path", "world", "review", "characters"].includes(id)).map((id) => {
+                    const item = NAV.find((entry) => entry.id === id)!;
+                    const Icon = item.icon;
+                    const active = activeNav === item.id;
+                    return (
+                      <button key={item.id} type="button" onClick={() => go(item.id)}
+                        className={cn("flex items-center gap-2.5 rounded-2xl border p-3 text-start font-bold",
+                          active ? "border-brand bg-brand-soft text-brand-ink" : "border-sand bg-paper")}>
+                        <Icon size={20} />{item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
           </div>
         </Modal>
 
