@@ -32,7 +32,7 @@ export default function SignInPage() {
     setBusy(true);
     setError("");
     try {
-      const result = await authClient.signIn.social({ provider: "google", callbackURL: "/" });
+      const result = await authClient.signIn.social({ provider: "google", callbackURL: "/auth/complete" });
       if (result.error) throw new Error(result.error.message || "تعذّر تسجيل الدخول باستخدام Google");
     } catch (e) {
       setError(e instanceof Error ? e.message : "تعذّر تسجيل الدخول باستخدام Google");
