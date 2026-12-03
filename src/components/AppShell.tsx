@@ -26,6 +26,7 @@ import {
   PenLine,
   Repeat,
   Sun,
+  Sparkles,
   Trophy,
   User,
   Zap,
