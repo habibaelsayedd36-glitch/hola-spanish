@@ -1,6 +1,4 @@
-import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
-import { randomUUID } from "crypto";
 import { and, eq, gte, sql } from "drizzle-orm";
 import { db } from "@/db";
 import * as s from "@/db/schema";
@@ -8,12 +6,11 @@ import type { AppState, LeaderRow, Profile, SkillStat } from "../types";
 import { addDays, diffDays } from "../dates";
 import { ACHIEVEMENTS, type AchStats } from "../content/achievements";
 import { CEFR_LEVELS, GRAMMAR, UNITS } from "../content";
-
-export const COOKIE = "hola_uid";
+import { auth } from "@/lib/auth/server";
 
 export async function currentProfile(): Promise<s.ProfileRow | null> {
-  const jar = await cookies();
-  const id = jar.get(COOKIE)?.value;
+  const { data: session } = await auth.getSession();
+  const id = session?.user?.id;
   if (!id) return null;
   const [p] = await db.select().from(s.profiles).where(eq(s.profiles.id, id));
   return p ?? null;
@@ -75,8 +72,10 @@ export async function getOrCreateProfile(): Promise<{ profile: s.ProfileRow; cre
     seeding = null;
   });
   await seeding;
-  const id = randomUUID();
-  const [profile] = await db.insert(s.profiles).values({ id }).returning();
+  const { data: session } = await auth.getSession();
+  const id = session?.user?.id;
+  if (!id) throw new Error("Unauthorized");
+  const [profile] = await db.insert(s.profiles).values({ id, name: session.user.name || "متعلم" }).returning();
   return { profile, created: true };
 }
 
@@ -336,14 +335,6 @@ export function respond(
   status = 200,
 ): NextResponse {
   const res = NextResponse.json(data, { status });
-  if (created) {
-    res.cookies.set(COOKIE, profileId, {
-      httpOnly: true,
-      sameSite: "lax",
-      path: "/",
-      maxAge: 60 * 60 * 24 * 365,
-    });
-  }
   return res;
 }
 
