@@ -513,12 +513,14 @@ export function PageHeader({
   icon?: ReactNode;
 }) {
   return (
-    <div className="mb-5 flex items-center gap-3">
-      {icon}
-      <div>
-        <h1 className="text-2xl font-extrabold sm:text-3xl">{title}</h1>
-        {subtitle ? <p className="text-sm text-muted">{subtitle}</p> : null}
+    <header className="hola-page-heading">
+      <div className="hola-page-heading-icon">{icon ?? <Sparkles size={25}/>}</div>
+      <div className="min-w-0 flex-1">
+        <span className="hola-page-eyebrow">HOLA · LEARNING SPACE</span>
+        <h1>{title}</h1>
+        {subtitle ? <p>{subtitle}</p> : null}
       </div>
-    </div>
+      <span className="hola-heading-sparkle" aria-hidden="true">✳</span>
+    </header>
   );
 }
