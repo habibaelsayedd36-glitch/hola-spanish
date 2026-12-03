@@ -4,6 +4,7 @@ import { ArrowLeft, BookOpen, Brain, Check, ChevronLeft, Flame, Gem, GraduationC
 import { useApp } from "./AppShell";
 import { LESSONS, UNITS, isUnitUnlocked } from "@/lib/content";
 import { Progress } from "./ui";
+import { Mascot } from "./Mascot";
 
 export default function HomeDashboard() {
   const { state, go, startLesson, api, toast, day } = useApp();
@@ -45,7 +46,7 @@ export default function HomeDashboard() {
         </div>
         <div className="duo-mascot-stage">
           <div className="duo-orbit orbit-one"/><div className="duo-orbit orbit-two"/>
-          <div className="duo-mascot-emoji">🦉</div>
+          <div className="duo-mascot-emoji"><Mascot size={100}/></div>
           <div className="duo-speech">¡Hola! جاهزة؟</div>
         </div>
       </section>
