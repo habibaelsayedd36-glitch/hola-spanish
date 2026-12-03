@@ -1,17 +1,130 @@
 "use client";
-import { ArrowLeft, BookOpen, Brain, Flame, Gem, GraduationCap, Headphones, KeyRound, MessageCircle, PenLine, Sparkles, Target, Trophy, Zap } from "lucide-react";
+
+import { ArrowLeft, BookOpen, Brain, Check, ChevronLeft, Flame, Gem, GraduationCap, Headphones, KeyRound, Lock, MessageCircle, PenLine, Play, Sparkles, Target, Trophy, Zap } from "lucide-react";
 import { useApp } from "./AppShell";
 import { LESSONS, UNITS, isUnitUnlocked } from "@/lib/content";
 import { Progress } from "./ui";
-export default function HomeDashboard(){
- const {state,go,startLesson,api,toast,day}=useApp(); const p=state.profile;
- let next=null; for(let i=0;i<UNITS.length;i++){if(!isUnitUnlocked(i,state.lessons,p.placementLevel))break;next=UNITS[i].lessons.find(l=>!state.lessons[l.id])??null;if(next)break;}
- const done=Object.keys(state.lessons).length, total=LESSONS.length, pct=total?Math.round(done/total*100):0;
- const tiles=[{icon:GraduationCap,title:"المسار الدراسي",desc:"الدروس والوحدات والاختبارات",view:"curriculum" as const},{icon:Brain,title:"القواعد والأفعال",desc:"افهمي القاعدة وطبّقيها",view:"grammar" as const},{icon:MessageCircle,title:"المحادثة الذكية",desc:"اتكلمي بالإسباني وصححي أخطاءك",view:"characters" as const},{icon:Headphones,title:"القصص والاستماع",desc:"اسمعي واقرئي وتعلمي من السياق",view:"stories" as const},{icon:PenLine,title:"الكتابة",desc:"اكتبي وخدي ملاحظات",view:"writing" as const},{icon:Target,title:"خطتي الشخصية",desc:"تابعي أهدافك ومراجعتك",view:"plan" as const},{icon:Sparkles,title:"اتعلمي من محتواكي",desc:"حوّلي مقال أو فيديو لدرس وتمارين",view:"studio" as const},{icon:GraduationCap,title:"اختبار تحديد المستوى",desc:"ابدئي من المستوى المناسب ليكي",view:"placement" as const},{icon:BookOpen,title:"كروت الكلمات",desc:"احفظي الكلمات وراجعيها بذكاء",view:"review" as const}];
- return <div className="mx-auto max-w-6xl space-y-7 pb-8">
-  <section className="relative overflow-hidden rounded-[2rem] bg-[#172d29] p-6 text-white sm:p-9"><div className="absolute -right-10 -top-16 h-64 w-64 rounded-full bg-emerald-300/10 blur-3xl"/><div className="relative grid gap-7 lg:grid-cols-[1.3fr_.7fr] lg:items-end"><div><div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold text-emerald-200"><Sparkles size={14}/> HOLA SPANISH · YOUR LEARNING QUEST</div><h1 className="mt-5 text-3xl font-black leading-tight sm:text-5xl">أهلًا {p.name==="متعلم"?"بيكي":p.name}،<br/><span className="text-emerald-300">جاهزة تفتحي باب جديد؟</span></h1><p className="mt-3 max-w-xl text-sm leading-7 text-white/65">اتعلمي الإسباني بالفهم والتطبيق. ابدئي بدرس واضح، حلّي تحديات، وارجعي لنقاط ضعفك لحد ما تتقنيها.</p><div className="mt-6 flex flex-wrap gap-3"><button onClick={()=>go("escape")} className="inline-flex items-center gap-2 rounded-2xl bg-emerald-300 px-5 py-3 font-black text-[#12342c] hover:bg-emerald-200"><KeyRound size={18}/> ادخلي Escape Room</button>{next?<button onClick={()=>startLesson(next.id)} className="inline-flex items-center gap-2 rounded-2xl border border-white/20 bg-white/10 px-5 py-3 font-bold text-white"><BookOpen size={18}/> كمّلي الدرس</button>:null}</div></div><div className="grid grid-cols-2 gap-3"><div className="rounded-2xl border border-white/10 bg-white/10 p-4"><Flame className="text-orange-300"/><div className="mt-3 text-3xl font-black">{p.streak}</div><div className="text-xs text-white/60">يوم متواصل</div></div><div className="rounded-2xl border border-white/10 bg-white/10 p-4"><Gem className="text-sky-200"/><div className="mt-3 text-3xl font-black">{p.gems}</div><div className="text-xs text-white/60">جوهرة</div></div><div className="rounded-2xl border border-white/10 bg-white/10 p-4"><Zap className="text-yellow-200"/><div className="mt-3 text-3xl font-black">{p.xp}</div><div className="text-xs text-white/60">نقطة خبرة</div></div><div className="rounded-2xl border border-white/10 bg-white/10 p-4"><Trophy className="text-emerald-200"/><div className="mt-3 text-3xl font-black">{pct}%</div><div className="text-xs text-white/60">إتمام المنهج</div></div></div></div></section>
-  <section className="grid gap-4 lg:grid-cols-[1fr_1fr]"><div className="rounded-3xl border border-sand bg-surface p-5 sm:p-6"><div className="flex items-center justify-between"><div><div className="text-xs font-black tracking-widest text-emerald-700">YOUR PROGRESS</div><h2 className="mt-1 text-xl font-black">تقدمك في التعلّم</h2></div><GraduationCap className="text-emerald-700" size={28}/></div><div className="mt-5 flex items-end justify-between"><span className="text-3xl font-black">{done}<span className="text-base text-muted"> / {total}</span></span><span className="text-sm font-bold text-muted">درس مكتمل</span></div><Progress value={pct} className="mt-3 h-3"/><div className="mt-4 text-sm text-muted">هدف اليوم: <b className="text-ink">{state.todayXp} / {p.dailyGoal} XP</b></div></div><button onClick={()=>go("review")} className="rounded-3xl border border-amber-300/40 bg-amber-50 p-5 text-start text-amber-950 transition hover:-translate-y-0.5"><div className="flex items-center justify-between"><div className="text-xs font-black tracking-widest">SMART REVIEW</div><Brain size={27}/></div><h2 className="mt-2 text-xl font-black">مراجعة تثبّت اللي اتعلمتيه</h2><p className="mt-2 text-sm leading-6">عندك {state.dueKeys.length} بطاقة مستحقة للمراجعة. المراجعة المنتظمة بتساعدك تفتكري الكلمات والقواعد.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-black">ابدئي المراجعة <ArrowLeft size={16}/></span></button></section>
-  <section className="rounded-3xl border border-emerald-300/40 bg-emerald-50 p-5 text-emerald-950 dark:bg-emerald-950/20 dark:text-emerald-100"><div className="flex flex-wrap items-center justify-between gap-3"><div><div className="text-xs font-black tracking-widest text-emerald-800 dark:text-emerald-300">DAILY QUEST</div><h2 className="mt-1 text-xl font-black">تحدي اليوم</h2><p className="mt-1 text-sm opacity-75">{state.dailyChallengeDone?"خلصتي تحدي النهارده! استمري على نفس الحماس.":state.dailyLessonDone?"أنهيتي درس النهارده، استلمي مكافأتك.":"أنهي درس واحد النهارده وافتحي مكافأتك."}</p></div><div className="flex items-center gap-2 rounded-2xl bg-white/70 px-4 py-3 text-sm font-black dark:bg-black/20"><Zap size={18}/> +15 XP</div></div>{state.dailyChallengeDone?<div className="mt-4 inline-flex items-center gap-2 rounded-xl bg-emerald-200/70 px-4 py-2 text-sm font-black text-emerald-950">✓ اكتمل التحدي</div>:state.dailyLessonDone?<button onClick={()=>void api("/api/challenge",{day}).then(()=>toast("استلمتي مكافأة التحدي!","ok")).catch((e:Error)=>toast(e.message,"err"))} className="mt-4 rounded-xl bg-[#176b52] px-4 py-2.5 text-sm font-black text-white">استلمي المكافأة</button>:next?<button onClick={()=>startLesson(next.id)} className="mt-4 rounded-xl bg-[#176b52] px-4 py-2.5 text-sm font-black text-white">ابدئي درس النهارده</button>:<button onClick={()=>go("review")} className="mt-4 rounded-xl bg-[#176b52] px-4 py-2.5 text-sm font-black text-white">ابدئي المراجعة</button>}</section>
-  <section><div className="mb-4 flex items-end justify-between"><div><div className="text-xs font-black tracking-widest text-emerald-700">EXPLORE YOUR TOOLS</div><h2 className="mt-1 text-2xl font-black">مساحتك للتعلّم</h2></div><button onClick={()=>go("curriculum")} className="text-sm font-bold text-emerald-800">كل الوحدات ←</button></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{tiles.map(t=><button key={t.title} onClick={()=>go(t.view)} className="group rounded-3xl border border-sand bg-surface p-5 text-start transition hover:-translate-y-1 hover:border-emerald-400 hover:shadow-lg"><t.icon className="text-emerald-700" size={25}/><h3 className="mt-4 font-black">{t.title}</h3><p className="mt-1 text-sm text-muted">{t.desc}</p></button>)}</div></section>
- </div>;
+
+export default function HomeDashboard() {
+  const { state, go, startLesson, api, toast, day } = useApp();
+  const p = state.profile;
+  const done = Object.keys(state.lessons).length;
+  const total = LESSONS.length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  let activeUnitIndex = 0;
+  let nextLesson = UNITS[0]?.lessons[0] ?? null;
+
+  for (let i = 0; i < UNITS.length; i++) {
+    if (!isUnitUnlocked(i, state.lessons, p.placementLevel)) break;
+    const pending = UNITS[i].lessons.find((lesson) => !state.lessons[lesson.id]);
+    if (pending) { activeUnitIndex = i; nextLesson = pending; break; }
+    activeUnitIndex = Math.min(i + 1, UNITS.length - 1);
+  }
+
+  const tools = [
+    { icon: MessageCircle, title: "اتكلمي مع لولو", detail: "محادثة ومواقف يومية", action: () => go("characters"), color: "coral" },
+    { icon: KeyRound, title: "غرف الهروب", detail: "اتعلمي وإنتِ بتحلي ألغاز", action: () => go("escape"), color: "gold" },
+    { icon: Sparkles, title: "من محتواكي", detail: "حوّلي فيديو أو مقال لدرس", action: () => go("studio"), color: "purple" },
+    { icon: Brain, title: "مراجعة ذكية", detail: state.dueKeys.length + " كارت مستنيكي", action: () => go("review"), color: "blue" },
+  ];
+
+  return (
+    <div className="mx-auto max-w-6xl space-y-6 pb-8">
+      <section className="duo-welcome">
+        <div className="duo-welcome-copy">
+          <div className="duo-eyebrow"><span className="duo-spark">✦</span> HOLA SPANISH · ¡VAMOS!</div>
+          <h1>يلا نكمّل رحلتنا، {p.name === "متعلم" ? "يا بطلة" : p.name}!</h1>
+          <p>خطوة صغيرة كل يوم هتقرّبك من إنك تتكلمي إسباني بثقة.</p>
+          {nextLesson ? (
+            <button className="duo-primary-cta" onClick={() => startLesson(nextLesson!.id)}>
+              <Play size={18} fill="currentColor" /> ابدئي درس النهارده <ChevronLeft size={18}/>
+            </button>
+          ) : (
+            <button className="duo-primary-cta" onClick={() => go("review")}>راجعي اللي اتعلمتيه <ArrowLeft size={18}/></button>
+          )}
+        </div>
+        <div className="duo-mascot-stage">
+          <div className="duo-orbit orbit-one"/><div className="duo-orbit orbit-two"/>
+          <div className="duo-mascot-emoji">🦉</div>
+          <div className="duo-speech">¡Hola! جاهزة؟</div>
+        </div>
+      </section>
+
+      <section className="duo-stats" aria-label="إحصائيات التعلّم">
+        <div className="duo-stat"><Flame size={22}/><strong>{p.streak}</strong><span>أيام متتالية</span></div>
+        <div className="duo-stat"><Gem size={22}/><strong>{p.gems}</strong><span>جوهرة</span></div>
+        <div className="duo-stat"><Zap size={22}/><strong>{p.xp}</strong><span>نقطة خبرة</span></div>
+        <div className="duo-stat"><Trophy size={22}/><strong>{pct}%</strong><span>إتمام المنهج</span></div>
+      </section>
+
+      <div className="duo-dashboard-grid">
+        <section className="duo-path-panel">
+          <div className="duo-section-heading">
+            <div><span className="duo-kicker">LEARNING PATH</span><h2>مسار التعلّم</h2><p>اتقدمي مرحلة ورا مرحلة وافتحي دروس جديدة</p></div>
+            <button className="duo-link" onClick={() => go("curriculum")}>كل المنهج <ArrowLeft size={15}/></button>
+          </div>
+
+          {UNITS.map((unit, unitIndex) => {
+            const unlocked = isUnitUnlocked(unitIndex, state.lessons, p.placementLevel);
+            const unitDone = unit.lessons.every((lesson) => Boolean(state.lessons[lesson.id]));
+            const currentIndex = unit.lessons.findIndex((lesson) => !state.lessons[lesson.id]);
+            const isCurrent = unitIndex === activeUnitIndex && unlocked && !unitDone;
+            return (
+              <section className={`duo-unit ${isCurrent ? "is-current" : ""} ${unitDone ? "is-done" : ""} ${!unlocked ? "is-locked" : ""}`} key={unit.id}>
+                <div className="duo-unit-header">
+                  <div className="duo-unit-icon">{unit.icon}</div>
+                  <div className="duo-unit-title"><span>{unit.level} · الوحدة {unitIndex + 1}</span><h3>{unit.title}</h3><p>{unit.subtitle}</p></div>
+                  <div className="duo-unit-progress">{unit.lessons.filter(l => state.lessons[l.id]).length}/{unit.lessons.length}</div>
+                </div>
+                <div className="duo-lesson-path">
+                  {unit.lessons.map((lesson, lessonIndex) => {
+                    const completed = Boolean(state.lessons[lesson.id]);
+                    const lessonUnlocked = unlocked && (completed || lessonIndex === 0 || Boolean(state.lessons[unit.lessons[lessonIndex - 1]?.id]));
+                    const current = isCurrent && lessonIndex === currentIndex;
+                    return (
+                      <div className={`duo-node-wrap node-${lessonIndex % 3}`} key={lesson.id}>
+                        <button
+                          className={`duo-lesson-node ${completed ? "completed" : ""} ${current ? "current" : ""} ${!lessonUnlocked ? "locked" : ""}`}
+                          disabled={!lessonUnlocked}
+                          onClick={() => startLesson(lesson.id)}
+                          aria-label={lesson.title}
+                        >
+                          {completed ? <Check size={25} strokeWidth={3}/> : !lessonUnlocked ? <Lock size={20}/> : <span>{lesson.icon}</span>}
+                        </button>
+                        <span className="duo-node-label">{lesson.title}</span>
+                        {current ? <span className="duo-node-bubble">ابدئي هنا</span> : null}
+                      </div>
+                    );
+                  })}
+                </div>
+                {!unlocked ? <div className="duo-lock-note"><Lock size={14}/> اكملي الوحدة اللي قبلها عشان تفتحي دي</div> : null}
+              </section>
+            );
+          })}
+        </section>
+
+        <aside className="duo-side-column">
+          <section className="duo-goal-card">
+            <div className="duo-section-heading compact"><div><span className="duo-kicker">DAILY GOAL</span><h2>هدفك النهارده</h2></div><Target size={25}/></div>
+            <div className="duo-goal-number">{state.todayXp}<span> / {p.dailyGoal} XP</span></div>
+            <Progress value={Math.min(100, p.dailyGoal ? state.todayXp / p.dailyGoal * 100 : 0)} className="mt-3 h-3"/>
+            <p>{state.dailyLessonDone ? "برافو! خلصتي درس النهارده 🎉" : "درس واحد كفاية عشان تحافظي على تقدمك."}</p>
+            {state.dailyLessonDone && !state.dailyChallengeDone ? (
+              <button className="duo-secondary-cta" onClick={() => void api("/api/challenge", { day }).then(() => toast("استلمتي مكافأة التحدي!", "ok")).catch((e: Error) => toast(e.message, "err"))}>استلمي +15 XP</button>
+            ) : null}
+          </section>
+
+          <section className="duo-tools-card">
+            <div className="duo-section-heading compact"><div><span className="duo-kicker">PRACTICE ZONE</span><h2>اتمرّني بطريقتك</h2></div><Sparkles size={23}/></div>
+            {tools.map((tool) => {
+              const Icon = tool.icon;
+              return <button className="duo-tool-row" key={tool.title} onClick={tool.action}><span className={`duo-tool-icon ${tool.color}`}><Icon size={20}/></span><span className="duo-tool-text"><b>{tool.title}</b><small>{tool.detail}</small></span><ChevronLeft size={17}/></button>;
+            })}
+          </section>
+
+          <button className="duo-placement-card" onClick={() => go("placement")}><GraduationCap size={25}/><span><b>مش عارفة مستواكي؟</b><small>اعملي اختبار تحديد المستوى</small></span><ArrowLeft size={17}/></button>
+        </aside>
+      </div>
+    </div>
+  );
 }
