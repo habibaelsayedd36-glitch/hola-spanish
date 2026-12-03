@@ -10,7 +10,7 @@ export default async function AuthCompletePage() {
 
   try {
     const result = await auth.getSession();
-    sessionFound = Boolean(result.data?.session?.user?.id);
+    sessionFound = Boolean(result.data?.session?.userId);
   } catch (error) {
     errorMessage = error instanceof Error ? error.message : "Unknown session lookup error";
     console.error("OAuth completion session check failed:", error);
