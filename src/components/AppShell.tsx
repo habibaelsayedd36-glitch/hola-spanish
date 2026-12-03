@@ -95,7 +95,7 @@ export type View =
   | "character-chat"
   | "assistant"
   | "plan"
-  | "world";
+;
 
 type Toast = { id: number; text: string; tone: "ok" | "err" | "info"; icon?: string };
 
@@ -361,7 +361,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
     <AppCtx.Provider value={ctxValue as Ctx}>
       <div className="min-h-dvh lg:flex">
         {/* الشريط الجانبي — سطح المكتب */}
-        <aside className={cn("no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "world" && "lg:flex")}>
+        <aside className={cn("no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "escape" && "lg:flex")}>
           <button
             type="button"
             onClick={() => go("path")}
@@ -531,7 +531,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
               <section key={group.title}>
                 <h3 className="mb-2 text-xs font-black text-muted">{group.title}</h3>
                 <div className="grid grid-cols-2 gap-2.5">
-                  {group.ids.filter((id) => !["path", "world", "review", "characters"].includes(id)).map((id) => {
+                  {group.ids.filter((id) => !["path", "escape", "review", "characters"].includes(id)).map((id) => {
                     const item = NAV.find((entry) => entry.id === id)!;
                     const Icon = item.icon;
                     const active = activeNav === item.id;
