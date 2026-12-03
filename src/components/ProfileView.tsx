@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { authClient } from "@/lib/auth/client";
 import { Check, Lock } from "lucide-react";
 import { useApp, PageHeader } from "./AppShell";
 import { ACHIEVEMENTS } from "@/lib/content/achievements";
@@ -53,6 +55,7 @@ function Toggle({
 
 export default function ProfileView() {
   const { state, day, api, go, toast, settings, updateSettings, theme, toggleTheme } = useApp();
+  const router = useRouter();
   const p = state.profile;
   const [name, setName] = useState(p.name);
   const [avatar, setAvatar] = useState(p.avatar);
@@ -155,6 +158,27 @@ export default function ProfileView() {
         subtitle="إحصاءاتك، إنجازاتك، وإعداداتك"
         icon={<span className="text-3xl">{p.avatar}</span>}
       />
+
+      <button
+        type="button"
+        onClick={async () => {
+          setBusy(true);
+          try {
+            await authClient.signOut();
+            window.localStorage.removeItem("hola_state_cache");
+            router.replace("/auth/sign-in");
+            router.refresh();
+          } catch {
+            toast("تعذّر تسجيل الخروج، حاول مرة أخرى", "err");
+          } finally {
+            setBusy(false);
+          }
+        }}
+        disabled={busy}
+        className="w-full rounded-2xl border-2 border-coral/40 bg-surface px-4 py-3 font-extrabold text-coral-ink disabled:opacity-60"
+      >
+        تسجيل الخروج
+      </button>
 
       <Card>
         <div className="flex flex-wrap gap-2">
