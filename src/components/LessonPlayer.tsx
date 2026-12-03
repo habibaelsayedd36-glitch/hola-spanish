@@ -340,13 +340,13 @@ export default function LessonPlayer({
               <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${((learnIndex + 1) / learnSteps.length) * 100}%` }} />
             </div>
             <div className="mt-5 flex items-center gap-4 rounded-3xl border border-brand/15 bg-[#fffaf0] p-4 shadow-sm">
-              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20"><img src="/teacher-enrique.svg" alt="إنريكي، مدرس الإسباني" className="h-full w-full object-cover" /><span className="absolute bottom-5 left-1/2 h-1.5 w-3 -translate-x-1/2 rounded-full bg-[#8b5148] animate-pulse" /></div>
+              <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full ring-2 ring-brand/20 animate-bounce"><img src="/teacher-enrique.svg" alt="لولو، شخصية الإسباني" className="h-full w-full object-cover" /><span className="absolute bottom-5 left-1/2 h-1.5 w-3 -translate-x-1/2 rounded-full bg-[#8b5148] animate-pulse" /></div>
               <div className="min-w-0 flex-1">
-                <div className="font-black text-brand-ink">إنريكي · مدرسك الإسباني</div>
+                <div className="font-black text-brand-ink">لولو · صاحبك في رحلة الإسباني</div>
                 <p className="mt-1 text-sm leading-6 text-muted">هشرحلك بالعربي، وأنطق الإسباني معاكي خطوة بخطوة.</p>
                 <button type="button" onClick={() => speakInLanguage(teacherNarration, "ar-EG", () => {
                   if (step?.spanish) speakInLanguage(step.spanish, "es-ES");
-                })} className="mt-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white">▶ اسمعي شرح المدرّس</button>
+                })} className="mt-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white">▶ اسمعي لولو</button>
               </div>
             </div>
             <div className="mt-6 rounded-3xl bg-[#183a32] p-5 text-white">
@@ -387,17 +387,17 @@ export default function LessonPlayer({
             <div className="mx-auto flex min-h-dvh max-w-2xl flex-col px-4 py-6 sm:px-6">
               <div className="flex items-center justify-between">
                 <button onClick={() => setPhase("learn")} className="rounded-full p-2 text-muted"><X size={22}/></button>
-                <span className="text-xs font-black text-brand">المدرّس هيعلّمك الأول</span>
+                <span className="text-xs font-black text-brand">لولو هيعلّمك الأول</span>
               </div>
               <div className="mt-8 rounded-3xl bg-[#183a32] p-6 text-white">
                 <div className="flex items-center gap-3">
-                  <img src="/teacher-enrique.svg" alt="إنريكي" className="h-16 w-16 rounded-full object-cover" />
-                  <div><div className="font-black text-emerald-200">إنريكي</div><div className="text-sm text-white/75">مش هنختبرك في حاجة لسه متعلمتيهاش</div></div>
+                  <img src="/teacher-enrique.svg" alt="لولو" className="h-16 w-16 rounded-full object-cover" />
+                  <div><div className="font-black text-emerald-200">لولو</div><div className="text-sm text-white/75">مش هنختبرك في حاجة لسه متعلمتيهاش</div></div>
                 </div>
                 <p className="mt-5 text-lg leading-8">قبل السؤال، اتعلمي الجملة دي:</p>
                 <p className="mt-3 text-3xl font-black" dir="ltr">{item.q.replace("____", item.a)}</p>
                 <p className="mt-2 text-white/85">{item.ar}</p>
-                <button type="button" onClick={() => speakInLanguage(`الجملة هي: ${item.a}. ${item.ar}`, "ar-EG", () => speakInLanguage(item.a, "es-ES"))} className="mt-4 rounded-full bg-white/15 px-5 py-3 text-sm font-bold">▶ اسمعي المدرّس وهو بيشرح</button>
+                <button type="button" onClick={() => speakInLanguage(`الجملة هي: ${item.a}. ${item.ar}`, "ar-EG", () => speakInLanguage(item.a, "es-ES"))} className="mt-4 rounded-full bg-white/15 px-5 py-3 text-sm font-bold">▶ اسمعي لولو وهو بيشرح</button>
               </div>
               <div className="mt-auto pt-5"><Btn size="lg" className="w-full" onClick={() => setGuidedIntroduced(true)}>فهمت، اختبرني في اللي اتعلمته</Btn></div>
             </div>
@@ -409,7 +409,7 @@ export default function LessonPlayer({
           <div className="mx-auto max-w-2xl px-4 py-6 sm:px-6">
             <div className="flex items-center justify-between">
               <button onClick={() => setPhase("learn")} className="rounded-full p-2 text-muted"><X size={22}/></button>
-              <span className="text-xs font-black text-brand">تطبيق مع المدرّس · {guidedIndex + 1}/{lesson.fills.length}</span>
+              <span className="text-xs font-black text-brand">تحدي مع لولو · {guidedIndex + 1}/{lesson.fills.length}</span>
             </div>
             <div className="mt-5 rounded-3xl bg-[#183a32] p-6 text-white">
               <div className="text-sm font-bold text-emerald-200">نفكر فيها سوا</div>
