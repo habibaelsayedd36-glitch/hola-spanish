@@ -1,16 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Lolo, a friendly green gecko mascot">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c4f17d"/><stop offset="1" stop-color="#57bd78"/></linearGradient><linearGradient id="b" x2="0" y2="1"><stop stop-color="#fff4ce"/><stop offset="1" stop-color="#f3d99c"/></linearGradient></defs>
-<circle cx="160" cy="160" r="158" fill="#eaf8dc"/>
-<path d="M70 238c-25 15-42 5-43-10-2-17 18-27 39-20 17 6 22 20 4 30zM246 232c31 12 42 1 40-14-3-18-25-23-43-11-15 10-15 22 3 25z" fill="url(#g)"/>
-<path d="M75 320c7-62 40-91 85-91s78 29 85 91" fill="url(#g)"/>
-<ellipse cx="160" cy="157" rx="104" ry="110" fill="url(#g)"/>
-<path d="M88 96Q58 55 87 47q32-8 46 35M232 96q30-41 1-49-32-8-46 35" fill="#79d58b" stroke="#4aa96b" stroke-width="7"/>
-<ellipse cx="124" cy="143" rx="28" ry="36" fill="white"/><ellipse cx="196" cy="143" rx="28" ry="36" fill="white"/>
-<ellipse cx="130" cy="150" rx="12" ry="18" fill="#273c38"/><ellipse cx="190" cy="150" rx="12" ry="18" fill="#273c38"/>
-<circle cx="134" cy="143" r="5" fill="white"/><circle cx="194" cy="143" r="5" fill="white"/>
-<ellipse cx="92" cy="185" rx="16" ry="9" fill="#f58d82" opacity=".7"/><ellipse cx="228" cy="185" rx="16" ry="9" fill="#f58d82" opacity=".7"/>
-<path d="M128 190q32 34 64 0" fill="none" stroke="#27634e" stroke-width="9" stroke-linecap="round"/>
-<ellipse cx="160" cy="236" rx="55" ry="30" fill="url(#b)"/>
-<path d="M112 278q-23 8-29 31M208 278q23 8 29 31" fill="none" stroke="#55bd75" stroke-width="14" stroke-linecap="round"/>
-<circle cx="160" cy="52" r="14" fill="#ffd45e"/><path d="M160 29v-12m0 70V75m-23-23h-12m70 0h-12" stroke="#f0b83d" stroke-width="6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Lolo, friendly green gecko learning companion">
+<defs>
+  <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8ed8b"/><stop offset=".52" stop-color="#65cb78"/><stop offset="1" stop-color="#37a968"/></linearGradient>
+  <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff2c8"/><stop offset="1" stop-color="#f3d99c"/></linearGradient>
+  <linearGradient id="cheek" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb1a0"/><stop offset="1" stop-color="#f17c78"/></linearGradient>
+  <radialGradient id="shine" cx=".35" cy=".2" r=".8"><stop stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<ellipse cx="256" cy="464" rx="144" ry="22" fill="#246c49" opacity=".16" filter="url(#shadow)"/>
+<!-- curled tail -->
+<path d="M356 365c83 35 105 112 49 132-33 12-67-11-53-37 9-16 30-12 31 2" fill="none" stroke="#2d9b60" stroke-width="35" stroke-linecap="round"/>
+<path d="M356 365c83 35 105 112 49 132" fill="none" stroke="#a0e681" stroke-width="13" stroke-linecap="round" opacity=".65"/>
+<!-- legs and toes -->
+<path d="M166 376c-43 29-67 65-57 83 8 15 31 8 48-10l38-35M337 377c40 27 60 62 48 80-10 14-31 6-47-13l-32-36" fill="url(#skin)" stroke="#328e5c" stroke-width="8" stroke-linecap="round"/>
+<g fill="#72d17d"><ellipse cx="105" cy="458" rx="15" ry="9" transform="rotate(-25 105 458)"/><ellipse cx="127" cy="466" rx="14" ry="8" transform="rotate(-8 127 466)"/><ellipse cx="383" cy="455" rx="15" ry="9" transform="rotate(22 383 455)"/><ellipse cx="361" cy="465" rx="14" ry="8" transform="rotate(8 361 465)"/></g>
+<!-- body -->
+<path d="M139 299c-3-69 45-125 117-129 79-4 130 50 125 131l-8 76c-3 42-47 68-118 68s-115-26-118-68z" fill="url(#skin)" stroke="#328e5c" stroke-width="9"/>
+<path d="M178 326c7-39 38-62 78-62s73 23 80 62l-4 65c-2 28-30 43-76 43s-74-15-76-43z" fill="url(#belly)"/>
+<path d="M195 319c17-12 35-17 61-17s45 5 62 17" fill="none" stroke="#e6c982" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<!-- arms -->
+<path d="M145 290c-42 3-71 31-65 57 5 21 29 22 49 6l39-32M373 290c42 3 71 31 65 57-5 21-29 22-49 6l-39-32" fill="url(#skin)" stroke="#328e5c" stroke-width="9" stroke-linecap="round"/>
+<circle cx="78" cy="351" r="14" fill="#8ee17f"/><circle cx="434" cy="351" r="14" fill="#8ee17f"/>
+<!-- head -->
+<path d="M118 190c-17-37-2-76 26-83 29-7 52 15 57 44M394 190c17-37 2-76-26-83-29-7-52 15-57 44" fill="url(#skin)" stroke="#328e5c" stroke-width="9" stroke-linecap="round"/>
+<path d="M130 208c0-83 53-132 126-132s126 49 126 132c0 88-53 142-126 142s-126-54-126-142z" fill="url(#skin)" stroke="#328e5c" stroke-width="10"/>
+<path d="M145 154c24-47 64-68 111-68 48 0 89 22 111 68" fill="none" stroke="url(#shine)" stroke-width="24" stroke-linecap="round"/>
+<!-- eye patches -->
+<ellipse cx="205" cy="199" rx="53" ry="64" fill="#fafff5"/>
+<ellipse cx="307" cy="199" rx="53" ry="64" fill="#fafff5"/>
+<ellipse cx="216" cy="207" rx="23" ry="33" fill="#24483b"/>
+<ellipse cx="296" cy="207" rx="23" ry="33" fill="#24483b"/>
+<ellipse cx="222" cy="195" rx="8" ry="11" fill="#fff"/>
+<ellipse cx="302" cy="195" rx="8" ry="11" fill="#fff"/>
+<circle cx="197" cy="221" r="4" fill="#fff" opacity=".8"/><circle cx="283" cy="221" r="4" fill="#fff" opacity=".8"/>
+<!-- cheeks and smile -->
+<ellipse cx="153" cy="269" rx="25" ry="13" fill="url(#cheek)" opacity=".78"/>
+<ellipse cx="359" cy="269" rx="25" ry="13" fill="url(#cheek)" opacity=".78"/>
+<path d="M211 276c13 18 29 27 45 27s32-9 45-27" fill="none" stroke="#24694a" stroke-width="9" stroke-linecap="round"/>
+<path d="M239 293q17 12 34 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+<!-- little crest -->
+<path d="M229 77c-5-27 7-43 23-35 8 4 10 14 8 26 16-24 34-21 36-5 2 13-10 24-25 31" fill="#8cdd7d" stroke="#328e5c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<!-- freckles -->
+<g fill="#398f5d" opacity=".65"><circle cx="174" cy="290" r="4"/><circle cx="185" cy="298" r="3"/><circle cx="338" cy="290" r="4"/><circle cx="327" cy="298" r="3"/></g>
+<!-- tiny learning sparkle -->
+<path d="M414 105l8 22 22 8-22 8-8 22-8-22-22-8 22-8z" fill="#ffd56a" stroke="#e7ad39" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="91" cy="157" r="10" fill="#ffd56a"/><circle cx="427" cy="215" r="7" fill="#ffd56a"/>
 </svg>
