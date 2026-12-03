@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Mic } from "lucide-react";
 import type { Answer, Exercise } from "@/lib/exercises";
 import { shuffle } from "@/lib/exercises";
-import { listenOnce, sfx, speak } from "@/lib/audio";
+import { isSpeechSupported, listenOnce, sfx, speak } from "@/lib/audio";
 import { similarity } from "@/lib/normalize";
 import { AudioBtn, Es, cn } from "./ui";
 import { Mascot } from "./Mascot";
@@ -440,6 +440,7 @@ function FillEx({ ex, answer, setAnswer, checked }: ExProps) {
 function SpeakEx({ ex, answer, setAnswer, checked }: ExProps) {
   const [listening, setListening] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
+  const [manualTranscript, setManualTranscript] = useState("");
   const recRef = useRef<{ stop: () => void } | null>(null);
 
   useEffect(() => {
@@ -449,6 +450,7 @@ function SpeakEx({ ex, answer, setAnswer, checked }: ExProps) {
   if (ex.kind !== "speak") return null;
   const heard = answer.speak?.heard;
   const score = answer.speak?.score ?? 0;
+  const nativeRecognition = isSpeechSupported();
 
   const start = () => {
     setMsg(null);
@@ -467,6 +469,7 @@ function SpeakEx({ ex, answer, setAnswer, checked }: ExProps) {
       },
       () => setListening(false),
     );
+    if (!recRef.current) setListening(false);
   };
 
   return (
@@ -481,21 +484,48 @@ function SpeakEx({ ex, answer, setAnswer, checked }: ExProps) {
         </div>
       </div>
       <div className="mt-5 flex flex-col items-center gap-3">
-        <button
-          type="button"
-          onClick={start}
-          disabled={listening || checked}
-          aria-label="ابدأ التسجيل"
-          className={cn(
-            "flex h-20 w-20 items-center justify-center rounded-full border-b-8 text-white transition active:translate-y-1",
-            listening ? "animate-pulse border-coral-dark bg-coral" : "border-brand-dark bg-brand",
-          )}
-        >
-          <Mic size={34} />
-        </button>
-        <div className="text-sm font-bold text-muted">
-          {listening ? "تحدث الآن... 🎙️" : "اضغط على الميكروفون ثم انطق الجملة"}
-        </div>
+        {nativeRecognition ? (
+          <>
+            <button
+              type="button"
+              onClick={start}
+              disabled={listening || checked}
+              aria-label="ابدأ التسجيل"
+              className={cn(
+                "flex h-20 w-20 items-center justify-center rounded-full border-b-8 text-white transition active:translate-y-1",
+                listening ? "animate-pulse border-coral-dark bg-coral" : "border-brand-dark bg-brand",
+              )}
+            >
+              <Mic size={34} />
+            </button>
+            <div className="text-sm font-bold text-muted">
+              {listening ? "بسمعك دلوقتي… قولي الجملة كاملة 🎙️" : "اضغطي على الميكروفون، واستني إشارة الاستماع، وبعدها اتكلمي"}
+            </div>
+          </>
+        ) : (
+          <div className="w-full space-y-2">
+            <label className="block text-sm font-bold text-muted">التعرّف الصوتي المباشر مش متاح في المتصفح ده</label>
+            <input
+              type="text"
+              dir="auto"
+              lang="es"
+              value={manualTranscript}
+              disabled={checked}
+              onChange={(event) => {
+                const value = event.target.value;
+                setManualTranscript(value);
+                if (value.trim()) {
+                  setAnswer({ ...answer, speak: { score: similarity(value, ex.target), skipped: false, heard: value } });
+                } else {
+                  setAnswer({ ...answer, speak: undefined });
+                }
+              }}
+              placeholder="استخدمي زر الميكروفون في لوحة مفاتيح الآيفون للإملاء بالإسبانية"
+              className="w-full rounded-2xl border-2 border-sand bg-surface px-4 py-3 text-center text-base font-semibold text-ink outline-none focus:border-brand"
+            />
+            <p className="text-xs leading-5 text-muted">ده بديل مؤقت باستخدام الإملاء الموجود في لوحة مفاتيح الجهاز، مش تسجيل صوت مباشر من التطبيق.</p>
+          </div>
+        )}
         {heard ? (
           <div className="rounded-2xl border-2 border-sand bg-surface px-4 py-2 text-center">
             <div className="text-xs font-bold text-muted">ما سمعته:</div>
