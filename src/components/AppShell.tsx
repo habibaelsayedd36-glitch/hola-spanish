@@ -135,7 +135,7 @@ const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?:
   { id: "path", label: "الرئيسية", icon: Home, mobile: true },
   { id: "escape", label: "غرف الهروب", icon: KeyRound, mobile: true },
   { id: "studio", label: "تعلم على ذوقك", icon: Sparkles, more: true },
-  { id: "curriculum", label: "المنهج", icon: GraduationCap, more: true },
+  { id: "curriculum", label: "المنهج", icon: GraduationCap, mobile: true },
   { id: "review", label: "المراجعة", icon: Layers, mobile: true },
   { id: "characters", label: "المحادثة", icon: MessageCircle, mobile: true },
   { id: "grammar", label: "القواعد", icon: GraduationCap, more: true },
@@ -362,9 +362,9 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
 
   return (
     <AppCtx.Provider value={ctxValue as Ctx}>
-      <div className="min-h-dvh lg:flex">
+      <div className="hola-shell min-h-dvh lg:flex">
         {/* الشريط الجانبي — سطح المكتب */}
-        <aside className={cn("no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "escape" && "lg:flex")}>
+        <aside className={cn("hola-sidebar no-print sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-e-2 border-sand bg-surface p-4", view !== "escape" && "lg:flex")}>
           <button
             type="button"
             onClick={() => go("path")}
@@ -434,7 +434,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         </aside>
 
         {/* الشريط العلوي — الجوال */}
-        {view !== "escape" ? <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b-2 border-sand bg-surface/95 px-3 py-2 backdrop-blur lg:hidden">
+        {view !== "escape" ? <header className="hola-mobile-header no-print sticky top-0 z-30 flex items-center justify-between border-b-2 border-sand bg-surface/95 px-3 py-3 pt-4 backdrop-blur lg:hidden">
           <button type="button" onClick={() => go("path")} className="flex items-center gap-2">
             <Mascot size={38} />
             <span className="text-xl font-extrabold text-brand">هولا</span>
@@ -463,7 +463,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         {/* المحتوى */}
         <main
           className={cn(
-            view === "escape" ? "relative min-h-[100dvh] w-full max-w-none flex-none overflow-y-auto overflow-x-hidden p-0" : "mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-8",
+            view === "escape" ? "hola-main relative min-h-[100dvh] w-full max-w-none flex-none overflow-y-auto overflow-x-hidden p-0" : "hola-main mx-auto w-full max-w-6xl flex-1 px-3 py-4 sm:px-6 lg:px-8 lg:py-8",
             immersive ? "hidden" : "pb-28 lg:pb-10",
           )}
         >
@@ -492,7 +492,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
         </main>
 
         {/* شريط التنقل السفلي — الجوال */}
-        {view !== "escape" ? <nav className="no-print fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sand bg-surface lg:hidden">
+        {view !== "escape" ? <nav className="hola-mobile-nav no-print fixed inset-x-0 bottom-0 z-30 flex border-t-2 border-sand bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
           {NAV.filter((n) => n.mobile).map((item) => {
             const Icon = item.icon;
             const active = activeNav === item.id;
