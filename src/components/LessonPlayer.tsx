@@ -291,19 +291,19 @@ export default function LessonPlayer({
 
   if (!exam && !practice && !done && phase === "learn" && lesson) {
     const learnSteps = [
-      ...lesson.words.map(([es, ar, gender, note]) => ({
+      ...lesson.words.slice(0, 3).map(([es, ar, gender, note]) => ({
         kind: "كلمة جديدة",
         title: es,
         spanish: es,
         arabic: ar,
         detail: [gender === "m" ? "اسم مذكر" : gender === "f" ? "اسم مؤنث" : "", note ?? ""].filter(Boolean).join(" · "),
       })),
-      ...lesson.phrases.map(([es, ar]) => ({
+      ...lesson.phrases.slice(0, 1).map(([es, ar]) => ({
         kind: "جملة في موقف",
         title: "خلينا نستخدمها",
         spanish: es,
         arabic: ar,
-        detail: "اسمعي الجملة، وبعدها حاولي تقوليها بنفسك",
+        detail: "اسمعيها أو اقرئيها — مش مطلوب تردديها بصوتك.",
       })),
       {
         kind: "قاعدة واحدة",
@@ -312,7 +312,7 @@ export default function LessonPlayer({
         arabic: lesson.tip.body,
         detail: "خدي وقتك في فهم القاعدة قبل ما نكمل",
       },
-      ...(lesson.tip.ex ?? []).map(([es, ar]) => ({
+      ...(lesson.tip.ex ?? []).slice(0, 1).map(([es, ar]) => ({
         kind: "مثال على القاعدة",
         title: "شوفي القاعدة وهي شغالة",
         spanish: es,
@@ -337,7 +337,7 @@ export default function LessonPlayer({
             <div className="mt-6 rounded-3xl bg-[#183a32] p-5 text-white">
               <div className="text-xs font-bold text-emerald-200">{unit.title} · {step.kind}</div>
               <h1 className="mt-2 text-2xl font-black">{lesson.icon} {step.title}</h1>
-              <p className="mt-2 text-sm leading-7 text-white/80">هنركز على حاجة واحدة بس. افهميها واسمعيها، وبعدها ننتقل للخطوة اللي بعدها.</p>
+              <p className="mt-2 text-sm leading-7 text-white/80">معلومة صغيرة في كل مرة، من غير شرح طويل. تقدري تسمعي أو تقرئي وتكملي براحتك.</p>
             </div>
             <div className="mt-5 flex flex-1 flex-col justify-center rounded-3xl border border-sand bg-surface p-6 text-center shadow-sm">
               {step.spanish ? (
@@ -354,7 +354,7 @@ export default function LessonPlayer({
               <Btn onClick={() => {
                 if (learnIndex + 1 < learnSteps.length) setLearnIndex((i) => i + 1);
                 else setPhase("guided");
-              }}>{learnIndex + 1 < learnSteps.length ? "فهمت، التالي" : "يلا نطبّق مع بعض"}</Btn>
+              }}>{learnIndex + 1 < learnSteps.length ? "فهمت، التالي" : "يلا نحل سؤالين سريعين"}</Btn>
             </div>
           </div>
         </div>
