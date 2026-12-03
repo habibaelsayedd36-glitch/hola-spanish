@@ -281,7 +281,50 @@ export default function LessonPlayer({
   if (!unit || exercises.length === 0) return null;
 
   const label = exam ? "اختبار الوحدة" : practice ? "مراجعة" : "درس";
-  const title = exam ? unit.title : LESSON_BY_ID[lessonId].title;
+  const lesson = LESSON_BY_ID[lessonId];
+  const title = exam ? unit.title : lesson.title;
+
+  if (!exam && !practice && !done && lesson) {
+    return (
+      <div className="fixed inset-0 z-40 overflow-y-auto bg-paper">
+        <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+          <div className="flex items-center justify-between">
+            <button onClick={() => go("path")} className="rounded-full p-2 text-muted"><X size={24}/></button>
+            <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-bold text-brand-ink">مرحلة التعلّم · قبل التدريب</span>
+          </div>
+          <div className="mt-5 rounded-3xl bg-[#183a32] p-6 text-white">
+            <div className="text-sm font-bold text-emerald-200">{unit.title} · {unit.level}</div>
+            <h1 className="mt-2 text-3xl font-black">{lesson.icon} {lesson.title}</h1>
+            <p className="mt-3 text-sm leading-7 text-white/80">هنشرح الكلمات والقاعدة الأول، ونفهم الجمل في سياقها. مش مطلوب منك تحفظي أو تدخلي اختبار قبل ما تستوعبي الدرس.</p>
+          </div>
+          <section className="mt-6">
+            <div className="mb-3"><div className="text-xs font-black tracking-widest text-brand">01 · VOCABULARY</div><h2 className="mt-1 text-xl font-black">الكلمات ومعانيها</h2></div>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+              {lesson.words.map(([es, ar, gender, note], i) => (
+                <div key={es + i} className="rounded-2xl border border-sand bg-surface p-3">
+                  <div className="flex items-center justify-between gap-1"><b className="text-brand-ink" dir="ltr">{es}</b>{gender && <span className="text-[10px] text-muted">{gender === "m" ? "مذكر" : "مؤنث"}</span>}</div>
+                  <div className="mt-1 text-sm">{ar}</div>{note && <div className="mt-1 text-xs text-muted">{note}</div>}
+                </div>
+              ))}
+            </div>
+          </section>
+          <section className="mt-7">
+            <div className="mb-3"><div className="text-xs font-black tracking-widest text-brand">02 · IN CONTEXT</div><h2 className="mt-1 text-xl font-black">إزاي نستخدم الكلمات؟</h2></div>
+            <div className="space-y-2">{lesson.phrases.map(([es, ar], i) => <div key={es + i} className="rounded-2xl border border-sand bg-surface p-4"><div className="text-lg font-extrabold text-brand-ink" dir="ltr">{es}</div><div className="mt-1 text-sm text-muted">{ar}</div></div>)}</div>
+          </section>
+          <section className="mt-7 rounded-3xl border border-brand/20 bg-brand-soft/40 p-5">
+            <div className="text-xs font-black tracking-widest text-brand">03 · THE RULE</div>
+            <h2 className="mt-1 text-xl font-black">{lesson.tip.title}</h2>
+            <p className="mt-3 whitespace-pre-line text-sm leading-8">{lesson.tip.body}</p>
+            {lesson.tip.ex?.map(([es, ar], i) => <div key={es + i} className="mt-3 rounded-xl bg-surface p-3"><b className="text-brand-ink" dir="ltr">{es}</b><p className="mt-1 text-xs text-muted">{ar}</p></div>)}
+          </section>
+          <div className="sticky bottom-3 mt-7">
+            <Btn size="lg" className="w-full shadow-xl" onClick={() => setPhase("practice")}>فهمت الشرح — ابدأ التدريب</Btn>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (done) {
     const i = LESSONS.findIndex((l) => l.id === lessonId);
