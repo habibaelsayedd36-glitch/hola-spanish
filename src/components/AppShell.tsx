@@ -11,6 +11,7 @@ import {
 } from "react";
 import {
   BookOpen,
+  Compass,
   BookText,
   Target,
   Flame,
@@ -68,6 +69,7 @@ import GrammarView from "./GrammarView";
 import WritingView from "./WritingView";
 import VariantsView from "./VariantsView";
 import LearningPlanView from "./LearningPlanView";
+import WorldHub from "./WorldHub";
 
 export type View =
   | "path"
@@ -88,7 +90,8 @@ export type View =
   | "characters"
   | "character-chat"
   | "assistant"
-  | "plan";
+  | "plan"
+  | "world";
 
 type Toast = { id: number; text: string; tone: "ok" | "err" | "info"; icon?: string };
 
@@ -124,6 +127,7 @@ export function useApp(): Ctx {
 
 const NAV: { id: View; label: string; icon: LucideIcon; mobile?: boolean; more?: boolean }[] = [
   { id: "path", label: "المسار", icon: Home, mobile: true },
+  { id: "world", label: "العالم", icon: Compass, mobile: true },
   { id: "grammar", label: "القواعد", icon: GraduationCap, mobile: true },
   { id: "review", label: "المراجعة", icon: Layers, mobile: true },
   { id: "verbs", label: "الأفعال", icon: Repeat, mobile: true },
@@ -461,6 +465,7 @@ export default function AppShell({ initialState }: { initialState: AppState | nu
             </div>
           ) : null}
           {view === "path" ? <PathView /> : null}
+          {view === "world" ? <WorldHub /> : null}
           {view === "grammar" ? <GrammarView /> : null}
           {view === "review" ? <ReviewView /> : null}
           {view === "verbs" ? <VerbView /> : null}
