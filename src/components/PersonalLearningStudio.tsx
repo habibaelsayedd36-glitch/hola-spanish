@@ -30,7 +30,7 @@ export default function PersonalLearningStudio() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => { try { const v = localStorage.getItem("hola_personal_goal"); if (v) setGoal(v); } catch {} }, []);
+  useEffect(() => { try { const v = localStorage.getItem("hola_personal_goal"); if (v) setGoal(v); const saved = localStorage.getItem("hola_generated_lesson"); if (saved) setLesson(JSON.parse(saved) as GeneratedLesson); } catch {} }, []);
 
   const choose = (id: string) => {
     setGoal(id);
