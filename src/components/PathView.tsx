@@ -48,6 +48,7 @@ const EXPLORE: { view: View; icon: string; title: string; desc: string; tone: st
   { view: "variants", icon: "🌎", title: "اللهجات", desc: "إسبانيا أم أمريكا اللاتينية؟", tone: "bg-teal-soft text-teal-ink" },
   { view: "leaderboard", icon: "🏆", title: "المتصدرون", desc: "نافس المتعلمين هذا الأسبوع", tone: "bg-tango-soft text-tango-ink" },
   { view: "placement", icon: "🧪", title: "تحديد المستوى", desc: "افتح وحدات متقدمة دفعة واحدة", tone: "bg-indigo-soft text-indigo-ink" },
+  { view: "plan", icon: "🎯", title: "خطتي الشخصية", desc: "مهام يومية حسب مستواك ونقاط ضعفك", tone: "bg-mint-soft text-mint-ink" },
 ];
 
 function greeting(): string {
@@ -149,6 +150,37 @@ export default function PathView() {
               <Sparkles size={16} /> حققت هدف اليوم
             </span>
           ) : null}
+        </div>
+      </Card>
+
+      {/* التحدي اليومي */}
+      <Card className="mt-4 border-tango/30 bg-tango-soft/40">
+        <div className="flex items-start gap-3">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-tango text-2xl text-white">🏆</span>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <h2 className="font-extrabold">تحدي اليوم</h2>
+              <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-extrabold text-tango-ink">+15 XP · +2 💎</span>
+            </div>
+            <p className="mt-1 text-sm text-muted">
+              {state.dailyChallengeDone
+                ? "أحسنت! أنهيت تحدي اليوم واستلمت مكافأتك."
+                : state.dailyLessonDone
+                  ? "أنهيت درسًا اليوم — استلم مكافأة التحدي."
+                  : "أكمل درسًا واحدًا اليوم وافتح مكافأتك الخاصة."}
+            </p>
+            {state.dailyChallengeDone ? (
+              <div className="mt-3 inline-flex items-center gap-1 rounded-full bg-mint-soft px-3 py-1.5 text-sm font-extrabold text-mint-ink">✓ اكتمل تحدي اليوم</div>
+            ) : state.dailyLessonDone ? (
+              <Btn className="mt-3" onClick={() => void api("/api/challenge", { day }).then(() => toast("استلمت 15 XP وجوهرتين! 🎉", "ok")).catch((e: Error) => toast(e.message, "err"))}>
+                استلم المكافأة
+              </Btn>
+            ) : nextLesson ? (
+              <Btn className="mt-3" onClick={() => startLesson(nextLesson.id)}>ابدأ درس اليوم</Btn>
+            ) : (
+              <Btn className="mt-3" onClick={() => go("review")}>ابدأ المراجعة</Btn>
+            )}
+          </div>
         </div>
       </Card>
 
