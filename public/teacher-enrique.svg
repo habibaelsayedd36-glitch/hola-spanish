@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-label="Enrique, Spanish teacher">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f7dfc6"/><stop offset="1" stop-color="#e9bfa0"/></linearGradient><linearGradient id="shirt" x2="0" y2="1"><stop stop-color="#47799a"/><stop offset="1" stop-color="#23445d"/></linearGradient></defs>
+<circle cx="160" cy="160" r="158" fill="url(#bg)"/>
+<path d="M36 320c8-67 48-100 124-100s116 33 124 100" fill="url(#shirt)"/>
+<path d="M116 225l44 43 44-43-13-27h-62z" fill="#f3c6a6"/>
+<path d="M102 132c0-66 25-98 59-98 45 0 67 36 62 102l-9 57c-7 37-28 56-55 56s-50-22-56-58z" fill="#f1bd98"/>
+<path d="M101 132c-10-60 13-108 66-108 50 0 73 37 62 104-9-14-16-34-18-53-27 20-62 27-107 23z" fill="#3d2b25"/>
+<path d="M118 140q17-12 33 0M170 140q17-12 33 0" fill="none" stroke="#57382e" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="135" cy="151" rx="5" ry="7" fill="#302522"/><ellipse cx="185" cy="151" rx="5" ry="7" fill="#302522"/>
+<path d="M153 160l-5 21 14 2" fill="none" stroke="#c9896c" stroke-width="4" stroke-linecap="round"/>
+<path d="M137 194q23 22 47 0" fill="none" stroke="#8e3f3a" stroke-width="7" stroke-linecap="round"/>
+<path d="M95 320q6-60 35-85l30 31 30-31q30 25 35 85" fill="#315c78"/>
+<path d="M160 266l-12 54h24z" fill="#f8f4eb"/>
+<circle cx="160" cy="160" r="157" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="5"/>
+</svg>
