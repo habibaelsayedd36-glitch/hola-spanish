@@ -28,6 +28,7 @@ export default function PersonalLearningStudio() {
   const [waCode, setWaCode] = useState("");
   const [waBusy, setWaBusy] = useState(false);
   const [waError, setWaError] = useState("");
+  const [waHistory, setWaHistory] = useState<{id:number;transcript:string;corrected:string;feedback:string;grammar:string;vocabulary:string;score:number;createdAt:string}[]>([]);
   const [lesson, setLesson] = useState<GeneratedLesson | null>(null);
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [busy, setBusy] = useState(false);
@@ -36,7 +37,11 @@ export default function PersonalLearningStudio() {
   useEffect(() => { try { const v = localStorage.getItem("hola_personal_goal"); if (v) setGoal(v); const saved = localStorage.getItem("hola_generated_lesson"); if (saved) setLesson(JSON.parse(saved) as GeneratedLesson); } catch {} void refreshWhatsApp(); }, []);
 
   async function refreshWhatsApp() {
-    try { const response = await fetch("/api/whatsapp/status", { cache: "no-store" }); if (response.ok) setWaStatus(await response.json()); } catch { /* keep the honest unknown state */ }
+    try {
+      const [statusResponse, historyResponse] = await Promise.all([fetch("/api/whatsapp/status", { cache: "no-store" }), fetch("/api/whatsapp/history", { cache: "no-store" })]);
+      if (statusResponse.ok) setWaStatus(await statusResponse.json());
+      if (historyResponse.ok) { const data = await historyResponse.json(); setWaHistory(data.items || []); }
+    } catch { /* keep the honest unknown state */ }
   }
 
   async function createWhatsAppCode() {
@@ -134,6 +139,7 @@ export default function PersonalLearningStudio() {
         {waError && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm font-bold text-rose-700">{waError}</p>}
         {!waStatus?.configured && <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm leading-7 text-amber-950"><b>المطلوب إضافته في Vercel → Settings → Environment Variables:</b><ul className="mt-2 list-disc ps-5" dir="ltr"><li>WHATSAPP_ACCESS_TOKEN</li><li>WHATSAPP_PHONE_NUMBER_ID</li><li>WHATSAPP_VERIFY_TOKEN</li><li>META_APP_SECRET</li><li>OPENAI_API_KEY</li></ul><p className="mt-3">وبعدها في Meta Developers سجلي Webhook URL: <b dir="ltr">https://hola-spanish-tau.vercel.app/api/whatsapp/webhook</b>، واستخدمي نفس قيمة WHATSAPP_VERIFY_TOKEN. ما تحطيش الأسرار في الشات أو داخل الكود.</p></div>}
         <div className="rounded-2xl bg-paper p-4 text-xs leading-6 text-muted">مهم: النسخة الحالية بتراجع التفريغ النصي والقواعد والمفردات. مش هتدّعي قياس دقيق للنطق من transcript فقط. إرسال دروس مجدولة يوميًا محتاج إعداد WhatsApp message templates وCron منفصل.</div>
+        {waHistory.length > 0 && <div className="space-y-3"><h3 className="text-lg font-black">سجل تدريبات الصوت</h3>{waHistory.map(item=><article key={item.id} className="rounded-2xl border border-sand bg-paper p-4"><div className="flex items-center justify-between gap-3"><span className="text-xs text-muted">{new Date(item.createdAt).toLocaleString("ar-EG")}</span><b className="rounded-full bg-emerald-100 px-3 py-1 text-sm text-emerald-900">{item.score}/100</b></div><p className="mt-3 text-sm"><b>قلتي:</b> <span dir="ltr">{item.transcript}</span></p><p className="mt-2 text-sm"><b>الأصح:</b> <span dir="ltr" className="text-emerald-800">{item.corrected}</span></p><p className="mt-2 text-sm leading-6">{item.feedback}</p>{item.grammar && <p className="mt-2 text-xs leading-6 text-muted"><b>القواعد:</b> {item.grammar}</p>}{item.vocabulary && <p className="mt-1 text-xs leading-6 text-muted"><b>المفردات:</b> {item.vocabulary}</p>}</article>)}</div>}
         <button onClick={refreshWhatsApp} className="text-sm font-bold text-emerald-800 underline">تحديث حالة الربط</button>
       </div>
     </section>
