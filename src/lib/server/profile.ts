@@ -242,6 +242,8 @@ async function buildState(
     profile: toProfile(profile),
     lessons: lessonMap,
     todayXp: byDay.get(day) ?? 0,
+    dailyLessonDone: events.some((event) => event.day === day && event.source === "lesson"),
+    dailyChallengeDone: events.some((event) => event.day === day && event.source === "daily-challenge"),
     weekXp,
     dueKeys,
     learnedCount: cards.length,
