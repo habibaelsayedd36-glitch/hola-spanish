@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-ar), var(--font-lt), "Apple Color Emoji", "Segoe UI Emoji",
+    "Noto Color Emoji", system-ui, sans-serif;
+  --font-es: var(--font-lt), system-ui, sans-serif;
+
+  --color-paper: #fff9ef;
+  --color-surface: #ffffff;
+  --color-sand: #f1e7d3;
+  --color-ink: #2b2540;
+  --color-muted: #7a7490;
+  --color-locked: #cfc4ad;
+  --color-locked-dark: #d9cdb4;
+
+  --color-brand: #7a5cfa;
+  --color-brand-dark: #5b3fd6;
+  --color-brand-soft: #efebff;
+  --color-brand-ink: #5b3fd6;
+
+  --color-mint: #2fcb71;
+  --color-mint-dark: #1fa557;
+  --color-mint-soft: #e6f9ee;
+  --color-mint-ink: #1fa557;
+
+  --color-coral: #ff4d5e;
+  --color-coral-dark: #d93648;
+  --color-coral-soft: #ffe9ec;
+  --color-coral-ink: #d93648;
+
+  --color-sun: #ffc53d;
+  --color-sun-dark: #e0a100;
+  --color-sun-soft: #fff5d6;
+  --color-sun-ink: #a87400;
+
+  --color-ocean: #35b8ff;
+  --color-ocean-dark: #1596db;
+  --color-ocean-soft: #e3f5ff;
+  --color-ocean-ink: #1596db;
+
+  --color-rose: #ff7ab6;
+  --color-rose-dark: #e2558f;
+  --color-rose-soft: #ffe9f3;
+  --color-rose-ink: #e2558f;
+
+  --color-tango: #ff8a3d;
+  --color-tango-dark: #dd6a1c;
+  --color-tango-soft: #ffefe2;
+  --color-tango-ink: #dd6a1c;
+
+  --color-teal: #14b8a6;
+  --color-teal-dark: #0f766e;
+  --color-teal-soft: #e0f7f4;
+  --color-teal-ink: #0f766e;
+
+  --color-indigo: #6366f1;
+  --color-indigo-dark: #4338ca;
+  --color-indigo-soft: #e8e9ff;
+  --color-indigo-ink: #4338ca;
+
+  --color-plum: #a855f7;
+  --color-plum-dark: #7e22ce;
+  --color-plum-soft: #f3e8ff;
+  --color-plum-ink: #7e22ce;
+}
+
+/* الوضع الليلي: نفس الرموز بألوان داكنة */
+.dark {
+  --color-paper: #14121d;
+  --color-surface: #1e1b2b;
+  --color-sand: #343049;
+  --color-ink: #f3f0ff;
+  --color-muted: #a7a0c4;
+  --color-locked: #3a3550;
+  --color-locked-dark: #2c2840;
+
+  --color-brand-soft: #2a2452;
+  --color-brand-ink: #c2b3ff;
+  --color-mint-soft: #14382a;
+  --color-mint-ink: #7fe3a8;
+  --color-coral-soft: #44202a;
+  --color-coral-ink: #ff9aa5;
+  --color-sun-soft: #3d3110;
+  --color-sun-ink: #ffd978;
+  --color-ocean-soft: #12344c;
+  --color-ocean-ink: #8fd4ff;
+  --color-rose-soft: #432038;
+  --color-rose-ink: #ffb0d4;
+  --color-tango-soft: #432914;
+  --color-tango-ink: #ffb684;
+  --color-teal-soft: #113a36;
+  --color-teal-ink: #7fe6d8;
+  --color-indigo-soft: #23264d;
+  --color-indigo-ink: #b3b8ff;
+  --color-plum-soft: #3a2150;
+  --color-plum-ink: #d8b0ff;
+
+  color-scheme: dark;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .btn3d {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 800;
+    border-bottom-width: 4px;
+    transition:
+      transform 0.08s ease,
+      filter 0.15s ease,
+      background-color 0.15s ease;
+    cursor: pointer;
+    user-select: none;
+  }
+  .btn3d:active:not(:disabled) {
+    transform: translateY(3px);
+  }
+  .btn3d:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .card {
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-sand);
+    border-bottom-width: 5px;
+    border-radius: 1.5rem;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  40% {
+    transform: translateX(7px);
+  }
+  60% {
+    transform: translateX(-5px);
+  }
+  80% {
+    transform: translateX(5px);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-pop {
+  animation: pop 0.28s ease-out both;
+}
+.animate-shake {
+  animation: shake 0.38s ease-in-out both;
+}
+.animate-floaty {
+  animation: floaty 3s ease-in-out infinite;
+}
+.animate-ring {
+  animation: ring 1.6s ease-out infinite;
+}
+.animate-rise {
+  animation: rise 0.3s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-floaty,
+  .animate-ring {
+    animation: none;
+  }
+}
+
+/* شريط تمرير أنيق */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #e3d7bf;
+  border-radius: 999px;
+  border: 2px solid var(--color-paper);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #3d3856;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
