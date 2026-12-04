@@ -844,3 +844,34 @@ body { background:var(--hola-bg)!important; color:var(--hola-ink)!important; }
   .hola-unit-list { grid-template-columns:1fr!important; }
   .hola-home-v3 { width:100%; min-width:0; }
 }
+
+
+/* Lolo is a living character: breathing, blinking, waving and speaking */
+.lolo-character { display:block; overflow:visible; flex:none; }
+.lolo-whole { transform-origin:110px 225px; animation:lolo-breathe 2.6s ease-in-out infinite; }
+.lolo-body { transform-origin:110px 150px; }
+.lolo-arm { transform-box:fill-box; transform-origin:50% 20%; }
+.lolo-arm-left { animation:lolo-wave-left 3.1s ease-in-out infinite; }
+.lolo-arm-right { animation:lolo-wave-right 3.1s ease-in-out infinite; }
+.lolo-leg-left { transform-box:fill-box; transform-origin:50% 0%; animation:lolo-step-left 2.6s ease-in-out infinite; }
+.lolo-leg-right { transform-box:fill-box; transform-origin:50% 0%; animation:lolo-step-right 2.6s ease-in-out infinite; }
+.lolo-mouth { transform-box:fill-box; transform-origin:center; animation:lolo-talk-mouth .34s ease-in-out infinite alternate; }
+.lolo-eyes { animation:lolo-blink 4.8s infinite; transform-box:fill-box; transform-origin:center; }
+.lolo-shadow { transform-origin:center; animation:lolo-shadow 2.6s ease-in-out infinite; }
+.lolo-cheer .lolo-whole { animation:lolo-cheer-hop .75s ease-in-out infinite; }
+.lolo-cheer .lolo-arm-left { animation:lolo-cheer-left .65s ease-in-out infinite alternate; }
+.lolo-cheer .lolo-arm-right { animation:lolo-cheer-right .65s ease-in-out infinite alternate; }
+.lolo-sad .lolo-whole { animation:lolo-sad-sway 3.5s ease-in-out infinite; }
+@keyframes lolo-breathe { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-4px) scale(1.015,1.025)} }
+@keyframes lolo-wave-left { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-9deg)} }
+@keyframes lolo-wave-right { 0%,100%{transform:rotate(0)} 50%{transform:rotate(9deg)} }
+@keyframes lolo-step-left { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-5deg) translateY(-2px)} }
+@keyframes lolo-step-right { 0%,100%{transform:rotate(0)} 50%{transform:rotate(5deg) translateY(-2px)} }
+@keyframes lolo-talk-mouth { from{transform:scaleY(.45)} to{transform:scaleY(1.12)} }
+@keyframes lolo-blink { 0%,46%,50%,100%{transform:scaleY(1)} 48%{transform:scaleY(.08)} }
+@keyframes lolo-shadow { 0%,100%{transform:scaleX(1);opacity:.13} 50%{transform:scaleX(.86);opacity:.09} }
+@keyframes lolo-cheer-hop { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-13px) rotate(-2deg)} }
+@keyframes lolo-cheer-left { from{transform:rotate(-12deg)} to{transform:rotate(-52deg)} }
+@keyframes lolo-cheer-right { from{transform:rotate(12deg)} to{transform:rotate(52deg)} }
+@keyframes lolo-sad-sway { 0%,100%{transform:rotate(0)} 50%{transform:rotate(-2deg) translateY(2px)} }
+@media(prefers-reduced-motion:reduce){.lolo-character *,.lolo-character{animation:none!important}}
