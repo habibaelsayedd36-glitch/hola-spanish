@@ -1,5 +1,5 @@
 // Service worker: الشبكة أولاً مع نسخة مخزّنة للتصفح دون اتصال
-const CACHE = "hola-v2";
+const CACHE = "hola-v3";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
