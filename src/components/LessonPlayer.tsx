@@ -377,26 +377,26 @@ export default function LessonPlayer({
 
   if (!exam && !practice && !done && phase === "learn" && lesson) {
     const learnSteps = [
-      ...lesson.words.map(([es, ar, gender, note]) => ({
+      ...lesson.words.slice(0, 4).map(([es, ar, gender, note]) => ({
         kind: "كلمة جديدة",
         title: es,
         spanish: es,
         arabic: ar,
         detail: [gender === "m" ? "اسم مذكر" : gender === "f" ? "اسم مؤنث" : "", note ?? ""].filter(Boolean).join(" · "),
       })),
-      ...lesson.phrases.slice(0, 4).map(([es, ar]) => ({
+      ...lesson.phrases.slice(0, 2).map(([es, ar]) => ({
         kind: "جملة في موقف",
         title: "خلينا نستخدمها",
         spanish: es,
         arabic: ar,
-        detail: "اسمعيها أو اقرئيها — مش مطلوب تردديها بصوتك.",
+        detail: "اسمعيها، وبعدها كرريها بصوتك مرة أو مرتين.",
       })),
       {
         kind: "قاعدة واحدة",
         title: lesson.tip.title,
         spanish: "",
         arabic: lesson.tip.body,
-        detail: "خدي وقتك في فهم القاعدة قبل ما نكمل",
+        detail: "هنفهم قاعدة واحدة بس، بمثال بسيط، وبعدها نجرّبها سوا.",
       },
       ...(lesson.tip.ex ?? []).map(([es, ar]) => ({
         kind: "مثال على القاعدة",
@@ -428,14 +428,14 @@ export default function LessonPlayer({
               <div className={cn("relative h-28 w-28 shrink-0 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1.5 shadow-[0_12px_28px_rgba(31,92,59,.16)] ring-1 ring-[#8fc99b]/50", loloSpeaking ? "animate-lolo-talk" : "animate-floaty")}><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-contain" /></div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2"><div className="font-black text-brand-ink">لولو</div><span className="rounded-full bg-[#e4f4e6] px-2.5 py-1 text-[11px] font-extrabold text-[#267348]">رفيقك الذكي</span></div>
-                <p className="mt-1 text-sm leading-6 text-muted">اسمعي الشرح كامل براحتك، وبعدها نجرب مع بعض.</p>
-                <button type="button" onClick={() => playLolo(teacherNarration, step?.spanish || undefined)} className="mt-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white">▶ اسمعي لولو</button>
+                <p className="mt-1 text-sm leading-6 text-muted">أنا هشرحلك بصوتي. اسمعي الأول، وبعدها كرري الإسباني بصوتك.</p>
+                <button type="button" onClick={() => playLolo(teacherNarration, step?.spanish || undefined)} className="mt-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white">▶ اسمعي الشرح</button>
               </div>
             </div>
             <div className="mt-6 rounded-3xl bg-[#183a32] p-5 text-white">
               <div className="text-xs font-bold text-emerald-200">{unit.title} · {step.kind}</div>
               <h1 className="mt-2 text-2xl font-black">{lesson.icon} {step.title}</h1>
-              <p className="mt-2 text-sm leading-7 text-white/80">هنغطي كلمات الدرس وجمله وقاعدته، وبعدها لولو هيراجع معاكي كل نقطة.</p>
+              <p className="mt-2 text-sm leading-7 text-white/80">خطوة صغيرة كل مرة. مش مطلوب تحفظي كل حاجة دلوقتي.</p>
             </div>
             <div className="mt-5 flex flex-1 flex-col justify-center rounded-3xl border border-sand bg-surface p-6 text-center shadow-sm">
               {step.spanish ? (
@@ -444,7 +444,7 @@ export default function LessonPlayer({
                   <button type="button" onClick={() => speak(step.spanish, { rate: 0.78, force: true })} className="mx-auto mt-4 rounded-full bg-brand-soft px-5 py-3 text-sm font-bold text-brand-ink">▶ اسمعي النطق</button>
                 </>
               ) : null}
-              <p className="mt-5 whitespace-pre-line text-lg leading-9">{step.arabic}</p>
+              <p className="mt-5 whitespace-pre-line text-lg leading-9">{step.arabic}</p>{step.spanish ? <p className="mt-4 text-sm font-bold text-brand">دورك: كرري الجملة الإسباني بصوت مسموع مرتين 👄</p> : null}
               {step.detail ? <p className="mt-3 text-sm text-muted">{step.detail}</p> : null}
             </div>
             <div className="mt-5 grid grid-cols-2 gap-2">
@@ -452,7 +452,7 @@ export default function LessonPlayer({
               <Btn onClick={() => {
                 if (learnIndex + 1 < learnSteps.length) setLearnIndex((i) => i + 1);
                 else setPhase("guided");
-              }}>{learnIndex + 1 < learnSteps.length ? "فهمت، التالي" : "يلا نطبّق اللي اتعلمناه"}</Btn>
+              }}>{learnIndex + 1 < learnSteps.length ? "كررت وفهمت، التالي" : "يلا نطبّق اللي اتعلمناه"}</Btn>
             </div>
           </div>
         </div>
