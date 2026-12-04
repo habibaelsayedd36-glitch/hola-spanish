@@ -780,3 +780,18 @@ body { background:var(--hola-bg)!important; color:var(--hola-ink)!important; }
   .hola-sidebar { display:flex!important; }
   .hola-mobile-header, .hola-mobile-nav { display:none!important; }
 }
+
+
+/* iPhone/iPad embedded browsers: prefer the compact navigation until wide desktop */
+@media screen and (max-width: 1199px) {
+  .duo-app.hola-shell { display:flex!important; flex-direction:column!important; width:100%!important; min-width:0!important; }
+  .duo-app .hola-sidebar { display:none!important; width:0!important; min-width:0!important; flex:0 0 0!important; }
+  .duo-app .hola-mobile-header { display:flex!important; position:sticky!important; inset-block-start:0!important; width:100%!important; }
+  .duo-app main.hola-main { display:block!important; width:100%!important; max-width:none!important; min-width:0!important; flex:1 1 auto!important; margin:0!important; }
+  .duo-app .hola-mobile-nav { display:grid!important; position:fixed!important; inset-inline:0!important; inset-block-end:0!important; width:100%!important; }
+}
+@media screen and (min-width: 1200px) {
+  .duo-app.hola-shell { display:flex!important; flex-direction:row!important; }
+  .duo-app .hola-sidebar { display:flex!important; width:88px!important; flex:0 0 88px!important; }
+  .duo-app .hola-mobile-header,.duo-app .hola-mobile-nav { display:none!important; }
+}
