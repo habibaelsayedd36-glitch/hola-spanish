@@ -475,12 +475,12 @@ export default function LessonPlayer({
               <div className="mt-8 rounded-3xl bg-[#183a32] p-6 text-white">
                 <div className="flex items-center gap-3">
                   <div className="h-20 w-20 shrink-0 rounded-[1.5rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1 shadow-lg"><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-contain" /></div>
-                  <div><div className="font-black text-emerald-200">لولو</div><div className="text-sm text-white/75">مش هنختبرك في حاجة لسه متعلمتيهاش</div></div>
+                  <div><div className="font-black text-emerald-200">لولو</div><div className="text-sm text-white/75">هنسمعها ونفهمها ونكررها سوا الأول</div></div>
                 </div>
-                <p className="mt-5 text-lg leading-8">قبل السؤال، اتعلمي الجملة دي:</p>
-                <p className="mt-3 text-3xl font-black" dir="ltr">{item.q.replace("____", item.a)}</p>
-                <p className="mt-2 text-white/85">{item.ar}</p>
-                <button type="button" onClick={() => playLolo(`الجملة هي: ${item.a}. ${item.ar}`, item.a)} className="mt-4 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#183a32] shadow-sm">▶ اسمعي الشرح والنطق</button>
+                <p className="mt-5 text-lg leading-8">خلينا نتعلم الجملة كاملة الأول. اسمعيها وركزي في الفعل:</p>
+                <p className="mt-3 text-3xl font-black" dir="ltr">{item.q.replace(/_{2,}/g, item.a)}</p>
+                <p className="mt-2 text-white/85">{item.ar}</p><p className="mt-3 rounded-2xl bg-white/10 p-3 text-sm leading-7 text-white">لما نقول Nosotros (إحنا)، بنستخدم تصريف الفعل المناسب لـ "إحنا". {lesson.tip.body}</p><p className="mt-3 text-sm font-bold text-emerald-200">🎧 اسمعي الجملة كاملة، وكرريها بصوتك مرتين قبل ما ننتقل للتدريب.</p>
+                <button type="button" onClick={() => playLolo(`الجملة هي: ${item.a}. ${item.ar}`, item.a)} className="mt-4 rounded-full bg-white px-5 py-3 text-sm font-extrabold text-[#183a32] shadow-sm">▶ اسمعي الجملة والشرح</button>
               </div>
               <div className="mt-auto pt-5"><Btn size="lg" className="w-full" onClick={() => setGuidedIntroduced(true)}>فهمت، اختبرني في اللي اتعلمته</Btn></div>
             </div>
