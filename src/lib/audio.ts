@@ -132,16 +132,21 @@ export function speakInLanguage(
     const voices = window.speechSynthesis.getVoices();
     const prefix = lang.split("-")[0].toLowerCase();
     const candidates = voices.filter((v) => v.lang.toLowerCase().startsWith(prefix));
-    const preferred = lang === "ar-EG"
-      ? candidates.find((v) => /ar-eg/i.test(v.lang)) ??
-        candidates.find((v) => /google|microsoft|natural|enhanced/i.test(v.name))
-      : candidates.find((v) => /^es-es/i.test(v.lang)) ??
-        candidates.find((v) => /google|microsoft|natural|enhanced/i.test(v.name));
-    const voice = preferred ?? candidates[0];
+    // Prefer a voice that actually matches the requested language/locale.
+    // Some iOS devices expose only a generic Arabic voice; never substitute an
+    // unrelated language voice just because its name contains "Natural".
+    const exactLocale = candidates.filter((v) => v.lang.toLowerCase() === lang.toLowerCase());
+    const localeMatch = exactLocale.length ? exactLocale : candidates;
+    const quality = (v: SpeechSynthesisVoice) =>
+      (/natural|enhanced|premium|neural|siri/i.test(v.name) ? 4 : 0) +
+      (/google|microsoft/i.test(v.name) ? 2 : 0) +
+      (v.default ? 1 : 0);
+    const voice = [...localeMatch].sort((a, b) => quality(b) - quality(a))[0];
     if (voice) utterance.voice = voice;
     utterance.lang = voice?.lang ?? lang;
-    utterance.rate = lang === "ar-EG" ? 0.9 : 0.84;
-    utterance.pitch = 1.04;
+    // Slightly quicker, warmer delivery avoids the slow, flat "robot narrator" sound.
+    utterance.rate = lang === "ar-EG" ? 0.98 : 0.9;
+    utterance.pitch = lang === "ar-EG" ? 1.12 : 1.06;
     utterance.volume = 1;
     let finished = false;
     const finish = () => {
