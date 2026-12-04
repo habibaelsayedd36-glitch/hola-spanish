@@ -408,8 +408,8 @@ export default function LessonPlayer({
     ];
     const step = learnSteps[learnIndex];
     const teacherNarration = step?.spanish
-      ? `بصي، معنى التعبير ده: ${step.arabic}. بالإسباني بنقوله كده: ${step.spanish}. اسمعيه مرة وركزي في طريقة النطق.`
-      : `تعالي نفهم القاعدة دي واحدة واحدة. ${step?.arabic ?? ""} خدي وقتك، ومش لازم تحفظيها من أول مرة.`;
+      ? `بصي يا ستي، التعبير ده معناه ${step.arabic}. بالإسباني بنقوله: ${step.spanish}. اسمعي النطق معايا على مهلك، وبعدها قوليها ورايا.`
+      : `يلا ناخد القاعدة دي براحة. ${step?.arabic ?? ""} مش محتاجة تحفظيها دلوقتي؛ المهم تفهميها، وهنجربها سوا بمثال.`;
 
     if (!step) {
       setLearnIndex(0);
@@ -511,7 +511,7 @@ export default function LessonPlayer({
               {!guidedChecked ? <Btn size="lg" className="w-full" disabled={guidedChoice === null} onClick={() => {
                 setGuidedChecked(true);
                 if (guidedChoice === item.o.indexOf(item.a)) playLolo("ممتاز! اختيارك صحيح. نسمع الكلمة مرة كمان.", item.a);
-                else playLolo(`ولا يهمك، نجرب تاني سوا. الكلمة اللي بتكمل الجملة صح هي ${item.a}. ومعناها ${item.ar}`, item.a);
+                else playLolo(`ولا يهمك خالص، الغلطة دي عادي. الصح هنا ${item.a}، ومعناها ${item.ar}. اسمعيها مني ونجرب تاني سوا.`, item.a);
               }}>ورّيني النتيجة</Btn> : correct ? <Btn size="lg" className="w-full" onClick={() => { if (guidedIndex + 1 < lesson.fills.length) { setGuidedIndex((i) => i + 1); setGuidedChoice(null); setGuidedChecked(false); setGuidedIntroduced(false); } else setPhase("practice"); }}>{guidedIndex + 1 < lesson.fills.length ? "المثال التالي" : "تمام، أنا جاهزة أتدرّب لوحدي"}</Btn> : <Btn size="lg" className="w-full" onClick={() => { setGuidedChoice(null); setGuidedChecked(false); }}>أعيد المحاولة</Btn>}
             </div>
           </div>
