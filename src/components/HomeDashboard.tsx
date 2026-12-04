@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brain, Check, ChevronLeft, Flame, Gem, KeyRound, Lock, MessageCircle, Play, Sparkles, Target, Trophy, Zap } from "lucide-react";
+import { ArrowLeft, BookOpen, Brain, Check, ChevronLeft, Flame, Gem, Headphones, KeyRound, MessageCircle, Mic2, Play, Sparkles, Target, Trophy, Zap } from "lucide-react";
 import { useApp } from "./AppShell";
 import { LESSONS, UNITS, isUnitUnlocked } from "@/lib/content";
 import { Progress } from "./ui";
@@ -20,71 +20,57 @@ export default function HomeDashboard() {
     if (pending) { activeUnitIndex = i; nextLesson = pending; break; }
     activeUnitIndex = Math.min(i + 1, UNITS.length - 1);
   }
-  const tools = [
-    { icon: MessageCircle, title: "محادثة مع لولو", detail: "اتكلمي في مواقف حقيقية", action: () => go("characters"), tone: "coral" },
-    { icon: KeyRound, title: "غرف المغامرات", detail: "افتحي الأبواب بحل الألغاز", action: () => go("escape"), tone: "gold" },
-    { icon: Sparkles, title: "من محتواكي", detail: "حوّلي فيديو أو مقال لدرس", action: () => go("studio"), tone: "purple" },
-    { icon: Brain, title: "مراجعة ذكية", detail: state.dueKeys.length + " كلمة مستنياكي", action: () => go("review"), tone: "blue" },
+  const unit = UNITS[activeUnitIndex];
+  const unitDone = unit.lessons.filter((lesson) => Boolean(state.lessons[lesson.id])).length;
+  const quickActions = [
+    { icon: MessageCircle, title: "محادثة حقيقية", sub: "اتكلمي من أول يوم", action: () => go("characters"), tone: "lavender" },
+    { icon: Headphones, title: "اسمعي واتعلمي", sub: "درّبي ودنك على الإسباني", action: () => go("stories"), tone: "peach" },
+    { icon: Mic2, title: "النطق والكلام", sub: "جرّبي صوتك", action: () => go("review"), tone: "mint" },
+    { icon: KeyRound, title: "مغامرة اليوم", sub: "اتعلمي وإنتِ بتحلي", action: () => go("escape"), tone: "yellow" },
   ];
   return (
-    <div className="mx-auto max-w-3xl space-y-5 pb-10 duo-home">
-      <header className="duo-topline">
-        <div className="flex items-center gap-2"><Mascot size={43}/><div><div className="text-[11px] font-black tracking-widest text-[#d24a43]">HOLA SPANISH</div><div className="text-xs font-bold text-[#8d8176]">رحلتك للإسبانية تبدأ هنا</div></div></div>
-        <div className="flex items-center gap-3"><span className="duo-top-stat"><Flame size={19}/>{p.streak}</span><span className="duo-top-stat gem"><Gem size={19}/>{p.gems}</span></div>
+    <div className="hola-home-v3">
+      <header className="hola-home-top">
+        <div className="hola-home-brand"><span className="hola-home-logo"><Mascot size={42}/></span><div><b>HOLA<span>.</span></b><small>مساحتك لتعلّم الإسباني</small></div></div>
+        <div className="hola-home-stats"><span><Flame size={17}/>{p.streak} <small>يوم</small></span><span><Gem size={17}/>{p.gems}</span></div>
       </header>
 
-      <section className="duo-hero">
-        <div className="duo-hero-copy"><span className="duo-pill">مستواكي · {p.placementLevel || "مبتدئة"}</span>
-          <h1>{nextLesson ? "جاهزة لدرس جديد؟" : "يا سلام! خلصتي المسار 🎉"}</h1>
-          <p>{nextLesson ? "كل خطوة صغيرة بتقربك من الكلام بالإسباني. يلا نبدأ!" : "راجعي اللي اتعلمتيه أو استكشفي تحديات جديدة."}</p>
-          {nextLesson ? <button className="duo-start-button" onClick={() => startLesson(nextLesson!.id)}><Play size={19} fill="currentColor"/> ابدئي التعلّم <ChevronLeft size={19}/></button> : <button className="duo-start-button" onClick={() => go("review")}>ابدئي المراجعة <ArrowLeft size={18}/></button>}
+      <section className="hola-welcome-panel">
+        <div className="hola-welcome-copy">
+          <span className="hola-eyebrow">¡HOLA, {p.name && p.name !== "متعلم" ? p.name.toUpperCase() : "AMIGA"}!</span>
+          <h1>الإسباني مش مذاكرة…<br/><em>دي رحلة هنعيشها سوا.</em></h1>
+          <p>اسمعي، شوفي، جرّبي تتكلمي. وأنا هساعدك خطوة بخطوة.</p>
+          <div className="hola-welcome-tags"><span><Sparkles size={13}/> تعلّم على مزاجك</span><span><Zap size={13}/> دروس قصيرة</span></div>
         </div>
-        <div className="duo-hero-mascot"><div className="duo-speech-bubble">¡Vamos! 💛</div><Mascot size={118} mood="cheer"/></div>
+        <div className="hola-welcome-character"><div className="hola-character-bubble">¡Vamos!<br/><small>يلا بينا 💜</small></div><Mascot size={150} mood="cheer"/></div>
       </section>
 
-      <section className="duo-progress-strip">
-        <div className="flex items-center justify-between"><b>تقدمك في الرحلة</b><strong>{pct}%</strong></div>
-        <Progress value={pct} className="mt-2 h-3"/>
-        <div className="mt-1 flex justify-between text-[11px] font-bold text-[#988d82]"><span>{done} درس مكتمل</span><span>{total} درس</span></div>
+      <section className="hola-continue-section">
+        <div className="hola-section-heading"><div><span className="hola-eyebrow">YOUR NEXT STEP</span><h2>نكمل من هنا؟</h2></div><span className="hola-level-chip">المستوى {p.placementLevel || "A1"}</span></div>
+        <div className="hola-continue-card">
+          <div className="hola-continue-art"><span>{nextLesson?.icon || "🎉"}</span><small>الدرس الجاي</small></div>
+          <div className="hola-continue-info"><span className="hola-mini-label">الوحدة {activeUnitIndex + 1} · {unit.title}</span><h3>{nextLesson?.title || "خلصتي كل الدروس!"}</h3><p>{nextLesson ? "هنشرح الفكرة الأول، وبعدها نطبّقها مع بعض." : "وقت المراجعة والمحادثة!"}</p><button onClick={() => nextLesson ? startLesson(nextLesson.id) : go("review")}><Play size={16} fill="currentColor"/> {nextLesson ? "ابدئي الدرس" : "ابدئي المراجعة"} <ArrowLeft size={16}/></button></div>
+          <div className="hola-continue-progress"><b>{unitDone}/{unit.lessons.length}</b><small>في الوحدة</small><Progress value={unit.lessons.length ? unitDone / unit.lessons.length * 100 : 0}/></div>
+        </div>
       </section>
 
-      <section className="duo-map-section">
-        <div className="duo-map-heading"><div><span className="duo-map-kicker">YOUR LEARNING PATH</span><h2>طريقك للمستوى الجاي</h2><p>كمّلي الدروس بالترتيب وافتحي مراحل جديدة</p></div><button onClick={() => go("curriculum")}>كل المنهج <ArrowLeft size={15}/></button></div>
-        {UNITS.map((unit, unitIndex) => {
-          const unlocked = isUnitUnlocked(unitIndex, state.lessons, p.placementLevel);
-          const unitDone = unit.lessons.every((lesson) => Boolean(state.lessons[lesson.id]));
-          const currentIndex = unit.lessons.findIndex((lesson) => !state.lessons[lesson.id]);
-          const isCurrent = unitIndex === activeUnitIndex && unlocked && !unitDone;
-          const count = unit.lessons.filter(l => state.lessons[l.id]).length;
-          return <section className={`duo-map-unit ${isCurrent ? "active" : ""} ${unitDone ? "finished" : ""} ${!unlocked ? "locked" : ""}`} key={unit.id}>
-            <div className="duo-map-unit-head"><div className="duo-map-unit-icon">{unit.icon}</div><div className="min-w-0 flex-1"><div className="duo-map-unit-meta">المستوى {unit.level} · الوحدة {unitIndex + 1}</div><h3>{unit.title}</h3><p>{unit.subtitle}</p></div><span className="duo-map-count">{count}/{unit.lessons.length}</span></div>
-            <div className="duo-map-trail">
-              {unit.lessons.map((lesson, lessonIndex) => {
-                const completed = Boolean(state.lessons[lesson.id]);
-                const lessonUnlocked = unlocked && (completed || lessonIndex === 0 || Boolean(state.lessons[unit.lessons[lessonIndex - 1]?.id]));
-                const current = isCurrent && lessonIndex === currentIndex;
-                return <div className={`duo-map-stop stop-${lessonIndex % 4}`} key={lesson.id}>
-                  <button className={`duo-map-node ${completed ? "done" : ""} ${current ? "now" : ""} ${!lessonUnlocked ? "sealed" : ""}`} disabled={!lessonUnlocked} onClick={() => startLesson(lesson.id)} aria-label={lesson.title}>
-                    {completed ? <Check size={26} strokeWidth={3.5}/> : !lessonUnlocked ? <Lock size={20}/> : <span>{lesson.icon}</span>}
-                  </button>
-                  <span className="duo-map-label">{lesson.title}</span>
-                  {current ? <span className="duo-map-here">ابدئي هنا</span> : null}
-                </div>;
-              })}
-            </div>
-            {!unlocked ? <div className="duo-map-locked-note"><Lock size={13}/> اكملي المرحلة السابقة عشان تفتحي دي</div> : null}
-            {unitDone ? <div className="duo-map-complete">✨ خلصتي الوحدة دي!</div> : null}
-          </section>;
-        })}
+      <section className="hola-daily-focus">
+        <div className="hola-focus-icon">🎯</div><div className="hola-focus-copy"><b>هدفك النهارده</b><p>{state.dailyLessonDone ? "برافو! خلصتي درس النهارده 👏" : "10 دقايق كفاية تعملي فرق."}</p><Progress value={Math.min(100, p.dailyGoal ? state.todayXp / p.dailyGoal * 100 : 0)}/></div><strong>{state.todayXp}<small>/{p.dailyGoal} XP</small></strong>
+        {state.dailyLessonDone && !state.dailyChallengeDone ? <button className="hola-reward-button" onClick={() => void api("/api/challenge", { day }).then(() => toast("استلمتي مكافأة التحدي!", "ok")).catch((e: Error) => toast(e.message, "err"))}>استلمي +15 XP</button> : null}
       </section>
 
-      <section className="duo-daily-card">
-        <div className="duo-daily-icon">🎯</div><div className="min-w-0 flex-1"><div className="font-black text-[#49372c]">هدف النهارده</div><p className="text-xs text-[#8f8175]">{state.dailyLessonDone ? "برافو! حققتي هدف النهارده." : "درس واحد النهارده يحافظ على استمراريتك."}</p><div className="mt-2"><Progress value={Math.min(100, p.dailyGoal ? state.todayXp / p.dailyGoal * 100 : 0)} className="h-2"/></div></div><strong>{state.todayXp}/{p.dailyGoal} XP</strong>
-        {state.dailyLessonDone && !state.dailyChallengeDone ? <button className="duo-claim" onClick={() => void api("/api/challenge", { day }).then(() => toast("استلمتي مكافأة التحدي!", "ok")).catch((e: Error) => toast(e.message, "err"))}>استلمي المكافأة +15 XP</button> : null}
+      <section className="hola-quick-section">
+        <div className="hola-section-heading"><div><span className="hola-eyebrow">CHOOSE YOUR EXPERIENCE</span><h2>تحبي تتعلمي إزاي النهارده؟</h2></div><span className="hola-heading-spark">✳</span></div>
+        <div className="hola-quick-grid">{quickActions.map((item) => { const Icon = item.icon; return <button key={item.title} className="hola-quick-card" onClick={item.action}><span className={"hola-quick-icon " + item.tone}><Icon size={22}/></span><b>{item.title}</b><small>{item.sub}</small><ChevronLeft size={17}/></button>; })}</div>
       </section>
 
-      <section className="duo-extras"><div className="duo-extras-heading"><div><span className="duo-map-kicker">MORE WAYS TO LEARN</span><h2>كمّلي اللعب والتعلّم</h2></div></div><div className="duo-extras-grid">{tools.map((tool) => { const Icon = tool.icon; return <button className="duo-extra-tile" key={tool.title} onClick={tool.action}><span className={`duo-extra-icon ${tool.tone}`}><Icon size={23}/></span><span><b>{tool.title}</b><small>{tool.detail}</small></span><ChevronLeft size={17}/></button>; })}</div></section>
-      <button className="duo-placement-link" onClick={() => go("placement")}><Trophy size={20}/> مش عارفة مستواكي؟ اعملي اختبار تحديد المستوى <ArrowLeft size={17}/></button>
+      <section className="hola-progress-section">
+        <div className="hola-section-heading"><div><span className="hola-eyebrow">YOUR JOURNEY</span><h2>شايفة وصلتي لفين؟</h2></div><button onClick={() => go("curriculum")}>كل الرحلة <ArrowLeft size={15}/></button></div>
+        <div className="hola-overall-progress"><div><b>{pct}%</b><span>من المنهج خلصتيه</span></div><Progress value={pct}/><small>{done} من {total} درس</small></div>
+        <div className="hola-unit-list">{UNITS.slice(0, 4).map((item, i) => { const unlocked = isUnitUnlocked(i, state.lessons, p.placementLevel); const count = item.lessons.filter((lesson) => Boolean(state.lessons[lesson.id])).length; const finished = count === item.lessons.length; return <button key={item.id} className={"hola-unit-row " + (unlocked ? "unlocked" : "locked")} onClick={() => go("curriculum")}><span className="hola-unit-emoji">{finished ? "🏆" : unlocked ? item.icon : "🔒"}</span><span className="hola-unit-copy"><b>{item.title}</b><small>المستوى {item.level} · {count}/{item.lessons.length} دروس</small></span><span className="hola-unit-state">{finished ? <Check size={18}/> : <ChevronLeft size={18}/>}</span></button>; })}</div>
+      </section>
+
+      <div className="hola-home-footer"><span><BookOpen size={17}/> كل يوم كلمة جديدة، وكل كلمة خطوة لقدّام.</span><button onClick={() => go("placement")}><Trophy size={16}/> اختبري مستواكي</button></div>
     </div>
   );
 }
