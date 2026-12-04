@@ -425,7 +425,7 @@ export default function LessonPlayer({
               <div className="h-full rounded-full bg-brand transition-all" style={{ width: `${((learnIndex + 1) / learnSteps.length) * 100}%` }} />
             </div>
             <div className="mt-5 flex items-center gap-4 rounded-3xl border border-brand/15 bg-[#fffaf0] p-4 shadow-sm">
-              <div className={cn("relative h-28 w-28 shrink-0 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1.5 shadow-[0_12px_28px_rgba(31,92,59,.16)] ring-1 ring-[#8fc99b]/50", loloSpeaking ? "animate-lolo-talk" : "animate-floaty")}><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-contain" /></div>
+              <div className={cn("relative h-28 w-28 shrink-0 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1.5 shadow-[0_12px_28px_rgba(31,92,59,.16)] ring-1 ring-[#8fc99b]/50", loloSpeaking ? "animate-lolo-talk" : "animate-floaty")}><Mascot mood={loloSpeaking ? "cheer" : "idle"} size={112} className="drop-shadow-md" /></div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2"><div className="font-black text-brand-ink">لولو</div><span className="rounded-full bg-[#e4f4e6] px-2.5 py-1 text-[11px] font-extrabold text-[#267348]">رفيقك الذكي</span></div>
                 <p className="mt-1 text-sm leading-6 text-muted">أنا هشرحلك بصوتي. اسمعي الأول، وبعدها كرري الإسباني بصوتك.</p>
@@ -474,7 +474,7 @@ export default function LessonPlayer({
               </div>
               <div className="mt-8 rounded-3xl bg-[#183a32] p-6 text-white">
                 <div className="flex items-center gap-3">
-                  <div className="h-20 w-20 shrink-0 rounded-[1.5rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1 shadow-lg"><img src="/teacher-enrique.svg" alt="لولو، رفيق تعلم الإسبانية" className="h-full w-full object-contain" /></div>
+                  <div className="h-20 w-20 shrink-0 rounded-[1.5rem] bg-gradient-to-br from-[#e9f8e8] to-[#cdebd0] p-1 shadow-lg"><Mascot mood="happy" size={88} /></div>
                   <div><div className="font-black text-emerald-200">لولو</div><div className="text-sm text-white/75">هنسمعها ونفهمها ونكررها سوا الأول</div></div>
                 </div>
                 <p className="mt-5 text-lg leading-8">خلينا نتعلم الجملة كاملة الأول. اسمعيها وركزي في الفعل:</p>
